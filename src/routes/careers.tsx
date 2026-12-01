@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Check, CheckCircle2, Mic, Send } from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, Mic, Send } from "lucide-react";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FxButton } from "@/components/site/FxButton";
 import { PageHero } from "@/components/site/PageHero";
@@ -35,7 +35,11 @@ function CareersPage() {
   const [position, setPosition] = useState("");
   const apply = (title: string) => {
     setPosition(title);
-    document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  const back = () => {
+    setPosition("");
+    requestAnimationFrame(() => document.getElementById("positions")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
   return (
     <>
@@ -59,7 +63,7 @@ function CareersPage() {
         </div>
       </section>
 
-      <section className="section pt-0">
+      <section id="positions" className="section scroll-mt-24 pt-0">
         <div className="container-site">
           <h2 className="text-2xl font-extrabold md:text-3xl">Available Positions</h2>
           <p className="mt-2 text-muted-foreground">All three positions are remote opportunities.</p>
@@ -82,11 +86,22 @@ function CareersPage() {
         </div>
       </section>
 
-      <section id="apply" className="section scroll-mt-24 pt-0">
-        <div className="container-site max-w-4xl">
-          <ApplicationForm position={position} />
-        </div>
-      </section>
+      {position && (
+        <section id="apply" className="section scroll-mt-24 pt-0">
+          <motion.div key={position} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="container-site max-w-4xl">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="eyebrow">Applying for</p>
+                <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">{position}</h2>
+              </div>
+              <button type="button" onClick={back} className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition-colors hover:bg-accent">
+                <ArrowLeft className="size-4" /> Back to Positions
+              </button>
+            </div>
+            <ApplicationForm key={position} position={position} />
+          </motion.div>
+        </section>
+      )}
     </>
   );
 }
@@ -105,17 +120,11 @@ function List({ title, items }: { title: string; items: readonly string[] }) {
 }
 
 function ApplicationForm({ position }: { position: string }) {
-  const [values, setValues] = useState<Application>(EMPTY);
+  const [values, setValues] = useState<Application>({ ...EMPTY, position });
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<ApplicationErrors>({});
   const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "sent" | "error">("idle");
   const busy = useRef(false);
-  const [lastPos, setLastPos] = useState(position);
-  if (position !== lastPos) {
-    setLastPos(position);
-    setValues((v) => ({ ...v, position }));
-    setErrors((e) => ({ ...e, position: undefined }));
-  }
 
   const set = (k: keyof Application) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -193,7 +202,9 @@ function ApplicationForm({ position }: { position: string }) {
         {input("email", "Email Address", { type: "email", autoComplete: "email" })}
         {input("phone", "Phone / WhatsApp Number", { type: "tel", autoComplete: "tel" })}
         {input("location", "Current City and Country", { placeholder: "e.g. Lahore, Pakistan" })}
-        {select("position", "Position Applying For", POSITIONS.map((p) => p.title))}
+        <Field id="position" label="Position Applying For" required error={errors.position}>
+          <input id="a-position" className="field" value={values.position} readOnly aria-readonly="true" />
+        </Field>
         {select("english_speaking_level", "English Speaking Level", ENGLISH_LEVELS)}
         {select("availability", "Availability / Joining Date", AVAILABILITY)}
         {input("expected_salary", "Expected Monthly Salary (PKR)", { inputMode: "numeric", placeholder: "e.g. 60,000" })}

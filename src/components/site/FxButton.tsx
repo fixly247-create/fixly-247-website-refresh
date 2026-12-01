@@ -58,6 +58,7 @@ export function FxButton({
   block,
   type = "button",
   disabled,
+  onClick,
 }: {
   children: ReactNode;
   variant?: FxVariant;
@@ -67,9 +68,10 @@ export function FxButton({
   block?: boolean;
   type?: "button" | "submit";
   disabled?: boolean;
+  onClick?: () => void;
 }) {
   return (
-    <button type={type} disabled={disabled} aria-busy={disabled || undefined} className={cn(classesFor(variant, size, block), className)}>
+    <button type={type} disabled={disabled} onClick={onClick} aria-busy={disabled || undefined} className={cn(classesFor(variant, size, block), className)}>
       <Inner icon={icon}>{children}</Inner>
     </button>
   );
