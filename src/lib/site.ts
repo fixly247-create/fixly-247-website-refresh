@@ -10,6 +10,7 @@ import {
   PhoneCall,
   PiggyBank,
   ShieldCheck,
+  Sparkles,
   SlidersHorizontal,
   Ticket,
   type LucideIcon,
@@ -114,6 +115,12 @@ export const SERVICES: Service[] = [
 ];
 
 export const REASONS: { title: string; description: string; icon: LucideIcon }[] = [
+  {
+    title: "AI-Powered, Human-Led Support",
+    description:
+      "Smarter support, powered by AI and delivered by people. Technology handles routine tasks while our professionals focus on meaningful customer interactions.",
+    icon: Sparkles,
+  },
   {
     title: "Professional Communication",
     description:

@@ -74,6 +74,11 @@ function AboutPage() {
                 acting as an extension of your team.
               </p>
               <p>
+                We offer <strong className="text-foreground">AI-Powered, Human-Led Customer Support</strong>:
+                AI-assisted workflows speed up routine tasks, while our support professionals handle every
+                customer conversation with care and judgement.
+              </p>
+              <p>
                 Our goal is simple: to help you{" "}
                 <strong className="text-foreground">save time, delight your customers</strong> and{" "}
                 <strong className="text-foreground">focus on what matters most</strong>.

@@ -37,7 +37,7 @@ function ServicesPage() {
           </>
         }
       >
-        <p>Choose one service or combine several — we shape our support around how your business works.</p>
+        <p>Choose one service or combine several — we shape our support around how your business works. Every service is AI-assisted and human-led, for faster responses without losing the human touch.</p>
       </PageHero>
 
       <section className="section">

@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Mail, MessagesSquare, PhoneCall } from "lucide-react";
+import { PhoneChat } from "@/components/site/PhoneChat";
 import illustrationSrc from "@/assets/customer-service-illustration.jpg";
 import { FxLink } from "@/components/site/FxButton";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { CLIENTS, SERVICES, STEPS } from "@/lib/site";
+import { CLIENTS, STEPS } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,7 +37,7 @@ function HomePage() {
     <>
       <Hero />
       <Intro />
-      <ServicesPreview />
+      <OurSolutions />
       <HowItWorks />
       <OurClients />
       <FreeTrial />
@@ -45,10 +46,9 @@ function HomePage() {
 }
 
 function Hero() {
-  const channels = ["Email support", "Live chat", "Call handling", "Business outsourcing"];
   return (
     <section className="bg-hero on-dark hero-offset" data-header-tone="dark">
-      <div className="container-site grid gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:pb-32">
+      <div className="container-site grid gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-32">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -63,6 +63,9 @@ function Hero() {
             From emails and live chats to professional call handling and outsourcing solutions,
             Fixly 247 helps businesses connect with customers and grow with confidence.
           </p>
+          <p className="mt-4 max-w-xl font-semibold text-on-dark">
+            AI-Powered, Human-Led Customer Support — smarter support, powered by AI and delivered by people.
+          </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <FxLink to="/contact" variant="teal">
               Get a Free Trial
@@ -73,17 +76,14 @@ function Hero() {
           </div>
         </motion.div>
 
-        <motion.ul
-          className="hero-list"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+        <motion.div
+          className="lg:self-center"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8, ease }}
-          aria-label="What we handle"
         >
-          {channels.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </motion.ul>
+          <PhoneChat />
+        </motion.div>
       </div>
     </section>
   );
@@ -111,6 +111,10 @@ function Intro() {
               provider. We look after your customers so you can save time and focus on what
               matters most.
             </p>
+            <p>
+              Combining intelligent automation with human expertise, we deliver faster responses,
+              smarter support and better customer experiences — without losing the human touch.
+            </p>
           </SectionHeading>
           <Reveal delay={0.1} className="mt-8">
             <Link to="/about" className="text-link">
@@ -123,28 +127,46 @@ function Intro() {
   );
 }
 
-function ServicesPreview() {
-  const preview = SERVICES.slice(0, 4);
+const SOLUTIONS = [
+  { title: "Email Support", icon: Mail, text: "Professional email management that ensures your customers receive timely, helpful, and accurate responses." },
+  { title: "Live Chat Support", icon: MessagesSquare, text: "Engage website visitors, answer questions instantly, and turn conversations into positive customer experiences." },
+  { title: "Call Handling", icon: PhoneCall, text: "Reliable inbound and outbound call support to manage customer inquiries, follow-ups, and business communications." },
+  { title: "Business Outsourcing", icon: BriefcaseBusiness, text: "Flexible remote support solutions that help businesses streamline daily operations, save time, and focus on growth." },
+];
+
+function OurSolutions() {
   return (
     <section className="section">
-      <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <div>
-          <SectionHeading eyebrow="What we do" title="Support for every customer conversation" />
-          <Reveal delay={0.1} className="mt-8">
-            <Link to="/services" className="text-link">
-              All seven services <ArrowUpRight className="size-4" />
-            </Link>
-          </Reveal>
-        </div>
-        <RevealGroup className="grid gap-x-10 sm:grid-cols-2">
-          {preview.map((s) => (
-            <RevealItem key={s.title} className="rule-item">
-              <s.icon className="size-6 text-primary" strokeWidth={1.6} />
-              <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+      <div className="container-site">
+        <SectionHeading eyebrow="What we offer" title="Our Solutions">
+          <p>Services designed to help your business deliver exceptional customer experiences and scale with confidence.</p>
+        </SectionHeading>
+        <Reveal delay={0.1} className="solutions mt-12">
+          <div className="solutions__grid">
+            {SOLUTIONS.map((s) => (
+              <article key={s.title} className="solution">
+                <span className="solution__icon"><s.icon className="size-6" strokeWidth={1.7} /></span>
+                <div className="min-w-0">
+                  <h3 className="text-lg font-extrabold">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <aside className="solutions__panel">
+            <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">
+              AI-Powered, <span className="display-accent">Human-Led</span> Customer Support Solutions
+            </h3>
+            <p className="leading-relaxed text-on-dark-muted">
+              Combine the speed of AI with the understanding of real human professionals. From handling
+              routine inquiries to managing complex customer interactions, we help your business deliver
+              faster, smarter, and more personalized support.
+            </p>
+            <div className="mt-auto pt-4">
+              <FxLink to="/services" variant="teal">Explore Our Solutions</FxLink>
+            </div>
+          </aside>
+        </Reveal>
       </div>
     </section>
   );
@@ -154,7 +176,9 @@ function HowItWorks() {
   return (
     <section className="section bg-navy on-dark" data-header-tone="dark">
       <div className="container-site">
-        <SectionHeading eyebrow="How it works" title="Professional support in three simple steps" />
+        <SectionHeading eyebrow="How it works" title="Professional support in three simple steps">
+          <p className="text-on-dark-muted">AI-assisted workflows with human oversight: technology handles routine tasks while our support professionals focus on meaningful customer interactions.</p>
+        </SectionHeading>
         <RevealGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8" stagger={0.1}>
           {STEPS.map((step, i) => (
             <RevealItem key={step.title} className="step-item">

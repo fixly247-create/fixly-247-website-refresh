@@ -91,7 +91,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <FxLink to="/contact" variant="teal" size="sm" className="hidden sm:inline-flex">
-            Get a Free Trial
+            Get Custom Pricing
           </FxLink>
           <button
             type="button"
@@ -132,7 +132,7 @@ export function SiteHeader() {
               ))}
               <div className="mt-6 flex flex-col gap-6">
                 <FxLink to="/contact" variant="teal" block>
-                  Get a Free Trial
+                  Get Custom Pricing
                 </FxLink>
                 <SocialLinks />
               </div>

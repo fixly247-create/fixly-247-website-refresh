@@ -1040,3 +1040,54 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero smartphone chat */
+@layer components {
+  .phone-wrap { position: relative; display: grid; justify-items: center; gap: 1rem; }
+  .phone {
+    position: relative; width: min(100%, 19rem); aspect-ratio: 9 / 16;
+    border-radius: 2.6rem; padding: 0.7rem; background: var(--navy-deep);
+    border: 1px solid color-mix(in oklab, var(--on-dark) 22%, transparent);
+    box-shadow: 0 30px 60px -25px oklch(0 0 0 / 0.6), inset 0 0 0 2px color-mix(in oklab, var(--on-dark) 8%, transparent);
+    animation: phone-float 7s ease-in-out infinite;
+  }
+  .phone__notch { position: absolute; top: 1.05rem; left: 50%; translate: -50% 0; width: 5.5rem; height: 1.25rem; border-radius: 1rem; background: var(--navy-deep); z-index: 2; }
+  .phone__screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 2rem; background: var(--background); color: var(--foreground); }
+  .phone__bar { display: flex; align-items: center; gap: 0.6rem; padding: 2.4rem 0.9rem 0.75rem; background: var(--navy); color: var(--on-dark); }
+  .phone__avatar { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 9999px; background: var(--teal); font-weight: 800; font-size: 0.85rem; }
+  .phone__title { font-size: 0.8rem; font-weight: 700; line-height: 1.1; }
+  .phone__status { font-size: 0.68rem; color: var(--teal-glow); }
+  .phone__topic { margin-left: auto; flex-shrink: 0; font-size: 0.6rem; padding: 0.2rem 0.5rem; border-radius: 9999px; background: color-mix(in oklab, var(--on-dark) 12%, transparent); }
+  .phone__chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; padding: 0.9rem; overflow: hidden; background: var(--muted); }
+  .bubble { position: relative; max-width: 82%; padding: 0.55rem 0.75rem; border-radius: 1rem; font-size: 0.76rem; line-height: 1.35; animation: bubble-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .bubble--customer { align-self: flex-end; background: var(--primary); color: var(--primary-foreground); border-bottom-right-radius: 0.3rem; padding-right: 1.7rem; }
+  .bubble--agent { align-self: flex-start; background: var(--card); color: var(--card-foreground); border-bottom-left-radius: 0.3rem; box-shadow: 0 1px 2px oklch(0 0 0 / 0.08); }
+  .bubble__meta { position: absolute; right: 0.45rem; bottom: 0.35rem; }
+  .bubble__meta svg { width: 0.8rem; height: 0.8rem; opacity: 0.6; }
+  .bubble__meta svg.is-read { opacity: 1; color: var(--teal-glow); }
+  .bubble--typing { display: flex; gap: 0.25rem; padding: 0.7rem 0.8rem; }
+  .bubble--typing span { width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: currentColor; opacity: 0.5; animation: typing-dot 1s infinite ease-in-out; }
+  .bubble--typing span:nth-child(2) { animation-delay: 0.15s; }
+  .bubble--typing span:nth-child(3) { animation-delay: 0.3s; }
+  .phone__input { margin: 0.6rem; padding: 0.55rem 0.9rem; border-radius: 9999px; background: var(--card); border: 1px solid var(--border); font-size: 0.72rem; color: var(--muted-foreground); }
+  .phone-notify { position: absolute; top: 18%; left: 50%; translate: -11rem 0; padding: 0.45rem 0.8rem; border-radius: 9999px; background: var(--card); color: var(--card-foreground); font-size: 0.72rem; font-weight: 700; box-shadow: 0 10px 25px -10px oklch(0 0 0 / 0.5); animation: notify-pop 3.2s ease both; }
+  .phone-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--on-dark-muted); padding: 0.3rem 0.7rem; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--on-dark) 20%, transparent); }
+  .phone-toggle:hover { color: var(--on-dark); }
+  @media (max-width: 640px) { .phone-notify { display: none; } }
+
+  /* Our Solutions */
+  .solutions { display: grid; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-2xl); overflow: hidden; }
+  @media (min-width: 1024px) { .solutions { grid-template-columns: 2fr 1fr; } }
+  .solutions__grid { display: grid; gap: 2px; }
+  @media (min-width: 640px) { .solutions__grid { grid-template-columns: 1fr 1fr; } }
+  .solution { display: flex; gap: 1.1rem; padding: 2rem; background: var(--card); transition: background-color 0.3s ease; }
+  .solution:hover { background: var(--accent); }
+  .solution__icon { display: grid; place-items: center; flex-shrink: 0; width: 3.25rem; height: 3.25rem; border-radius: 0.9rem; background: var(--accent); color: var(--primary); transition: transform 0.3s ease, background-color 0.3s ease; }
+  .solution:hover .solution__icon { transform: translateY(-3px); background: var(--card); }
+  .solutions__panel { display: flex; flex-direction: column; gap: 1.25rem; padding: 2.25rem; background: var(--navy); color: var(--on-dark); }
+}
+@keyframes phone-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes typing-dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-3px); opacity: 0.9; } }
+@keyframes notify-pop { 0% { opacity: 0; transform: translateY(6px); } 12%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .phone, .phone-notify, .bubble, .bubble--typing span { animation: none; } }
