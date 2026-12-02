@@ -35,6 +35,7 @@ export type Database = {
           status: string
           voice_note_url: string
         }
+        ComputedFields: never
         Insert: {
           availability: string
           created_at?: string
