@@ -13,22 +13,15 @@ import {
   type Enquiry,
   type EnquiryErrors,
 } from "@/lib/enquiry";
-import { CONTACT, SERVICES, SOCIAL_LINKS } from "@/lib/site";
+import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — Start Your Free Trial | Fixly 247" },
-      {
-        name: "description",
-        content:
-          "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your support needs.",
-      },
-      { property: "og:title", content: "Contact Fixly 247" },
-      {
-        property: "og:description",
-        content: "Send a business enquiry or reach Fixly 247 by phone, WhatsApp or email.",
-      },
+      { title: "Contact Fixly 247 | Request a Support Quote" },
+      { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
+      { property: "og:title", content: "Contact Fixly 247 | Request a Support Quote" },
+      { property: "og:description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,22 +30,31 @@ export const Route = createFileRoute("/contact")({
 });
 
 const EMPTY: Enquiry = { fullName: "", email: "", phone: "", company: "", services: [], message: "" };
-const SERVICE_OPTIONS = [...SERVICES.map((s) => s.title).filter((t) => t !== "Call Handling"), "Not sure yet"];
+// The enquiry form's options are intentionally kept as they were (approved copy left the form unchanged).
+const SERVICE_OPTIONS = [
+  "Customer Support",
+  "Email Support",
+  "Live Chat Support",
+  "Ticket Management",
+  "Appointment Setting",
+  "Business Outsourcing",
+  "Not sure yet",
+];
 
 function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
+        eyebrow="Contact us"
         title={
           <>
-            Tell us about <span className="display-accent">your support needs</span>
+            Let’s Talk About <span className="display-accent">Your Support Needs</span>
           </>
         }
       >
         <p>
-          Share a little about your business and the services you need. Pricing is based on a custom
-          quotation, and we're happy to discuss our free trial.
+          Tell us a little about your business and what you would like help with. We will discuss your
+          requirements and prepare a quotation based on the services you need.
         </p>
       </PageHero>
 
@@ -60,8 +62,8 @@ function ContactPage() {
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <Reveal>
             <aside className="bg-navy on-dark rounded-[2rem] p-7 md:p-9">
-              <h2 className="text-2xl font-extrabold">Reach us directly</h2>
-              <p className="mt-2 text-on-dark-muted">Call, message or email — whichever suits you.</p>
+              <h2 className="text-2xl font-extrabold">Call, message or email</h2>
+              <p className="mt-2 text-on-dark-muted">Choose whichever suits you.</p>
               <div className="mt-8 grid gap-3">
                 <a href={CONTACT.phoneHref} className="contact-row">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-teal/25 text-teal-glow">
@@ -153,7 +155,14 @@ function EnquiryForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} action={FORMSPREE_ENDPOINT} method="POST" className="card-fx p-7 md:p-10">
-      <h2 className="text-2xl font-extrabold md:text-3xl">Send a business enquiry</h2>
+      <h2 className="text-2xl font-extrabold md:text-3xl">Discuss your requirements</h2>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        Share your company, the services you are interested in and anything you are unsure about.
+        “Not sure yet” is a perfectly good answer.
+      </p>
+      <p className="mt-2 text-sm font-semibold text-foreground">
+        Pricing is by custom quotation, based on the services and support you need.
+      </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id="fullName" label="Full Name" required error={errors.fullName}>
@@ -215,7 +224,7 @@ function EnquiryForm() {
         )}
         {status === "sent" && (
           <p className="rounded-xl border border-primary/30 bg-accent p-4 text-sm text-accent-foreground">
-            Thank you! Your inquiry has been received. Our team will contact you shortly.
+            Thank you for getting in touch. We will review your enquiry and reply to discuss your requirements.
           </p>
         )}
         {status === "error" && (

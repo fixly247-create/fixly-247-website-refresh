@@ -1,18 +1,18 @@
 import {
   BadgeCheck,
-  BriefcaseBusiness,
   CalendarCheck,
-  HeartHandshake,
+  Clock,
   Headset,
+  House,
+  ListChecks,
   Mail,
   MessageSquareText,
   MessagesSquare,
   PhoneCall,
-  PiggyBank,
-  ShieldCheck,
-  Sparkles,
+  ShoppingBag,
   SlidersHorizontal,
-  Ticket,
+  Target,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import clanLogo from "@/assets/clients/clan-group-logo.png";
@@ -57,121 +57,186 @@ export type NavPath = (typeof NAV_ITEMS)[number]["to"];
 
 export type Service = {
   title: string;
+  /** One-line summary used on the home page. */
+  summary: string;
   description: string;
   icon: LucideIcon;
   points: string[];
+  benefit: string;
+  cta: string;
 };
 
 export const SERVICES: Service[] = [
   {
-    title: "Customer Support",
+    title: "Customer Support Outsourcing",
+    summary: "your day-to-day customer enquiries, handled remotely on your behalf.",
     description:
-      "Professional assistance to handle customer inquiries and provide a positive customer experience.",
+      "Our core service. We act as your customer support team, handling day-to-day enquiries so you do not have to.",
     icon: Headset,
-    points: ["Customer inquiries", "Friendly, consistent tone", "Positive experiences"],
+    points: [
+      "Answering customer questions by email, chat and phone, depending on what you choose",
+      "Following your tone of voice and agreed responses",
+      "Passing complex or sensitive issues back to you with the details",
+      "Follow-ups so enquiries are not left open",
+    ],
+    benefit: "Your customers get consistent answers and you get your time back.",
+    cta: "Request a Quote",
   },
   {
-    title: "Email Support",
+    title: "Call Center & Phone Support",
+    summary: "inbound and outbound calls answered and followed up.",
     description:
-      "Managing customer emails, inquiries, responses and follow-ups professionally.",
-    icon: Mail,
-    points: ["Inbox management", "Clear written replies", "Timely follow-ups"],
+      "Inbound and outbound call handling for businesses that would rather not manage the phones themselves.",
+    icon: PhoneCall,
+    points: [
+      "Answering inbound calls and taking messages",
+      "Returning calls and following up on enquiries",
+      "Outbound calls to customers on your behalf",
+    ],
+    benefit: "Calls get handled even when your team is busy with other work.",
+    cta: "Discuss Phone Support",
   },
   {
     title: "Live Chat Support",
-    description:
-      "Real-time assistance to help website visitors and customers get timely answers.",
+    summary: "replies to website visitors while they are still on your site.",
+    description: "Real-time replies to visitors on your website.",
     icon: MessagesSquare,
-    points: ["Website visitors", "Real-time answers", "Smooth hand-offs"],
+    points: [
+      "Answering product, service and general questions",
+      "Guiding visitors to the right page or next step",
+      "Handing conversations to you when needed",
+    ],
+    benefit: "Visitors get their questions answered while they are still deciding.",
+    cta: "Ask About Live Chat",
   },
   {
-    title: "Call Handling",
-    description:
-      "Professional inbound and outbound call handling to keep your business communication organized.",
-    icon: PhoneCall,
-    points: ["Inbound calls", "Outbound calls", "Organised communication"],
+    title: "Email Support",
+    summary: "customer emails answered clearly and followed up.",
+    description: "Professional management of your customer inbox.",
+    icon: Mail,
+    points: [
+      "Reading, sorting and replying to customer emails",
+      "Clear written replies in your tone",
+      "Follow-up on unresolved messages, including tracking open requests",
+    ],
+    benefit: "Fewer unanswered emails and a more organised inbox.",
+    cta: "Request Email Support",
   },
   {
-    title: "Ticket Management",
-    description:
-      "Managing customer support tickets, tracking requests and helping resolve issues efficiently.",
-    icon: Ticket,
-    points: ["Ticket tracking", "Request updates", "Efficient resolution"],
-  },
-  {
-    title: "Appointment Setting",
-    description:
-      "Contacting prospects, following up and scheduling appointments for your business.",
+    title: "Appointment Scheduling",
+    summary: "bookings, confirmations and rescheduling handled for you.",
+    description: "Booking and managing appointments for your business.",
     icon: CalendarCheck,
-    points: ["Prospect outreach", "Follow-ups", "Scheduled appointments"],
+    points: [
+      "Contacting customers or prospects to arrange appointments",
+      "Confirmations and reminders",
+      "Rescheduling and cancellations",
+    ],
+    benefit: "A fuller calendar with less back-and-forth for your team.",
+    cta: "Get Scheduling Support",
   },
   {
-    title: "Business Outsourcing",
-    description:
-      "Flexible remote assistance to support everyday business operations and reduce workload.",
-    icon: BriefcaseBusiness,
-    points: ["Remote assistance", "Everyday operations", "Reduced workload"],
+    title: "Lead Generation & Cold Calling",
+    summary: "outbound calls to find and follow up prospects.",
+    description: "Outbound calling to reach potential customers for your business.",
+    icon: Target,
+    points: [
+      "Calling prospects from your list or target criteria",
+      "Introducing your business using an agreed script",
+      "Following up and passing interested leads to you",
+    ],
+    benefit: "Your sales team spends its time on conversations with interested prospects.",
+    cta: "Talk About Lead Generation",
+  },
+  {
+    title: "E-commerce & Shopify Support",
+    summary: "order, delivery and returns questions from your store\u2019s customers.",
+    description: "Customer support for online stores, including Shopify stores.",
+    icon: ShoppingBag,
+    points: [
+      "Order status and delivery questions",
+      "Returns, exchanges and product enquiries",
+      "Replies by email or live chat",
+    ],
+    benefit: "Shoppers get answers quickly and you spend less time in the inbox.",
+    cta: "Get Store Support",
+  },
+  {
+    title: "Real Estate Support",
+    summary: "enquiries, viewings and lead follow-up for agents and brokers.",
+    description: "Remote support for agents and brokers.",
+    icon: House,
+    points: [
+      "Responding to buyer and seller enquiries",
+      "Scheduling viewings and appointments",
+      "Following up with leads and cold calling",
+    ],
+    benefit: "Enquiries do not go cold while you are out with clients.",
+    cta: "Discuss Real Estate Support",
   },
 ];
 
 export const REASONS: { title: string; description: string; icon: LucideIcon }[] = [
   {
-    title: "AI-Powered, Human-Led Support",
+    title: "Flexible arrangements",
     description:
-      "Smarter support, powered by AI and delivered by people. Technology handles routine tasks while our professionals focus on meaningful customer interactions.",
-    icon: Sparkles,
-  },
-  {
-    title: "Professional Communication",
-    description:
-      "Every email, chat and call is handled with a polished, courteous tone that reflects well on your brand.",
-    icon: MessageSquareText,
-  },
-  {
-    title: "Reliable Support",
-    description:
-      "We show up consistently, so your customers always have someone ready to help them.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Customer-Focused Approach",
-    description:
-      "We listen first, understand the need, and resolve it with genuine care for the customer.",
-    icon: HeartHandshake,
-  },
-  {
-    title: "Flexible Business Solutions",
-    description:
-      "Choose the services you need and adjust them as your business changes and grows.",
+      "Start with one service, such as email support, and add others later. You are not forced into a package that includes things you do not need.",
     icon: SlidersHorizontal,
   },
   {
-    title: "Dedicated Service",
+    title: "Support for growing businesses",
     description:
-      "We learn your business, your products and your voice so we can represent you properly.",
-    icon: BadgeCheck,
+      "As your enquiries increase, we can take on more of the work. You do not need to recruit and train new staff each time demand rises.",
+    icon: TrendingUp,
   },
   {
-    title: "Affordable Support Solutions",
+    title: "Professional customer communication",
     description:
-      "Professional support without the cost and overhead of building an in-house team.",
-    icon: PiggyBank,
+      "Every email, chat and call is handled in a polite, clear tone that reflects your brand.",
+    icon: MessageSquareText,
+  },
+  {
+    title: "More time for your business",
+    description:
+      "Replying to customers, returning calls and chasing follow-ups no longer sit on your to-do list.",
+    icon: Clock,
+  },
+  {
+    title: "Enquiries handled more efficiently",
+    description:
+      "Customer questions are dealt with in an organised way, so fewer fall through the gaps.",
+    icon: ListChecks,
+  },
+  {
+    title: "Built around your requirements",
+    description:
+      "We start by learning how your business works, and we shape the service from there.",
+    icon: BadgeCheck,
   },
 ];
 
 export const STEPS = [
   {
-    title: "Tell Us Your Business Needs",
-    description:
-      "Share how your business works, who your customers are and where you need support.",
+    title: "Contact Fixly 247",
+    description: "Send an enquiry through the contact form, or call, message or email us.",
   },
   {
-    title: "Choose Your Support Services",
-    description: "Select email, live chat, call handling or outsourcing — or a combination.",
+    title: "Discuss your business requirements",
+    description:
+      "We ask how your customers contact you, what you want handled and what you would rather keep in-house.",
   },
   {
-    title: "Let Fixly 247 Handle Your Customer Communication",
+    title: "Identify the right support services",
     description:
-      "We take care of your customers while you focus on running and growing your business.",
+      "Based on the conversation, we recommend the services that fit, from a single channel to a combination.",
+  },
+  {
+    title: "Receive a customised quotation",
+    description: "You receive a quotation based on the services and scope you need.",
+  },
+  {
+    title: "Discuss onboarding and get started",
+    description:
+      "If the quotation suits you, we agree how onboarding will work and begin working together.",
   },
 ];

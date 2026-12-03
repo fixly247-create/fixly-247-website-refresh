@@ -1,28 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BriefcaseBusiness, Mail, MessagesSquare, PhoneCall } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PhoneChat } from "@/components/site/PhoneChat";
 import illustrationSrc from "@/assets/customer-service-illustration.jpg";
 import { FxLink } from "@/components/site/FxButton";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { CLIENTS, STEPS } from "@/lib/site";
+import { CLIENTS, SERVICES, STEPS } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Fixly 247 — Your Business Deserves Better Customer Support" },
-      {
-        name: "description",
-        content:
-          "Emails, live chat, call handling and outsourcing support from Fixly 247. Connect with customers and grow with confidence.",
-      },
-      { property: "og:title", content: "Fixly 247 — Your Business Deserves Better Customer Support" },
-      {
-        property: "og:description",
-        content:
-          "Emails, live chat, call handling and outsourcing support from Fixly 247. Connect with customers and grow with confidence.",
-      },
+      { title: "Customer Support Outsourcing Company | Fixly 247" },
+      { name: "description", content: "Fixly 247 provides outsourced customer support for growing businesses: email, live chat, phone support, scheduling and lead generation. Request a quote." },
+      { property: "og:title", content: "Customer Support Outsourcing Company | Fixly 247" },
+      { property: "og:description", content: "Fixly 247 provides outsourced customer support for growing businesses: email, live chat, phone support, scheduling and lead generation. Request a quote." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -38,9 +30,10 @@ function HomePage() {
       <Hero />
       <Intro />
       <OurSolutions />
+      <WhyOutsource />
       <HowItWorks />
       <OurClients />
-      <FreeTrial />
+      <ClosingCta />
     </>
   );
 }
@@ -54,21 +47,22 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease }}
         >
-          <p className="eyebrow">Customer support &amp; outsourcing</p>
+          <p className="eyebrow">Customer support outsourcing</p>
           <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.03] sm:text-6xl lg:text-[4.4rem]">
-            Your Business Deserves Better{" "}
-            <span className="display-accent">Customer Support.</span>
+            Outsourced Customer Support for{" "}
+            <span className="display-accent">Growing Businesses</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-on-dark-muted">
-            From emails and live chats to professional call handling and outsourcing solutions,
-            Fixly 247 helps businesses connect with customers and grow with confidence.
+            Fixly 247 handles your customer emails, live chats and phone calls remotely, so you and
+            your team can get on with running the business. We work with companies, startups and
+            entrepreneurs, and we set up support around the way your business already works.
           </p>
           <p className="mt-4 max-w-xl font-semibold text-on-dark">
-            AI-Powered, Human-Led Customer Support — smarter support, powered by AI and delivered by people.
+            Your customers get a real person who knows your business.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <FxLink to="/contact" variant="teal">
-              Get a Free Trial
+              Request a Quote
             </FxLink>
             <FxLink to="/services" variant="ghost-dark">
               Explore Our Services
@@ -96,7 +90,7 @@ function Intro() {
         <Reveal className="order-2 lg:order-1">
           <img
             src={illustrationSrc}
-            alt="Customer service illustration: solution, friendly, positive, 24/7 support, knowledge and quality"
+            alt="Illustration of a friendly customer support agent helping customers by email, chat and phone"
             className="mx-auto w-full max-w-xl"
             loading="lazy"
             width={1920}
@@ -107,13 +101,13 @@ function Intro() {
         <div className="order-1 lg:order-2">
           <SectionHeading eyebrow="Meet Fixly 247" title="An extension of your team, not another vendor">
             <p>
-              Fixly 247 is a professional customer support and business outsourcing service
-              provider. We look after your customers so you can save time and focus on what
-              matters most.
+              Fixly 247 is a remote customer support and business outsourcing provider. We answer
+              your customers’ emails, chats and calls, book appointments and follow up with leads,
+              using your tone and your way of doing things.
             </p>
             <p>
-              Combining intelligent automation with human expertise, we deliver faster responses,
-              smarter support and better customer experiences — without losing the human touch.
+              Support usually becomes a problem when it starts taking time away from running the
+              business. If that sounds familiar, we can take over part of the workload or most of it.
             </p>
           </SectionHeading>
           <Reveal delay={0.1} className="mt-8">
@@ -127,45 +121,68 @@ function Intro() {
   );
 }
 
-const SOLUTIONS = [
-  { title: "Email Support", icon: Mail, text: "Professional email management that ensures your customers receive timely, helpful, and accurate responses." },
-  { title: "Live Chat Support", icon: MessagesSquare, text: "Engage website visitors, answer questions instantly, and turn conversations into positive customer experiences." },
-  { title: "Call Handling", icon: PhoneCall, text: "Reliable inbound and outbound call support to manage customer inquiries, follow-ups, and business communications." },
-  { title: "Business Outsourcing", icon: BriefcaseBusiness, text: "Flexible remote support solutions that help businesses streamline daily operations, save time, and focus on growth." },
-];
-
 function OurSolutions() {
   return (
     <section className="section">
       <div className="container-site">
-        <SectionHeading eyebrow="What we offer" title="Our Solutions">
-          <p>Services designed to help your business deliver exceptional customer experiences and scale with confidence.</p>
+        <SectionHeading eyebrow="What we offer" title="Support for every way your customers get in touch">
+          <p>Start with one service or combine several. Each is explained in full on the Services page.</p>
         </SectionHeading>
-        <Reveal delay={0.1} className="solutions mt-12">
+        <Reveal delay={0.1} className="solutions solutions--full mt-12">
           <div className="solutions__grid">
-            {SOLUTIONS.map((s) => (
+            {SERVICES.map((s) => (
               <article key={s.title} className="solution">
                 <span className="solution__icon"><s.icon className="size-6" strokeWidth={1.7} /></span>
                 <div className="min-w-0">
                   <h3 className="text-lg font-extrabold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {s.summary.charAt(0).toUpperCase() + s.summary.slice(1)}
+                  </p>
                 </div>
               </article>
             ))}
           </div>
-          <aside className="solutions__panel">
-            <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">
-              AI-Powered, <span className="display-accent">Human-Led</span> Customer Support Solutions
-            </h3>
-            <p className="leading-relaxed text-on-dark-muted">
-              Combine the speed of AI with the understanding of real human professionals. From handling
-              routine inquiries to managing complex customer interactions, we help your business deliver
-              faster, smarter, and more personalized support.
-            </p>
-            <div className="mt-auto pt-4">
-              <FxLink to="/services" variant="teal">Explore Our Solutions</FxLink>
-            </div>
-          </aside>
+        </Reveal>
+        <Reveal delay={0.15} className="mt-10">
+          <FxLink to="/services" variant="navy">View All Services</FxLink>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const WHY_OUTSOURCE = [
+  {
+    title: "You get time back.",
+    text: "Replying to customers, returning calls and chasing follow-ups adds up. Handing it over frees your hours for sales, operations and planning.",
+  },
+  {
+    title: "You add support without hiring a team.",
+    text: "Recruiting, training and managing support staff is a project in itself. Outsourcing lets you scale up or down as your needs change.",
+  },
+  {
+    title: "Customers hear from you consistently.",
+    text: "We agree your tone and key information at the start, so customers get clear, courteous answers whoever handles the conversation.",
+  },
+];
+
+function WhyOutsource() {
+  return (
+    <section className="section bg-tint">
+      <div className="container-site">
+        <SectionHeading eyebrow="Why outsource" title="Why businesses outsource customer support" />
+        <RevealGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          {WHY_OUTSOURCE.map((w) => (
+            <RevealItem key={w.title} className="border-t-2 border-primary pt-6">
+              <h3 className="text-xl font-bold">{w.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{w.text}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <Reveal delay={0.1} className="mt-10">
+          <Link to="/why-choose-us" className="text-link">
+            Why choose Fixly 247 <ArrowUpRight className="size-4" />
+          </Link>
         </Reveal>
       </div>
     </section>
@@ -174,20 +191,28 @@ function OurSolutions() {
 
 function HowItWorks() {
   return (
-    <section className="section bg-navy on-dark" data-header-tone="dark">
+    <section id="how-it-works" className="section bg-navy on-dark" data-header-tone="dark">
       <div className="container-site">
-        <SectionHeading eyebrow="How it works" title="Professional support in three simple steps">
-          <p className="text-on-dark-muted">AI-assisted workflows with human oversight: technology handles routine tasks while our support professionals focus on meaningful customer interactions.</p>
+        <SectionHeading eyebrow="How it works" title="How outsourcing your customer support works">
+          <p className="text-on-dark-muted">
+            A clear process, in five steps. Timelines depend on the size and scope of your support
+            needs, and we will discuss them with you directly. Pricing is by custom quotation, based
+            on your requirements.
+          </p>
         </SectionHeading>
-        <RevealGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8" stagger={0.1}>
+        <RevealGroup className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6" stagger={0.08}>
           {STEPS.map((step, i) => (
             <RevealItem key={step.title} className="step-item">
               <span className="step-label">Step {i + 1}</span>
-              <h3 className="mt-4 text-xl font-bold text-on-dark">{step.title}</h3>
+              <h3 className="mt-4 text-lg font-bold text-on-dark">{step.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">{step.description}</p>
             </RevealItem>
           ))}
         </RevealGroup>
+        <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-5">
+          <p className="text-lg font-semibold text-on-dark">Ready to talk?</p>
+          <FxLink to="/contact" variant="teal">Request a Quote</FxLink>
+        </Reveal>
       </div>
     </section>
   );
@@ -230,26 +255,22 @@ function OurClients() {
   );
 }
 
-function FreeTrial() {
+function ClosingCta() {
   return (
-    <section className="section bg-tint">
+    <section className="section">
       <div className="container-site">
         <Reveal className="grid items-end gap-10 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <p className="eyebrow">Free trial</p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight md:text-5xl">
-              Experience professional support{" "}
-              <span className="display-accent">before you commit.</span>
+            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+              Tell us what you need <span className="display-accent">support with</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Tell us about your requirements and we'll show you how Fixly 247 can support your
-              business. Pricing is by custom quotation.
+              Share a few details about your business and we will come back with a quotation based on
+              the services you need.
             </p>
           </div>
           <div className="md:justify-self-end">
-            <FxLink to="/contact" variant="navy">
-              Start Your Free Trial
-            </FxLink>
+            <FxLink to="/contact" variant="navy">Get a Free Consultation</FxLink>
           </div>
         </Reveal>
       </div>

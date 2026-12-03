@@ -12,8 +12,8 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Logo onDark size="lg" />
           <p className="mt-6 text-sm leading-relaxed text-on-dark-muted">
-            Fixly 247 is a professional customer support and business outsourcing service
-            provider, helping businesses worldwide deliver excellent customer experiences.
+            Fixly 247 provides remote customer support and business outsourcing for companies,
+            startups and growing businesses.
           </p>
           <SocialLinks className="mt-6" />
         </div>

@@ -1091,3 +1091,12 @@
 @keyframes typing-dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-3px); opacity: 0.9; } }
 @keyframes notify-pop { 0% { opacity: 0; transform: translateY(6px); } 12%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .phone, .phone-notify, .bubble, .bubble--typing span { animation: none; } }
+
+/* Home "What we offer": full-width grid of all services */
+@layer components {
+  @media (min-width: 1024px) {
+    .solutions--full { grid-template-columns: 1fr; }
+    .solutions--full .solutions__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .solutions--full .solution { flex-direction: column; }
+}
