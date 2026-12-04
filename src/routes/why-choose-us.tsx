@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { FxLink } from "@/components/site/FxButton";
+import { SectionHeading } from "@/components/site/SectionHeading";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { REASONS } from "@/lib/site";
@@ -6,18 +9,10 @@ import { REASONS } from "@/lib/site";
 export const Route = createFileRoute("/why-choose-us")({
   head: () => ({
     meta: [
-      { title: "Why Choose Us — Care, Reliability & Professionalism | Fixly 247" },
-      {
-        name: "description",
-        content:
-          "Professional communication, reliable and dedicated support, flexible solutions and affordable customer support from Fixly 247.",
-      },
-      { property: "og:title", content: "Why Choose Fixly 247" },
-      {
-        property: "og:description",
-        content:
-          "Support built on care, reliability and professionalism. We treat your customers like our own.",
-      },
+      { title: "Why Choose Fixly 247 | Flexible Outsourced Support" },
+      { name: "description", content: "See why growing businesses may choose Fixly 247 for flexible outsourced customer support, clear communication and service built around their needs." },
+      { property: "og:title", content: "Why Choose Fixly 247 | Flexible Outsourced Support" },
+      { property: "og:description", content: "See why growing businesses may choose Fixly 247 for flexible outsourced customer support, clear communication and service built around their needs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,27 +24,37 @@ function WhyChooseUsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Why Choose Us"
+        eyebrow="Why choose us"
         title={
           <>
-            Support Built on <span className="display-accent">Care, Reliability</span> and Professionalism
+            Why Businesses Choose <span className="display-accent">Fixly 247</span>
           </>
         }
-      />
+      >
+        <p>
+          Outsourcing customer support means trusting someone with the way your customers see you.
+          Here is what we offer, and how we approach it.
+        </p>
+      </PageHero>
 
       <section className="section">
         <div className="container-site">
-          <RevealGroup className="grid gap-x-16 md:grid-cols-2">
+          <SectionHeading eyebrow="Our reasons" title="What working with us looks like" />
+          <RevealGroup className="mt-10 grid gap-x-16 md:grid-cols-2">
             {REASONS.map((r) => (
               <RevealItem key={r.title} className="rule-item flex gap-5">
                 <r.icon className="mt-1 size-6 shrink-0 text-primary" strokeWidth={1.6} />
                 <div>
-                  <h2 className="text-xl font-bold">{r.title}</h2>
+                  <h3 className="text-xl font-bold">{r.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{r.description}</p>
                 </div>
               </RevealItem>
             ))}
           </RevealGroup>
+          <Reveal className="mt-10 flex flex-wrap gap-6">
+            <Link to="/services" className="text-link">Our services <ArrowUpRight className="size-4" /></Link>
+            <Link to="/" hash="how-it-works" className="text-link">How it works <ArrowUpRight className="size-4" /></Link>
+          </Reveal>
         </div>
       </section>
 
@@ -58,22 +63,17 @@ function WhyChooseUsPage() {
           <Reveal className="mx-auto max-w-4xl">
             <p className="eyebrow">Our commitment</p>
             <h2 className="mt-6 text-3xl font-extrabold leading-tight md:text-5xl">
-              We treat your customers like our own because{" "}
-              <span className="display-accent">your success is our success.</span>
+              We treat your customers as we would{" "}
+              <span className="display-accent">want ours treated</span>
             </h2>
-            <div className="mt-10 grid gap-6 text-lg leading-relaxed text-muted-foreground md:grid-cols-2">
-              <p>
-                At Fixly 247, we believe every customer interaction matters. We treat your customers
-                with the same care, respect, dedication, and professionalism that we would give our
-                own customers.
-              </p>
-              <p>
-                We understand that your customers are the foundation of your business, and their
-                satisfaction is our priority. Your business growth and success are directly connected
-                to our success.
-              </p>
+            <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
+              Every customer conversation reflects on your business. We take that seriously, and we
+              aim to handle each one with care, respect and professionalism. If we are unsure about
+              something, we check with you rather than guess.
+            </p>
+            <div className="mt-10">
+              <FxLink to="/contact" variant="navy">Request a Quote</FxLink>
             </div>
-            <p className="mt-10 font-display text-2xl italic text-primary">— The Fixly 247 Team</p>
           </Reveal>
         </div>
       </section>

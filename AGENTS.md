@@ -35,6 +35,8 @@ use the editor.
 - Reusable visual effects are CSS classes in `src/styles.css` (`btn-fx`, `btn-orb`, `card-fx`, `exp-card`, `social-btn`, `field`…); components compose them instead of ad-hoc styles.
 - The logo is rendered only through `src/components/site/Logo.tsx`; `onDark` swaps to the light-lettering file derived from the same original artwork, so no placement ever needs a plate behind it.
 - The header is fixed and reads the tone of the section beneath it: full-width navy sections carry `data-header-tone="dark"`, and opening navy bands also use `hero-offset` so they sit under the header. Mark any new navy section the same way.
-- Promotional CTAs are deliberately sparse: no closing CTA band on pages; the header/mobile menu shows "Get Custom Pricing"; the free-trial call appears only in the home hero and the home trial section.
+- Promotional CTAs follow the approved copy: header/mobile menu shows "Get Custom Pricing"; closing CTAs appear only where the approved copy defines them; no free-trial wording.
+- The contact form's service options are a fixed list in `src/routes/contact.tsx`, not derived from `SERVICES`, because the approved copy left the form unchanged.
+- Home "How it works" has `id="how-it-works"`; other pages link to it via `hash` instead of a separate page.
 - Images are bundled files under `src/assets` imported directly (never `.asset.json` pointers or `/__l5e/` URLs) because the site is also deployed to Cloudflare, which cannot serve Lovable-hosted asset URLs; a test in `src/test/site-rules.test.ts` guards this.
 - Enquiry validation and the Formspree endpoint/payload live in `src/lib/enquiry.ts`, covered by `src/test/site-rules.test.ts`.

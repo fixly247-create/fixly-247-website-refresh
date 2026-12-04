@@ -1100,3 +1100,12 @@
   }
   .solutions--full .solution { flex-direction: column; }
 }
+
+@layer components {
+  .service-feature { display: grid; gap: 2.5rem; border-radius: var(--radius-2xl); padding: 2rem; }
+  @media (min-width: 768px) { .service-feature { grid-template-columns: 1fr 1fr; gap: 4rem; padding: 3.5rem; } }
+  .service-feature__icon { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 1rem; background: color-mix(in oklab, var(--teal) 25%, transparent); color: var(--teal-glow); }
+  .service-card { display: flex; flex-direction: column; height: 100%; padding: 1.75rem; }
+  .service-card .icon-chip { transition: transform 0.3s var(--ease-out); }
+  .service-card:hover .icon-chip { transform: translateY(-3px); }
+}
