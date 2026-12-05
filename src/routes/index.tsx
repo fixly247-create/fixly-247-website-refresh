@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PhoneChat } from "@/components/site/PhoneChat";
 import illustrationSrc from "@/assets/customer-service-illustration.jpg";
 import { FxLink } from "@/components/site/FxButton";
-import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
+import { Reveal, RevealGroup, RevealItem, introChild, introParent } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CLIENTS, SERVICES, STEPS } from "@/lib/site";
 
@@ -42,41 +42,39 @@ function Hero() {
   return (
     <section className="bg-hero on-dark hero-offset" data-header-tone="dark">
       <div className="container-site grid gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-32">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease }}
-        >
-          <p className="eyebrow">Customer support outsourcing</p>
-          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.03] sm:text-6xl lg:text-[4.4rem]">
+        <motion.div variants={introParent} initial="hidden" animate="show">
+          <motion.p variants={introChild} className="eyebrow">Customer support outsourcing</motion.p>
+          <motion.h1 variants={introChild} className="mt-6 text-[2.6rem] font-extrabold leading-[1.03] sm:text-6xl lg:text-[4.4rem]">
             Outsourced Customer Support for{" "}
             <span className="display-accent">Growing Businesses</span>
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-on-dark-muted">
+          </motion.h1>
+          <motion.p variants={introChild} className="mt-7 max-w-xl text-lg leading-relaxed text-on-dark-muted">
             Fixly 247 handles your customer emails, live chats and phone calls remotely, so you and
             your team can get on with running the business. We work with companies, startups and
             entrepreneurs, and we set up support around the way your business already works.
-          </p>
-          <p className="mt-4 max-w-xl font-semibold text-on-dark">
+          </motion.p>
+          <motion.p variants={introChild} className="mt-4 max-w-xl font-semibold text-on-dark">
             Your customers get a real person who knows your business.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          </motion.p>
+          <motion.div variants={introChild} className="mt-10 flex flex-wrap gap-4">
             <FxLink to="/contact" variant="teal">
               Request a Quote
             </FxLink>
             <FxLink to="/services" variant="ghost-dark">
               Explore Our Services
             </FxLink>
-          </div>
+          </motion.div>
         </motion.div>
 
         <motion.div
           className="lg:self-center"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8, ease }}
+          initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -3 }}
+          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+          transition={{ delay: 0.55, duration: 1.1, ease }}
         >
+          <div className="float-soft">
           <PhoneChat />
+          </div>
         </motion.div>
       </div>
     </section>
@@ -87,7 +85,7 @@ function Intro() {
   return (
     <section className="section bg-card">
       <div className="container-site grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <Reveal className="order-2 lg:order-1">
+        <Reveal effect="image" className="order-2 lg:order-1">
           <img
             src={illustrationSrc}
             alt="Illustration of a friendly customer support agent helping customers by email, chat and phone"
@@ -128,7 +126,7 @@ function OurSolutions() {
         <SectionHeading eyebrow="What we offer" title="Support for every way your customers get in touch">
           <p>Start with one service or combine several. Each is explained in full on the Services page.</p>
         </SectionHeading>
-        <Reveal delay={0.1} className="solutions solutions--full mt-12">
+        <Reveal effect="zoom" delay={0.1} className="solutions solutions--full mt-12">
           <div className="solutions__grid">
             {SERVICES.map((s) => (
               <article key={s.title} className="solution">
@@ -230,7 +228,7 @@ function OurClients() {
           </h2>
         </Reveal>
       </div>
-      <Reveal delay={0.1} className="logo-marquee mt-12 md:mt-16">
+      <Reveal effect="right" delay={0.1} className="logo-marquee mt-12 md:mt-16">
         <div className="logo-marquee__track">
           {runs.map((run) => (
             <ul key={run} className="logo-marquee__run" aria-hidden={run === 1 || undefined}>
@@ -259,7 +257,7 @@ function ClosingCta() {
   return (
     <section className="section">
       <div className="container-site">
-        <Reveal className="grid items-end gap-10 md:grid-cols-[1.5fr_1fr]">
+        <Reveal effect="left" className="grid items-end gap-10 md:grid-cols-[1.5fr_1fr]">
           <div>
             <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
               Tell us what you need <span className="display-accent">support with</span>

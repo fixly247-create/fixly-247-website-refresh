@@ -1109,3 +1109,22 @@
   .service-card .icon-chip { transition: transform 0.3s var(--ease-out); }
   .service-card:hover .icon-chip { transform: translateY(-3px); }
 }
+
+/* ---- Cinematic first-load entrance for the header (runs once, no waiting) ---- */
+@keyframes intro-drop { from { opacity: 0; transform: translateY(-14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes intro-logo { from { opacity: 0; transform: scale(0.85); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.site-header > div > :first-child { animation: intro-logo 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.site-header > div > :not(:first-child) { animation: intro-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.site-header nav > * { animation: intro-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.site-header nav > :nth-child(1) { animation-delay: 0.15s; }
+.site-header nav > :nth-child(2) { animation-delay: 0.21s; }
+.site-header nav > :nth-child(3) { animation-delay: 0.27s; }
+.site-header nav > :nth-child(4) { animation-delay: 0.33s; }
+.site-header nav > :nth-child(5) { animation-delay: 0.39s; }
+.site-header nav > :nth-child(6) { animation-delay: 0.45s; }
+.site-header nav > :nth-child(n + 7) { animation-delay: 0.5s; }
+.float-soft { animation: float-soft 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header > div > *, .site-header nav > *, .float-soft { animation: none; }
+}

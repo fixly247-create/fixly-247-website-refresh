@@ -40,3 +40,4 @@ use the editor.
 - Home "How it works" has `id="how-it-works"`; other pages link to it via `hash` instead of a separate page.
 - Images are bundled files under `src/assets` imported directly (never `.asset.json` pointers or `/__l5e/` URLs) because the site is also deployed to Cloudflare, which cannot serve Lovable-hosted asset URLs; a test in `src/test/site-rules.test.ts` guards this.
 - Enquiry validation and the Formspree endpoint/payload live in `src/lib/enquiry.ts`, covered by `src/test/site-rules.test.ts`.
+- Entrance motion: opening hero bands use introParent/introChild from Reveal.tsx; scroll reveals pick an `effect` (up/left/right/zoom/image) to vary sections. Why: consistent, non-repetitive motion in one place.
