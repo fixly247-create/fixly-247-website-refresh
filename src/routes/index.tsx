@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PhoneChat } from "@/components/site/PhoneChat";
 import illustrationSrc from "@/assets/customer-service-illustration.jpg";
@@ -126,26 +127,60 @@ function OurSolutions() {
         <SectionHeading eyebrow="What we offer" title="Support for every way your customers get in touch">
           <p>Start with one service or combine several. Each is explained in full on the Services page.</p>
         </SectionHeading>
-        <Reveal effect="zoom" delay={0.1} className="solutions solutions--full mt-12">
-          <div className="solutions__grid">
-            {SERVICES.map((s) => (
-              <article key={s.title} className="solution">
-                <span className="solution__icon"><s.icon className="size-6" strokeWidth={1.7} /></span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-extrabold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {s.summary.charAt(0).toUpperCase() + s.summary.slice(1)}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+        <Reveal effect="zoom" delay={0.1} className="mt-12">
+          <ServiceShowcase />
         </Reveal>
         <Reveal delay={0.15} className="mt-10">
           <FxLink to="/services" variant="navy">View All Services</FxLink>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function ServiceShowcase() {
+  const [active, setActive] = useState(0);
+  const s = SERVICES[active]!;
+  const desc = s.summary.charAt(0).toUpperCase() + s.summary.slice(1);
+  return (
+    <div className="svc-show">
+      <ul className="svc-show__list" role="tablist" aria-label="Our services">
+        {SERVICES.map((x, i) => (
+          <li key={x.title}>
+            <button
+              type="button" role="tab" aria-selected={i === active} aria-controls="svc-panel"
+              className="svc-show__item" data-active={i === active || undefined}
+              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
+            >
+              {i === active && <motion.span layoutId="svc-indicator" className="svc-show__indicator" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+              <span className="svc-show__num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="svc-show__title">{x.title}</span>
+              <ArrowUpRight className="svc-show__arrow size-4" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div id="svc-panel" role="tabpanel" className="svc-show__panel on-dark" aria-live="polite">
+        <AnimatePresence mode="wait">
+          <motion.div key={s.title} className="relative z-10 flex h-full flex-col"
+            initial={{ opacity: 0, x: 28, filter: "blur(6px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, x: -20, filter: "blur(6px)" }} transition={{ duration: 0.45, ease }}>
+            <motion.span className="svc-show__icon" initial={{ scale: 0.6, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.05 }}>
+              <s.icon className="size-9" strokeWidth={1.6} />
+            </motion.span>
+            <p className="eyebrow mt-8">Service {String(active + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}</p>
+            <h3 className="mt-4 text-3xl font-extrabold leading-tight md:text-4xl">{s.title}</h3>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-on-dark-muted">{desc}</p>
+            <div className="mt-auto pt-10">
+              <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-on-dark underline-offset-4 hover:underline">
+                Learn more <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        <s.icon aria-hidden className="svc-show__ghost" strokeWidth={0.6} />
+      </div>
+    </div>
   );
 }
 

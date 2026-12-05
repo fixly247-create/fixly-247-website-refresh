@@ -1128,3 +1128,22 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header > div > *, .site-header nav > *, .float-soft { animation: none; }
 }
+
+/* ---- Home: interactive service showcase ---- */
+.svc-show { display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) { .svc-show { grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: stretch; } }
+.svc-show__list { display: grid; gap: 0.25rem; }
+.svc-show__item { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; width: 100%; padding: 1rem 1.25rem; border-radius: 0.9rem; text-align: left; color: var(--muted-foreground); transition: color 0.3s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.svc-show__item:hover { color: var(--foreground); transform: translateX(4px); }
+.svc-show__item[data-active] { color: var(--foreground); transform: translateX(8px); }
+.svc-show__indicator { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent); box-shadow: inset 3px 0 0 var(--primary), 0 10px 30px -18px var(--primary); }
+.svc-show__num { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--primary); }
+.svc-show__title { font-size: 1.125rem; font-weight: 800; }
+@media (min-width: 768px) { .svc-show__title { font-size: 1.25rem; } }
+.svc-show__arrow { opacity: 0; transform: translate(-6px, 6px); transition: opacity 0.3s, transform 0.3s; color: var(--primary); }
+.svc-show__item[data-active] .svc-show__arrow { opacity: 1; transform: none; }
+.svc-show__panel { position: relative; overflow: hidden; min-height: 22rem; padding: 2.25rem; border-radius: var(--radius-2xl); background: var(--navy); color: var(--on-dark); }
+@media (min-width: 768px) { .svc-show__panel { padding: 3rem; } }
+.svc-show__icon { display: inline-grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 1.25rem; background: color-mix(in oklab, var(--primary) 22%, transparent); color: var(--primary); box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent), 0 12px 40px -14px var(--primary); animation: float-soft 5s ease-in-out infinite; }
+.svc-show__ghost { position: absolute; right: -2.5rem; bottom: -2.5rem; width: 15rem; height: 15rem; color: var(--primary); opacity: 0.1; pointer-events: none; animation: float-soft 8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .svc-show__icon, .svc-show__ghost { animation: none; } }
