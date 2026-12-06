@@ -1,0 +1,53 @@
+/* Keep the summary tiles equal while expanded details stay readable. */
+.service-options .service-option summary {
+  box-sizing: border-box;
+  min-height: 13rem;
+  height: 100%;
+}
+.service-options { grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)) }
+.service-option summary strong { padding-right: .25rem }
+#f-services .choice-chip:has(input:checked) {
+  background: #104956;
+  border-color: #104956;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #104956;
+}
+.site-header [aria-label="Fixly 247 social media"],
+#mobile-menu div:has(> [aria-label="Fixly 247 social media"]) { display: none }
+.site-header #mobile-menu {
+  left: auto; right: 0; width: min(16rem,78vw); height: auto;
+  max-height: calc(100dvh - 6rem); border-radius: 1.1rem;
+}
+#mobile-menu nav { padding: .65rem }
+#mobile-menu .mobile-link { min-height: 2.75rem; padding: .65rem .8rem; border-radius: .65rem }
+main .bg-hero::after {
+  inset: -205px -160px auto auto;
+  width: 690px; height: 690px; border-radius: 47% 53% 58% 42%;
+  border: 1px solid rgba(139,230,230,.1);
+  box-shadow: 0 0 0 70px rgba(139,230,230,.025),0 0 0 71px rgba(139,230,230,.04),inset 0 2px 2px rgba(230,255,255,.06);
+  background: linear-gradient(130deg,rgba(131,225,229,.035),transparent 45%);
+  opacity: 1; animation: curve-appear 1.4s ease-out both;
+}
+@keyframes curve-appear { from { opacity: 0; transform: translateY(-10px) } }
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference) {
+  .home-hero { overflow: clip }
+  .home-hero .hero-chat { animation: phone-settle 1.25s cubic-bezier(.2,.75,.2,1) both; transform-origin: center }
+  .home-hero .hero-copy { animation-delay: .87s }
+  @keyframes phone-settle {
+    0% { opacity: 0; transform: translate(-28vw,-48%) scale(1.85) }
+    18% { opacity: 1 }
+    100% { transform: translate(0,0) scale(1) }
+  }
+}
+@media (max-width:1023px) {
+  .home-hero .hero-copy { grid-row:1; animation:none }
+  .home-hero .hero-chat { grid-row:2; justify-self:center; width:min(100%,22rem) }
+  main .bg-hero::after { width:540px; height:540px; right:-330px; top:120px; opacity:.65 }
+}
+@media(max-width:1023px) and (prefers-reduced-motion:no-preference) {
+  .home-hero .hero-chat { animation: mobile-phone-settle .65s .12s ease-out both }
+  @keyframes mobile-phone-settle { from { opacity:0; transform:translate(8%,-.8rem) scale(1.08) } }
+}
+@media(prefers-reduced-motion:reduce) {
+  main .bg-hero::after,.home-hero .hero-chat,.home-hero .hero-copy { animation:none }
+}
