@@ -1,0 +1,13 @@
+@media (max-width: 767px) {
+  .site-header[data-tone] {
+    -webkit-backdrop-filter: blur(8px) saturate(1.15);
+    backdrop-filter: blur(8px) saturate(1.15);
+  }
+}
+
+@media (max-width: 767px) {
+  form .btn-fx[type="submit"] .btn-fx__icon,
+  .btn-fx[href="/contact"] .btn-fx__icon {
+    margin-inline-start: auto;
+  }
+}
