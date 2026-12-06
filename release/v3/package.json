@@ -1,0 +1,7 @@
+{
+  "name": "fixly247-recreation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static recreation of the owner's Fixly 247 website."
+}

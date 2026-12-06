@@ -1,0 +1,150 @@
+{
+  "source": "https://fixly247.site/",
+  "captured_date": "2026-12-06",
+  "assets": [
+    {
+      "file": "dist/assets/FxButton-wTRx8lQl.js",
+      "sha256": "6e5a1902e413cdf467c9ffa35d429c634559afb4e22ab473e355f87e5d29be4e",
+      "original_sha256": "6e5a1902e413cdf467c9ffa35d429c634559afb4e22ab473e355f87e5d29be4e",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/PageHero-D4asr1on.js",
+      "sha256": "2f877077fccf714194b117c39bd885edb0e1db7f734a39913acafa49efc185d6",
+      "original_sha256": "2f877077fccf714194b117c39bd885edb0e1db7f734a39913acafa49efc185d6",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/Reveal-Ry-p7UGU.js",
+      "sha256": "1ecc6d6093c3b89862b52d61c774660a923cadf56d05dc70900d1ebb7463cd67",
+      "original_sha256": "1ecc6d6093c3b89862b52d61c774660a923cadf56d05dc70900d1ebb7463cd67",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/SectionHeading-Cpe4nQLW.js",
+      "sha256": "b4ccfe3a8576c5ad41532801c1be4d6670d10277dfa86d884682a897df0d51e6",
+      "original_sha256": "b4ccfe3a8576c5ad41532801c1be4d6670d10277dfa86d884682a897df0d51e6",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/about-Da-eqYyR.js",
+      "sha256": "9654a01b82d2685e947853ec42eb150fa1252502d8a525f79b8803be01bea95a",
+      "original_sha256": "9654a01b82d2685e947853ec42eb150fa1252502d8a525f79b8803be01bea95a",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/arrow-up-right-BJ5DByi8.js",
+      "sha256": "675c4f942ef02c9820ac55e3d92716c1e6253e55691d05bac9b3efd6d60f0e98",
+      "original_sha256": "675c4f942ef02c9820ac55e3d92716c1e6253e55691d05bac9b3efd6d60f0e98",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/careers-D7NuFL6Y.js",
+      "sha256": "add30c9c03553ae8a7787ac38f221eeddcc11fda0d77a46e4aba72933185952f",
+      "original_sha256": "add30c9c03553ae8a7787ac38f221eeddcc11fda0d77a46e4aba72933185952f",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/check-Dg082f0m.js",
+      "sha256": "61693a85d67a0712928a7c47e02d6c1f19a51fa6ef42b6d8bd4340229ee633b7",
+      "original_sha256": "61693a85d67a0712928a7c47e02d6c1f19a51fa6ef42b6d8bd4340229ee633b7",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/clan-group-logo-D_xG1x3w.png",
+      "sha256": "3caeec4a580aeb2965fe8dea0929c55a141e0786109f5b5cd2e4d61ee9c91abe",
+      "original_sha256": "3caeec4a580aeb2965fe8dea0929c55a141e0786109f5b5cd2e4d61ee9c91abe",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/communica-logo-EZa7Au-m.png",
+      "sha256": "58cb4e5554525058cb968f2c3ff9be06e7e606fa57aab1a413af879fb867eed3",
+      "original_sha256": "58cb4e5554525058cb968f2c3ff9be06e7e606fa57aab1a413af879fb867eed3",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/contact-C3ajpEQJ.js",
+      "sha256": "7882f3d6c9a53259d46eda97531321829aa1ff1bb32caad0559530be8e60bbb1",
+      "original_sha256": "7882f3d6c9a53259d46eda97531321829aa1ff1bb32caad0559530be8e60bbb1",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/customer-service-illustration-BiAXex94.jpg",
+      "sha256": "2d228cbc84cc4413290027dcafbd9e0786c352a9f6c4c6b4141d8a326a283b37",
+      "original_sha256": "2d228cbc84cc4413290027dcafbd9e0786c352a9f6c4c6b4141d8a326a283b37",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/exit-realty-prime-logo-DuuKaI0O.png",
+      "sha256": "53e30f47d9edbc622ff3ee5fc2899d348afbcc39e635d81d0a4f8e0ef7eeabac",
+      "original_sha256": "53e30f47d9edbc622ff3ee5fc2899d348afbcc39e635d81d0a4f8e0ef7eeabac",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/fixly247-founder-IOVNHAT8.jpg",
+      "sha256": "dfe2b1f26b22b82a91fcaecf4f4b0c0978f4b008d771ee262669a4aba78463fe",
+      "original_sha256": "dfe2b1f26b22b82a91fcaecf4f4b0c0978f4b008d771ee262669a4aba78463fe",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/fixly247-logo-36w4WfEe.png",
+      "sha256": "b3e73ac344f0f7efc91cf04719a7b1e6ce21e10e008d4aa1d97dc518d039ae55",
+      "original_sha256": "b3e73ac344f0f7efc91cf04719a7b1e6ce21e10e008d4aa1d97dc518d039ae55",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/fixly247-logo-light-text-DQMWtJLe.png",
+      "sha256": "dd31fcd453dc3c235a13aa6aeee44471f00b005acba69bb5719724289f4d5966",
+      "original_sha256": "dd31fcd453dc3c235a13aa6aeee44471f00b005acba69bb5719724289f4d5966",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/index-Bh4TB2wW.js",
+      "sha256": "7447459c6be177c8fe8fe04fa521be0f631091573bb3c669755d1abe8fc5d263",
+      "original_sha256": "878c84f284e20eb41149d655d77a259da415f3050b3c3109d03131b8f5f8b472",
+      "modified": true
+    },
+    {
+      "file": "dist/assets/powerwing-logo-jjE-4v4d.png",
+      "sha256": "c716193d1497657bbe12deff7660cfab105c960ce42896ccb26f9b56ddf64ef7",
+      "original_sha256": "c716193d1497657bbe12deff7660cfab105c960ce42896ccb26f9b56ddf64ef7",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/routes-DgVFkmx3.js",
+      "sha256": "2d3837e5546f7637199e0fca46352e77b1e9c10f0fc1d8e7d64bc909528ac2e0",
+      "original_sha256": "2d3837e5546f7637199e0fca46352e77b1e9c10f0fc1d8e7d64bc909528ac2e0",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/send-CpPeDCbH.js",
+      "sha256": "f42c12ac333df06ea7d4f6a0b5509d0cf4fbb3197b45ca28bc556ffc9ba6c4dd",
+      "original_sha256": "f42c12ac333df06ea7d4f6a0b5509d0cf4fbb3197b45ca28bc556ffc9ba6c4dd",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/services-BSbJ9olS.js",
+      "sha256": "6a156cb7ff9156046351b33b9a0e65d0e625b84fa91183518f96af31e958a41a",
+      "original_sha256": "6a156cb7ff9156046351b33b9a0e65d0e625b84fa91183518f96af31e958a41a",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/styles-BcYtDc37.css",
+      "sha256": "a6dacb6d32aa3260f740d3602daaf5dfd0e93f5b4b4a41d45d52be37311d9d97",
+      "original_sha256": "a6dacb6d32aa3260f740d3602daaf5dfd0e93f5b4b4a41d45d52be37311d9d97",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/the-install-guys-logo-CuHkFH2Q.png",
+      "sha256": "e0176e5b9068dea532a61a39407ba2014ff464bfbb2cf8d80420bc19ea07105a",
+      "original_sha256": "e0176e5b9068dea532a61a39407ba2014ff464bfbb2cf8d80420bc19ea07105a",
+      "modified": false
+    },
+    {
+      "file": "dist/assets/why-choose-us--9N-6SFE.js",
+      "sha256": "4b5625a92ae6f1c1bce5c4d5521246a4cccae0c67af0a2658ccb0db9779fc15a",
+      "original_sha256": "4b5625a92ae6f1c1bce5c4d5521246a4cccae0c67af0a2658ccb0db9779fc15a",
+      "modified": false
+    }
+  ]
+}
