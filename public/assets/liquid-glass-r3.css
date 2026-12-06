@@ -92,3 +92,82 @@ footer.bg-navy{border-top:1px solid rgba(175,224,232,.17)}
  .logo-marquee__track{animation:none}
  .site-header::after{display:none}
 }
+
+/* A single, quiet headset silhouette shared by the page headers. */
+.bg-hero::after {
+  inset: auto max(4%, 1rem) 1.4rem auto;
+  width: clamp(4rem, 9vw, 8rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("/assets/support-headset.svg") center / contain no-repeat;
+  transform: none;
+  opacity: .54;
+  animation: headset-appear .7s ease-out both;
+}
+@keyframes headset-appear { from { opacity: 0 } }
+.home-hero .phone {
+  background: linear-gradient(105deg,#8997a3,#27313d 12%,#111823 55%,#687885);
+  padding: .42rem;
+  border: 2px solid #71808c;
+  box-shadow: inset 0 0 0 2px #111820, 0 18px 48px -18px #000;
+  animation: none;
+}
+.home-hero .phone__screen { border: 3px solid #080e15; border-radius: 2.15rem }
+.phone__notch {
+  width: 4.7rem; height: 1rem; top: .86rem;
+  background: radial-gradient(circle at 85% 50%,#546e88 1px,#172439 2px,transparent 3px),#060b11;
+}
+.phone__notch::before {
+  content: ''; display: block; width: 1.6rem; height: 2px;
+  margin: .42rem auto; background: #404a54; border-radius: 2px;
+}
+.home-hero .phone::before,.home-hero .phone::after {
+  content: ''; position: absolute; width: 3px; border-radius: 2px;
+  background: #778794; top: 25%; height: 7%; left: -4px;
+}
+.home-hero .phone::after { left: auto; right: -4px; top: 34%; height: 10% }
+@media (prefers-reduced-motion:no-preference) {
+  .home-hero .hero-chat { animation: phone-arrive .95s ease-out both }
+  .home-hero .hero-copy { animation: copy-arrive .45s .75s ease-out both }
+  @keyframes phone-arrive { 0% { opacity: 0; transform: translateX(-35%) } 25% {opacity:1;transform:translateX(-35%)} }
+  @keyframes copy-arrive { from { opacity: 0; transform: translateY(7px) } }
+}
+@media (max-width:1023px) {
+  .home-hero .hero-chat { grid-row: 1 }
+  .home-hero .hero-copy { grid-row: 2 }
+  .home-hero .phone { width: min(61vw,15rem) }
+  .bg-hero > .container-site { padding-bottom: 6rem }
+  .bg-hero::after { width: 3.75rem; bottom: 1rem }
+  @keyframes phone-arrive { from {opacity:0;transform:translateX(-12px)} }
+}
+.fx-clients-strip .container-site { overflow:hidden }
+.fx-client-list {
+  display:flex; width:max-content; justify-content:flex-start; flex-wrap:nowrap;
+  gap:0; margin-inline:0; animation: client-scroll 30s linear infinite;
+}
+.fx-client-list li { width:clamp(8rem,18vw,15rem); flex:none; min-width:0; max-width:none; padding-inline:1.25rem }
+@keyframes client-scroll { to { transform:translateX(-50%) } }
+.fx-clients-strip:hover .fx-client-list { animation-play-state:paused }
+.service-options { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); align-items:start }
+.service-option { position:relative; min-width:0; border:1px solid #b8d5da; border-radius:1.25rem; background:#f4fafb; color:#102f43 }
+.service-option summary { cursor:pointer; list-style:none; padding:1.5rem; border-radius:inherit }
+.service-option summary::-webkit-details-marker { display:none }
+.service-option summary:focus-visible { outline:3px solid #087582 }
+.service-option summary strong,.service-option summary small { display:block }
+.service-option summary strong { font-size:1.24rem; margin:.8rem 2rem .4rem 0 }
+.service-option summary::after { content:'+'; position:absolute; top:1.4rem; right:1.25rem; font-size:1.4rem }
+.service-option[open] { z-index:2 }
+.service-option[open] summary::after { content:'−' }
+.service-panel { padding:1.25rem; color:#fff; background:#102f43; border-radius:1rem; box-shadow:0 10px 24px #09263726 }
+.service-panel ul { padding-left:1.25rem; list-style:disc; margin:.7rem 0 }
+@media(hover:hover) and (min-width:768px) {
+  .service-panel { position:absolute; top:calc(100% - .6rem); left:0; right:0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bg-hero::after,.fx-client-list {animation:none}
+  .fx-client-list {width:100%; flex-wrap:wrap; justify-content:center; row-gap:1rem}
+  .fx-client-list li[aria-hidden=true] {display:none}
+}
