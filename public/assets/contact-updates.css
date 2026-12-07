@@ -1,0 +1,11 @@
+.phone-entry { display: grid; grid-template-columns: minmax(6rem,.9fr) minmax(0,1.2fr); gap: .4rem; }
+.phone-entry .field { min-width: 0; width: 100%; padding-inline: .55rem; }
+.contact-bubbles { display: flex; align-items: flex-end; height: 2rem; margin: 0 0 .7rem .2rem; }
+.contact-bubbles i { display:block; width:1.65rem; height:1.12rem; background:#122d4c; border:1px solid #95c9d4; border-radius:.65rem .65rem .65rem .08rem; }
+.contact-bubbles i + i { margin:0 0 .5rem -.18rem; background:#42d2cf; border-color:#42d2cf; border-radius:.65rem .65rem .08rem .65rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-bubbles i { animation: contact-hello .35s ease-out both; }
+  .contact-bubbles i + i { animation-delay: .35s; }
+  @keyframes contact-hello { from { opacity:0; transform:translateY(.25rem); } to { opacity:1; transform:none; } }
+}
+.fx-client-logo { mix-blend-mode: normal; }
