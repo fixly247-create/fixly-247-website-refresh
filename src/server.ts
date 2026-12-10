@@ -1,4 +1,5 @@
 import "./lib/error-capture";
+import { handleInquiry } from "./lib/inquiry-api";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -49,6 +50,11 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // The published contact form is a static asset; this endpoint runs in the
+    // Cloudflare Worker so RESEND_API_KEY never reaches the browser.
+    if (new URL(request.url).pathname === "/api/inquiry") {
+      return handleInquiry(request, env as { RESEND_API_KEY?: string }, ctx as { waitUntil?: (promise: Promise<unknown>) => void });
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
