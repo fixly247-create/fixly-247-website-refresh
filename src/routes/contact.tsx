@@ -7,7 +7,6 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import {
-  buildFormspreePayload,
   FORMSPREE_ENDPOINT,
   validateEnquiry,
   type Enquiry,
