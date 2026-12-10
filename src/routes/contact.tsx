@@ -227,7 +227,8 @@ function EnquiryForm() {
     }
     setStatus("sending");
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      // The Worker forwards the inquiry to Formspree before triggering its confirmation email.
+      const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(buildFormspreePayload(values)),
