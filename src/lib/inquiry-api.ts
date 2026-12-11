@@ -51,6 +51,31 @@ function escapeHtml(text: string): string {
   });
 }
 
+const signatureProfiles = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/fixly-247/", icon: "https://img.icons8.com/color/48/linkedin-circled.png" },
+  { name: "Facebook", href: "https://www.facebook.com/share/1EiHZgT7M9/", icon: "https://img.icons8.com/color/48/facebook-new.png" },
+  { name: "Instagram", href: "https://www.instagram.com/fixly247/", icon: "https://img.icons8.com/fluency/48/instagram-new.png" },
+  { name: "X", href: "https://x.com/Fixly247", icon: "https://img.icons8.com/ios-filled/50/twitterx--v1.png" },
+];
+
+function signatureHtml(): string {
+  const site = "https://fixly247.site";
+  const linkStyle = "color:#165a89;text-decoration:underline";
+  const icons = signatureProfiles.map(({ name, href, icon }) =>
+    `<td style="padding:0 7px 0 0"><a href="${href}"><img src="${icon}" width="24" height="24" alt="${name}" style="display:block;border:0"></a></td>`
+  ).join("");
+  return [
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="border:1px solid #9bb0bb;border-collapse:collapse;background:#ffffff;font:14px/1.55 Arial,sans-serif">',
+    `<tr><td valign="middle" style="padding:12px;border-right:1px solid #9bb0bb"><a href="${site}"><img src="${site}/assets/fixly247-logo-36w4WfEe.png" width="104" alt="Fixly 247" style="display:block;border:0;width:104px;height:auto"></a></td>`,
+    '<td valign="middle" style="padding:10px 12px">',
+    `🌐 <a style="${linkStyle}" href="${site}">Fixly 247</a><br>`,
+    `☎ <a style="${linkStyle}" href="tel:+13153007069">+1 (315) 300-7069</a><br>`,
+    `✉ <a style="${linkStyle}" href="mailto:info@fixly247.site">info@fixly247.site</a>`,
+    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr>${icons}</tr></table>`,
+    '</td></tr></table>',
+  ].join("");
+}
+
 async function sendConfirmation(
   name: string,
   email: string,
@@ -65,8 +90,10 @@ async function sendConfirmation(
     "We appreciate your interest and look forward to connecting with you.", "",
     "Best regards,",
     "Team Fixly 247",
+    "+1 (315) 300-7069",
     "info@fixly247.site",
     "https://fixly247.site",
+    ...signatureProfiles.map(({ name, href }) => name + ": " + href),
   ].join("\n");
 
   const html = [
@@ -77,9 +104,8 @@ async function sendConfirmation(
     "<p>Thank you for reaching out to Fixly 247!</p>",
     "<p>We've successfully received your inquiry. Our team will review your message and get back to you within <strong>24 hours</strong>.</p>",
     "<p>We appreciate your interest and look forward to connecting with you.</p>",
-    "<p>Best regards,<br><strong>Team Fixly 247</strong><br>",
-    '<a href="mailto:info@fixly247.site">info@fixly247.site</a><br>',
-    '<a href="https://fixly247.site">fixly247.site</a></p>',
+    "<p>Best regards,<br>Team Fixly 247</p>",
+    signatureHtml(),
     "</div></div>",
   ].join("");
 
