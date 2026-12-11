@@ -13,7 +13,7 @@
 
 /*
  * Fixly 247 design system — deep navy, dark blue, teal, white.
- * All colours are oklch tokens; components only use the semantic names below.
+ * Colours are shared tokens; components only use the semantic names below.
  */
 
 @theme inline {
@@ -78,11 +78,11 @@
 :root {
   --radius: 1rem;
 
-  --navy-deep: oklch(0.17 0.05 258);
-  --navy: oklch(0.24 0.07 256);
-  --navy-soft: oklch(0.33 0.08 252);
-  --teal: oklch(0.6 0.105 212);
-  --teal-glow: oklch(0.8 0.12 195);
+  --navy-deep: #012d44;
+  --navy: #013c5a;
+  --navy-soft: #17536c;
+  --teal: #25859c;
+  --teal-glow: #8ac8d6;
   --on-dark: oklch(0.97 0.01 220);
   --on-dark-muted: oklch(0.78 0.03 235);
   --success: oklch(0.62 0.14 160);
@@ -98,24 +98,24 @@
   --ig-5: oklch(0.53 0.18 275);
 
   --background: oklch(0.985 0.006 220);
-  --foreground: oklch(0.21 0.06 256);
+  --foreground: var(--navy);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.06 256);
+  --card-foreground: var(--navy);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.06 256);
-  --primary: oklch(0.55 0.1 214);
+  --popover-foreground: var(--navy);
+  --primary: #1b7186;
   --primary-foreground: oklch(0.99 0.003 220);
-  --secondary: oklch(0.24 0.07 256);
+  --secondary: var(--navy);
   --secondary-foreground: oklch(0.98 0.005 220);
   --muted: oklch(0.955 0.012 225);
   --muted-foreground: oklch(0.47 0.04 250);
-  --accent: oklch(0.94 0.035 205);
-  --accent-foreground: oklch(0.24 0.07 256);
+  --accent: #e2f2f5;
+  --accent-foreground: var(--navy);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.905 0.015 230);
   --input: oklch(0.88 0.018 230);
-  --ring: oklch(0.6 0.105 212);
+  --ring: var(--teal);
   --chart-1: oklch(0.6 0.105 212);
   --chart-2: oklch(0.24 0.07 256);
   --chart-3: oklch(0.8 0.12 195);
