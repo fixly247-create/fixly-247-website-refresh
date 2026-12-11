@@ -16,6 +16,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
+    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -144,44 +145,24 @@ function ContactPage() {
       <section className="section">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <Reveal>
-            <aside className="on-dark relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#071e36] p-7 shadow-[0_20px_60px_-40px_rgba(3,20,40,0.45)] md:p-9">
-              <div className="mb-8">
-                <div className="mb-4 h-1 w-9 rounded-full bg-[#33c6c0]" aria-hidden="true" />
-                <h2 className="text-2xl font-extrabold tracking-tight">Reach out to us</h2>
-                <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">We're just a message away.</p>
+            <aside className="contact-directory" aria-labelledby="contact-directory-title">
+              <h2 id="contact-directory-title">Reach out to us</h2>
+              <div className="contact-directory-list">
+                {[
+                  { label: "Phone", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, Icon: Phone },
+                  { label: "WhatsApp", value: CONTACT.whatsappDisplay, href: SOCIAL_LINKS.whatsapp, Icon: WhatsAppIcon },
+                  { label: "Email", value: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
+                ].map(({ label, value, href, Icon }) => (
+                  <a key={label} href={href} className="contact-directory-row"
+                    {...(label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    <span><Icon className="size-5" /></span>
+                    <span><span>{label}</span><strong>{value}</strong></span>
+                  </a>
+                ))}
               </div>
-              <div className="divide-y divide-white/10 border-y border-white/10">
-                <a href={CONTACT.phoneHref} className="group flex items-center gap-4 rounded-none py-5 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#33c6c0]">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#33c6c0]/20 bg-[#33c6c0]/10 text-[#58ddd5]">
-                    <Phone className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Phone</span>
-                    <span className="mt-1 block font-semibold tracking-tight text-white">{CONTACT.phoneDisplay}</span>
-                  </span>
-                </a>
-                <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-none py-5 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#33c6c0]">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#33c6c0]/20 bg-[#33c6c0]/10 text-[#58ddd5]">
-                    <WhatsAppIcon className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-on-dark-muted">WhatsApp</span>
-                    <span className="mt-1 block font-semibold tracking-tight text-white">{CONTACT.whatsappDisplay}</span>
-                  </span>
-                </a>
-                <a href={CONTACT.emailHref} className="group flex items-center gap-4 rounded-none py-5 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#33c6c0]">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#33c6c0]/20 bg-[#33c6c0]/10 text-[#58ddd5]">
-                    <Mail className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Email</span>
-                    <span className="mt-1 block break-all font-semibold tracking-tight text-white">{CONTACT.email}</span>
-                  </span>
-                </a>
-              </div>
-              <div className="mt-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Follow &amp; message us</p>
-                <SocialLinks className="mt-4" />
+              <div className="contact-directory-social">
+                <p>Follow &amp; message us</p>
+                <SocialLinks />
               </div>
             </aside>
           </Reveal>
