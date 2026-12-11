@@ -153,7 +153,7 @@ function ApplicationForm({ position }: { position: string }) {
         location: trim(values.location), position: values.position, experience: trim(values.experience),
         skills: trim(values.skills), english_speaking_level: values.english_speaking_level,
         availability: trim(values.availability), linkedin: trim(values.linkedin),
-        portfolio: trim(values.portfolio) || null, expected_salary: trim(values.expected_salary),
+        portfolio: trim(values.portfolio) || null, expected_salary: `USD ${trim(values.expected_salary)} per year`,
         voice_note_url: trim(values.voice_note_url), resume_path: path, privacy_consent: true,
       });
       if (error) throw error;
@@ -207,7 +207,7 @@ function ApplicationForm({ position }: { position: string }) {
         </Field>
         {select("english_speaking_level", "English Speaking Level", ENGLISH_LEVELS)}
         {select("availability", "Availability / Joining Date", AVAILABILITY)}
-        {input("expected_salary", "Expected Monthly Salary (PKR)", { inputMode: "numeric", placeholder: "e.g. 60,000" })}
+        {input("expected_salary", "Expected Annual Salary (USD)", { inputMode: "numeric", placeholder: "e.g. 24,000" })}
         {input("linkedin", "LinkedIn Profile URL", { type: "url", placeholder: "https://linkedin.com/in/…" })}
         {input("portfolio", "Portfolio / Website URL", { type: "url", placeholder: "https://…" }, false)}
       </div>
