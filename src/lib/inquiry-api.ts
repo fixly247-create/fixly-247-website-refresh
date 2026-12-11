@@ -56,7 +56,7 @@ async function sendConfirmation(
   email: string,
   apiKey: string,
   httpFetch: typeof fetch,
-): Promise<void> {
+): Promise<"queued" | "provider_error"> {
   const greeting = "Hi " + name + ",";
   const text = [
     greeting, "",
@@ -102,10 +102,15 @@ async function sendConfirmation(
 
     if (!sent.ok) {
       // Never log the API key, form contents, or customer address.
-      console.error("Fixly inquiry confirmation: Resend returned HTTP " + sent.status);
+      const detail = await sent.json().catch(() => ({})) as { name?: unknown };
+      const reason = typeof detail.name === "string" && /^[a-z_]{1,60}$/.test(detail.name) ? detail.name : "unknown";
+      console.error("Fixly inquiry confirmation: Resend returned HTTP", sent.status, reason);
+      return "provider_error";
     }
-  } catch (error) {
-    console.error("Fixly inquiry confirmation failed", error instanceof Error ? error.message : "network error");
+    return "queued";
+  } catch {
+    console.error("Fixly inquiry confirmation: network error");
+    return "provider_error";
   }
 }
 
@@ -117,7 +122,7 @@ async function sendConfirmation(
 export async function handleInquiry(
   request: Request,
   env: Env,
-  context: WorkerContext,
+  _context: WorkerContext,
   httpFetch: typeof fetch = fetch,
 ): Promise<Response> {
   if (request.method !== "POST") return response(405, { ok: false, error: "Method not allowed" });
@@ -166,15 +171,11 @@ export async function handleInquiry(
     return response(502, { ok: false, error: "Inquiry could not be sent" });
   }
 
-  const apiKey = env?.RESEND_API_KEY;
-  if (apiKey) {
-    const job = sendConfirmation(inquiry.fullName, inquiry.email, apiKey, httpFetch);
-    if (typeof context?.waitUntil === "function") context.waitUntil(job);
-    else await job;
-  } else {
-    console.error("Fixly inquiry: RESEND_API_KEY is missing from Cloudflare Worker secrets");
+  const apiKey = env?.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("Fixly inquiry: RESEND_API_KEY missing from production runtime");
+    return response(200, { ok: true, confirmation: "not_configured" });
   }
-
-  // The inquiry was accepted by Formspree even if confirmation sending fails.
-  return response(200, { ok: true });
+  const confirmation = await sendConfirmation(inquiry.fullName, inquiry.email, apiKey, httpFetch);
+  return response(200, { ok: true, confirmation });
 }

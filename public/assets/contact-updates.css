@@ -9,3 +9,14 @@
   @keyframes contact-hello { from { opacity:0; transform:translateY(.25rem); } to { opacity:1; transform:none; } }
 }
 .fx-client-logo { mix-blend-mode: normal; }
+.phone-entry { grid-template-columns: minmax(6rem, 7rem) minmax(0, 1fr); }
+.dial-picker { position: relative; min-width: 0; }
+.dial-trigger, .dial-options button { display: flex; align-items: center; justify-content: flex-start; gap: .45rem; }
+.dial-trigger > span { margin-left: auto; }
+.dial-options {
+  position: absolute; top: calc(100% + .3rem); left: 0; z-index: 20; width: 8.5rem;
+  max-height: 14rem; overflow: auto; overscroll-behavior: contain; padding: .25rem;
+  background: white; border: 1px solid #bdd1d6; border-radius: .65rem; box-shadow: 0 6px 16px #102e421f;
+}
+.dial-options button { width: 100%; min-height: 2.5rem; padding: .4rem .65rem; color: #102e42; }
+.dial-options button:is(:hover,:focus-visible,[aria-selected="true"]) { background: #e0f2ef; }

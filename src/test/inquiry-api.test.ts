@@ -19,7 +19,7 @@ function makeRequest(body: unknown = data, origin = "https://fixly247.site") {
 }
 
 describe("secure inquiry confirmation", () => {
-  it("forwards the complete inquiry to Formspree, then schedules Resend", async () => {
+  it("forwards the complete inquiry to Formspree, then confirms Resend acceptance", async () => {
     const pending: Promise<unknown>[] = [];
     const httpFetch = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
@@ -30,6 +30,7 @@ describe("secure inquiry confirmation", () => {
     const result = await handleInquiry(makeRequest(), { RESEND_API_KEY: "test-secret" }, { waitUntil: (task) => pending.push(task) }, httpFetch);
     await Promise.all(pending);
     expect(result.status).toBe(200);
+    expect(await result.json()).toEqual({ ok: true, confirmation: "queued" });
     expect(httpFetch).toHaveBeenCalledTimes(2);
     const calls = vi.mocked(httpFetch).mock.calls;
     expect(String(calls[0][0])).toContain("formspree.io");
@@ -63,5 +64,6 @@ describe("secure inquiry confirmation", () => {
     }) as unknown as typeof fetch;
     const result = await handleInquiry(makeRequest(), { RESEND_API_KEY: "test-secret" }, {}, httpFetch);
     expect(result.status).toBe(200);
+    expect(await result.json()).toEqual({ ok: true, confirmation: "provider_error" });
   });
 });

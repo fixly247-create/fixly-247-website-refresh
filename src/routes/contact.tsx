@@ -179,7 +179,7 @@ function ContactPage() {
 function EnquiryForm() {
   const [values, setValues] = useState<Enquiry>(EMPTY);
   const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "sent" | "received" | "error">("idle");
 
   const set = (key: keyof Enquiry) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
@@ -213,9 +213,10 @@ function EnquiryForm() {
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error(String(res.status));
       setValues(EMPTY);
-      setStatus("sent");
+      setStatus(result.confirmation && result.confirmation !== "queued" ? "received" : "sent");
     } catch {
       setStatus("error");
     }
@@ -293,9 +294,9 @@ function EnquiryForm() {
             Please fill in the required fields highlighted above.
           </p>
         )}
-        {status === "sent" && (
+        {(status === "sent" || status === "received") && (
           <p className="rounded-xl border border-primary/30 bg-accent p-4 text-sm text-accent-foreground">
-            Thank you for getting in touch. We will review your enquiry and reply to discuss your requirements.
+            {status === "received" ? "Your inquiry was received. We could not send the automatic confirmation email. Our team will follow up." : "Thank you for getting in touch. We will review your enquiry and reply to discuss your requirements."}
           </p>
         )}
         {status === "error" && (

@@ -53,7 +53,9 @@ export default {
     // The published contact form is a static asset; this endpoint runs in the
     // Cloudflare Worker so RESEND_API_KEY never reaches the browser.
     if (new URL(request.url).pathname === "/api/inquiry") {
-      return handleInquiry(request, env as { RESEND_API_KEY?: string }, ctx as { waitUntil?: (promise: Promise<unknown>) => void });
+      const runtime = env as { RESEND_API_KEY?: string } | undefined;
+      const key = runtime?.RESEND_API_KEY || (typeof process !== "undefined" ? process.env["RESEND_API_KEY"] : undefined);
+      return handleInquiry(request, key ? { RESEND_API_KEY: key } : {}, {});
     }
     try {
       const handler = await getServerEntry();
