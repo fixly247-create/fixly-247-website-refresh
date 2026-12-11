@@ -157,6 +157,9 @@ export async function handleInquiry(
     submitted = await httpFetch(FORMSPREE_ENDPOINT, {
       method: "POST",
       headers: {
+        // Preserve the verified site origin when forwarding the browser submission.
+        "Referer": new URL("/", origin).href,
+        "Origin": origin,
         "Accept": "application/json",
         "Content-Type": "application/json",
       },
