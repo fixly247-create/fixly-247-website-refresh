@@ -1,26 +1,26 @@
 const clientArtwork = {
   "The Install Guys": {
-    "src": "/assets/client-install-clear.svg",
+    "src": "/assets/client-install-clear.webp",
     "width": 472,
     "height": 316
   },
   "EXIT Realty Prime": {
-    "src": "/assets/client-exit-clear.svg",
+    "src": "/assets/client-exit-clear.webp",
     "width": 600,
     "height": 340
   },
   "CLAN Group of Companies": {
-    "src": "/assets/client-clan-clear.svg",
+    "src": "/assets/client-clan-clear.webp",
     "width": 1370,
     "height": 520
   },
   "Powerwing": {
-    "src": "/assets/client-powerwing-clear.svg",
+    "src": "/assets/client-powerwing-clear.webp",
     "width": 382,
     "height": 324
   },
   "Communica": {
-    "src": "/assets/client-communica-clear.svg",
+    "src": "/assets/client-communica-clear.webp",
     "width": 335,
     "height": 264
   }

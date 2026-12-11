@@ -15,11 +15,11 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import clanLogo from "@/assets/clients/client-clan-clear.svg";
-import exitRealtyLogo from "@/assets/clients/client-exit-clear.svg";
-import installGuysLogo from "@/assets/clients/client-install-clear.svg";
-import powerwingLogo from "@/assets/clients/client-powerwing-clear.svg";
-import communicaLogo from "@/assets/clients/client-communica-clear.svg";
+import clanLogo from "@/assets/clients/client-clan-clear.webp";
+import exitRealtyLogo from "@/assets/clients/client-exit-clear.webp";
+import installGuysLogo from "@/assets/clients/client-install-clear.webp";
+import powerwingLogo from "@/assets/clients/client-powerwing-clear.webp";
+import communicaLogo from "@/assets/clients/client-communica-clear.webp";
 
 export const CONTACT = {
   phoneDisplay: "+1 315 300 7069",
