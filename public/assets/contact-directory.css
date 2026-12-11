@@ -101,8 +101,28 @@
 .contact-directory-social p { margin: 0; font-size: .85rem; color: #c0d9df; font-weight: 600; }
 .contact-directory-social ul { margin: 0; gap: .4rem; }
 .contact-directory-social .social-btn { width: 44px; height: 44px; box-shadow: none; }
-@media (hover: hover) {
-  .contact-directory-row:hover { border-color: #79d9cc; box-shadow: inset 0 0 0 1px #79d9cc42; }
+@media (hover: hover) and (pointer: fine) {
+  .contact-directory-row:hover {
+    border-color: #70c8be;
+    box-shadow: inset 0 1px 0 #b7fff229, 0 6px 16px -8px #020f21;
+  }
+  .contact-directory-row:hover > span:first-child {
+    border-color: #8de6dc;
+    box-shadow: 0 0 0 4px #70dfcf13, 0 0 14px #6ce2d433;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-directory-row {
+      transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+    }
+    .contact-directory-row > span:first-child {
+      transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+    }
+    .contact-directory-row:hover { transform: translateY(-3px); }
+  }
+}
+.contact-directory-row:active {
+  border-color: #8de6dc;
+  box-shadow: inset 0 0 0 1px #8de6dc66;
 }
 .contact-directory a:focus-visible { outline: 2px solid #89f4df; outline-offset: 3px; }
 @container (max-width: 17rem) {
