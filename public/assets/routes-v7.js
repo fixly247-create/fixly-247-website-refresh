@@ -1,28 +1,28 @@
 const clientArtwork = {
   "The Install Guys": {
-    "src": "/assets/client-install-v7.webp",
-    "width": 640,
-    "height": 410
+    "src": "/assets/client-install-clear.svg",
+    "width": 472,
+    "height": 316
   },
   "EXIT Realty Prime": {
-    "src": "/assets/client-exit-v7.webp",
-    "width": 640,
-    "height": 352
+    "src": "/assets/client-exit-clear.svg",
+    "width": 600,
+    "height": 340
   },
   "CLAN Group of Companies": {
-    "src": "/assets/client-clan-v7.webp",
-    "width": 640,
-    "height": 231
+    "src": "/assets/client-clan-clear.svg",
+    "width": 1370,
+    "height": 520
   },
   "Powerwing": {
-    "src": "/assets/client-powerwing-v7.webp",
-    "width": 447,
-    "height": 447
+    "src": "/assets/client-powerwing-clear.svg",
+    "width": 382,
+    "height": 324
   },
   "Communica": {
-    "src": "/assets/client-communica-v7.webp",
-    "width": 640,
-    "height": 535
+    "src": "/assets/client-communica-clear.svg",
+    "width": 335,
+    "height": 264
   }
 };
 import{S as e,Y as t,a as n,g as r,n as i,o as a,q as o}from"./FxButton-wTRx8lQl-r3.js";import{t as s}from"./arrow-up-right-BJ5DByi8-r3.js";import{c,d as l,o as u,r as d}from"./index-Bh4TB2wW-r3.js";import{a as f,i as p,n as m,r as h,t as g}from"./Reveal-Ry-p7UGU-r3.js";import{t as _}from"./SectionHeading-Cpe4nQLW-r3.js";var v=n(`check-check`,[[`path`,{d:`M18 6 7 17l-5-5`,key:`116fxf`}],[`path`,{d:`m22 10-7.5 7.5L13 16`,key:`ke71qq`}]]),y=n(`pause`,[[`rect`,{x:`14`,y:`3`,width:`5`,height:`18`,rx:`1`,key:`kaeet6`}],[`rect`,{x:`5`,y:`3`,width:`5`,height:`18`,rx:`1`,key:`1wsw3u`}]]),b=n(`play`,[[`path`,{d:`M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z`,key:`10ikf1`}]]),x=t(o(),1),S=e(),C=[{name:`Order inquiry`,messages:[{from:`customer`,text:`Hi! My order hasn't arrived yet. Can you check it for me?`},{from:`agent`,text:`Of course! Could you share your order number, please?`},{from:`customer`,text:`Sure, it's #48213.`},{from:`agent`,text:`Thanks! It's out for delivery and should reach you today. 📦`}]},{name:`Service question`,messages:[{from:`customer`,text:`Do you offer weekend appointments?`},{from:`agent`,text:`Yes, we do! Saturday mornings are available. Shall I book one?`},{from:`customer`,text:`Yes please, 10 am works.`},{from:`agent`,text:`Done ✅ You'll receive a confirmation email shortly.`}]},{name:`Billing help`,messages:[{from:`customer`,text:`I was charged twice this month.`},{from:`agent`,text:`Sorry about that! Let me look into it right away.`},{from:`agent`,text:`I've found the duplicate and requested a refund for you.`},{from:`customer`,text:`That was quick, thank you! 🙌`}]}];function w(){

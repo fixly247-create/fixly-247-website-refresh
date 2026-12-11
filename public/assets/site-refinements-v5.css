@@ -87,3 +87,5 @@ main .bg-hero::after {
 main .contact-directory {
   background: radial-gradient(ellipse at 95% 0%, rgb(37 133 156 / 50%), transparent 58%), var(--navy);
 }
+
+.fx-clients-strip .fx-client-logo { mix-blend-mode: normal; background: transparent; }

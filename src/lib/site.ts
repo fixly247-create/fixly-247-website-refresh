@@ -15,11 +15,11 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import clanLogo from "@/assets/clients/clan-group-logo.png";
-import exitRealtyLogo from "@/assets/clients/exit-realty-prime-logo.png";
-import installGuysLogo from "@/assets/clients/the-install-guys-logo.png";
-import powerwingLogo from "@/assets/clients/powerwing-logo.png";
-import communicaLogo from "@/assets/clients/communica-logo.png";
+import clanLogo from "@/assets/clients/client-clan-clear.svg";
+import exitRealtyLogo from "@/assets/clients/client-exit-clear.svg";
+import installGuysLogo from "@/assets/clients/client-install-clear.svg";
+import powerwingLogo from "@/assets/clients/client-powerwing-clear.svg";
+import communicaLogo from "@/assets/clients/client-communica-clear.svg";
 
 export const CONTACT = {
   phoneDisplay: "+1 315 300 7069",
@@ -37,11 +37,11 @@ export const SOCIAL_LINKS = {
 
 /** Client logos for the homepage "Our Clients" strip. `shape` balances wide vs. tall marks optically. */
 export const CLIENTS: { name: string; src: string; width: number; height: number; shape: "wide" | "tall" }[] = [
-  { name: "The Install Guys", src: installGuysLogo, width: 525, height: 351, shape: "tall" },
-  { name: "Powerwing", src: powerwingLogo, width: 470, height: 164, shape: "wide" },
-  { name: "EXIT Realty Prime", src: exitRealtyLogo, width: 596, height: 334, shape: "tall" },
-  { name: "CLAN Group of Companies", src: clanLogo, width: 534, height: 198, shape: "wide" },
-  { name: "Communica", src: communicaLogo, width: 241, height: 187, shape: "tall" },
+  { name: "The Install Guys", src: installGuysLogo, width: 472, height: 316, shape: "tall" },
+  { name: "Powerwing", src: powerwingLogo, width: 382, height: 324, shape: "wide" },
+  { name: "EXIT Realty Prime", src: exitRealtyLogo, width: 600, height: 340, shape: "tall" },
+  { name: "CLAN Group of Companies", src: clanLogo, width: 1370, height: 520, shape: "wide" },
+  { name: "Communica", src: communicaLogo, width: 335, height: 264, shape: "tall" },
 ];
 
 export const NAV_ITEMS = [
