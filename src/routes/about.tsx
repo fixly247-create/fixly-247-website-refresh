@@ -55,12 +55,12 @@ function AboutPage() {
 
       <section className="section">
         <div className="container-site grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-          <Reveal className="mx-auto w-full max-w-md lg:max-w-none">
-            <figure className="portrait">
+          <Reveal className="mx-auto w-full max-w-xl lg:max-w-none">
+            <figure className="portrait relative overflow-hidden rounded-[1.75rem] border border-teal/15 bg-white shadow-[0_26px_75px_-38px_rgba(1,45,68,.48)]">
               <img
                 src={founderSrc}
                 alt="The founder of Fixly 247 working at a laptop in an office"
-                className="aspect-[4/5] w-full object-cover object-[60%_center]"
+                className="block aspect-[4/3] w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.025] md:aspect-[5/4] lg:aspect-[4/3]"
                 width={1451}
                 height={1084}
               />
