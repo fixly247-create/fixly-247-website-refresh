@@ -1161,6 +1161,3 @@
   border-top: 2px solid #428d96;
 }
 .fx-easy-steps .step-label { color: #9ee4dd; font-weight: 700; }
-@media (min-width: 64rem) {
-  footer .fx-footer-columns { grid-template-columns: 1.25fr .8fr 1.2fr 1fr; }
-}

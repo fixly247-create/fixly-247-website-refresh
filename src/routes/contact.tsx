@@ -16,7 +16,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=245bf8f" }],
+    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=pills2" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -143,7 +143,14 @@ function ContactPage() {
       </PageHero>
 
       <section className="section">
-        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+        <div className="container-site contact-layout">
+          <div className="contact-message">
+            <h2>Your business deserves better support.</h2>
+            <p>When your customers call, write or need a follow-up, our team picks up the conversation where it left off. Tell us where you need a hand.</p>
+          </div>
+          <Reveal delay={0.1}>
+            <EnquiryForm />
+          </Reveal>
           <Reveal>
             <aside className="contact-directory" aria-labelledby="contact-directory-title">
               <h2 id="contact-directory-title">Reach out to us</h2>
@@ -153,10 +160,10 @@ function ContactPage() {
                   { label: "WhatsApp", value: CONTACT.whatsappDisplay, href: SOCIAL_LINKS.whatsapp, Icon: WhatsAppIcon },
                   { label: "Email", value: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
                 ].map(({ label, value, href, Icon }) => (
-                  <a key={label} href={href} className="contact-directory-row"
+                  <a key={label} href={href} aria-label={`${label}: ${value}`} className="contact-pill"
                     {...(label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     <span><Icon className="size-5" /></span>
-                    <span><span>{label}</span><strong>{value}</strong></span>
+                    <strong>{value}</strong>
                   </a>
                 ))}
               </div>
@@ -167,9 +174,7 @@ function ContactPage() {
             </aside>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <EnquiryForm />
-          </Reveal>
+
         </div>
       </section>
     </>
