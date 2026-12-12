@@ -233,15 +233,15 @@ function HowItWorks() {
             on your requirements.
           </p>
         </SectionHeading>
-        <RevealGroup className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6" stagger={0.08}>
+        <ol className="fx-easy-steps">
           {STEPS.map((step, i) => (
-            <RevealItem key={step.title} className="step-item">
+            <li key={step.title}>
               <span className="step-label">Step {i + 1}</span>
               <h3 className="mt-4 text-lg font-bold text-on-dark">{step.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">{step.description}</p>
-            </RevealItem>
+            </li>
           ))}
-        </RevealGroup>
+        </ol>
         <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-5">
           <p className="text-lg font-semibold text-on-dark">Ready to talk?</p>
           <FxLink to="/contact" variant="teal">Request a Quote</FxLink>

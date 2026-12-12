@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone } from "lucide-react";
-import { CONTACT, NAV_ITEMS, SOCIAL_LINKS } from "@/lib/site";
+import { CONTACT, NAV_ITEMS, SERVICES, SOCIAL_LINKS } from "@/lib/site";
 import { WhatsAppIcon } from "./BrandIcons";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
@@ -8,7 +8,7 @@ import { SocialLinks } from "./SocialLinks";
 export function SiteFooter() {
   return (
     <footer className="bg-navy on-dark" data-header-tone="dark">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr] lg:py-20">
+      <div className="container-site fx-footer-columns grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr] lg:py-20">
         <div className="max-w-sm">
           <Logo onDark size="lg" />
           <p className="mt-6 text-sm leading-relaxed text-on-dark-muted">
@@ -21,7 +21,7 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-teal-glow">Explore</h2>
           <ul className="mt-5 grid gap-3">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.filter((item) => item.to !== "/services").map((item) => (
               <li key={item.to}>
                 <Link
                   to={item.to}
@@ -33,6 +33,13 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
+
+        <section aria-label="Services">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-teal-glow"><Link to="/services">Services</Link></h2>
+          <ul className="mt-5 grid gap-3 text-sm text-on-dark-muted">
+            {SERVICES.map((service) => <li key={service.title}>{service.title}</li>)}
+          </ul>
+        </section>
 
         <div>
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-teal-glow">Contact</h2>

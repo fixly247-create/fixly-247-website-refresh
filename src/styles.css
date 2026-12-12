@@ -1147,3 +1147,20 @@
 .svc-show__icon { display: inline-grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 1.25rem; background: color-mix(in oklab, var(--primary) 22%, transparent); color: var(--primary); box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent), 0 12px 40px -14px var(--primary); animation: float-soft 5s ease-in-out infinite; }
 .svc-show__ghost { position: absolute; right: -2.5rem; bottom: -2.5rem; width: 15rem; height: 15rem; color: var(--primary); opacity: 0.1; pointer-events: none; animation: float-soft 8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .svc-show__icon, .svc-show__ghost { animation: none; } }
+
+.fx-easy-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+}
+.fx-easy-steps > li {
+  padding: 1.25rem 0;
+  border-top: 2px solid #428d96;
+}
+.fx-easy-steps .step-label { color: #9ee4dd; font-weight: 700; }
+@media (min-width: 64rem) {
+  footer .fx-footer-columns { grid-template-columns: 1.25fr .8fr 1.2fr 1fr; }
+}
