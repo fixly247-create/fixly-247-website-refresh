@@ -70,13 +70,14 @@ export function SiteHeader() {
 
   const shownTone: Tone = open ? "light" : tone;
   const onDark = shownTone !== "light";
+  const cinematicHome = pathname === "/";
 
   return (
     <header className="site-header" data-tone={shownTone}>
       <div className="container-site flex h-20 items-center justify-between gap-6">
         <Logo onDark={onDark} />
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className={cinematicHome ? "hidden" : "hidden items-center gap-7 lg:flex"}>
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
@@ -90,12 +91,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <FxLink to="/contact" variant="teal" size="sm" className="hidden sm:inline-flex">
+          <FxLink to="/contact" variant="teal" size="sm" className={cinematicHome ? "hidden" : "hidden sm:inline-flex"}>
             Get Custom Pricing
           </FxLink>
           <button
             type="button"
-            className="menu-toggle lg:hidden"
+            className={cinematicHome ? "menu-toggle" : "menu-toggle lg:hidden"}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -111,7 +112,7 @@ export function SiteHeader() {
           <motion.div
             id="mobile-menu"
             key="mobile-menu"
-            className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
+            className={cinematicHome ? "absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background" : "absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background lg:hidden"}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
