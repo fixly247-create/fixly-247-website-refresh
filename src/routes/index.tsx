@@ -40,7 +40,7 @@ function HomePage() {
 
 function Hero() {
   return (
-    <section className="bg-hero on-dark hero-offset" data-header-tone="dark">
+    <section className="home-hero bg-hero on-dark hero-offset" data-header-tone="dark">
       <div className="container-site grid gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-32">
         <motion.div variants={introParent} initial="hidden" animate="show">
           <motion.p variants={introChild} className="eyebrow">Customer support outsourcing</motion.p>
@@ -66,7 +66,7 @@ function Hero() {
           </motion.div>
         </motion.div>
 
-        <PhoneChat />
+        <div className="hero-chat lg:self-center"><PhoneChat /></div>
       </div>
     </section>
   );

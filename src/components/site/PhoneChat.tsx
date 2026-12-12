@@ -165,9 +165,18 @@ export function PhoneChat() {
     return () => clearTimeout(t);
   }, [playing, shown, typing, messages.length]);
 
-  return (<section className="laptop-demo" aria-label="Example support workspace">
-<header>Fixly 247 Support<button type="button" aria-label={playing ? "Pause demo" : "Play demo"} onClick={()=>setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button></header>
-<nav aria-label="Support channels">{CONVERSATIONS.map((item,i)=><button type="button" key={item.channel} aria-pressed={conv===i} onClick={()=>{setConv(i);setTyping(false);setShown(playing?1:item.messages.length)}}>{item.channel}</button>)}</nav>
-<article><h2>{CONVERSATIONS[conv]!.name}</h2><ol key={conv} className={conv===1?"live-thread":""}>{messages.slice(0,shown).map((m,i)=><li key={i}><b>{m.from==="agent"?"Fixly support":"Customer"}</b>{m.text}</li>)}</ol></article>
-</section>);
+  const conversation = CONVERSATIONS[conv]!;
+  return (
+    <section className="fx-handset" aria-label="Example support conversation">
+      <header><small>Fixly 247 Support</small><h2>{conversation.channel}</h2></header>
+      <article><h3>{conversation.name}</h3>
+        <ol key={conv}>{messages.slice(Math.max(0, shown - 3), shown).map((message, index) => (
+          <li key={shown - Math.min(shown, 3) + index} data-from={message.from}>
+            <b>{message.from === "agent" ? "Fixly support" : "Customer"}</b>{message.text}
+          </li>
+        ))}</ol>
+        {typing && <small>Writing a reply…</small>}
+      </article>
+    </section>
+  );
 }
