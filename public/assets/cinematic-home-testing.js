@@ -15,6 +15,8 @@
     var bounds=stage.getBoundingClientRect(),dist=Math.max(1,bounds.height-innerHeight);
     var pct=Math.max(0,Math.min(1,-bounds.top/dist));
     stage.style.setProperty("--fx-scene-progress",String(pct));
+    stage.style.setProperty("--fx-scene-scale",String(1.04+pct*.085));
+    stage.style.setProperty("--fx-wave-y",String((1-pct)*100)+"%");
     pending=false;
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
