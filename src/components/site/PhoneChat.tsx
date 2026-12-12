@@ -1,4 +1,4 @@
-import { CheckCheck, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Msg = { from: "customer" | "agent"; text: string };
@@ -33,7 +33,7 @@ const CONVERSATIONS: { name: string; messages: Msg[] }[] = [
   },
 ];
 
-/** Animated smartphone showing a looping support chat. Pausable; static for reduced-motion visitors. */
+/** Support inbox showing a looping support chat. Pausable; static for reduced-motion visitors. */
 export function PhoneChat() {
   const [conv, setConv] = useState(0);
   const [shown, setShown] = useState(1);
@@ -61,43 +61,21 @@ export function PhoneChat() {
     return () => clearTimeout(t);
   }, [playing, shown, typing, messages.length]);
 
-  const next = messages[shown];
   return (
-    <div className="phone-wrap">
-      <div className="phone" aria-label="Example customer support chat" role="img">
-        <div className="phone__notch" />
-        <div className="phone__screen">
-          <div className="phone__bar">
-            <span className="phone__avatar">F</span>
-            <div className="min-w-0">
-              <p className="phone__title">Fixly 247 Support</p>
-              <p className="phone__status">{typing ? "typing…" : "Online"}</p>
-            </div>
-            <span className="phone__topic">{CONVERSATIONS[conv]!.name}</span>
-          </div>
-          <div className="phone__chat" key={conv}>
-            {messages.slice(0, shown).map((m, i) => (
-              <div key={i} className={`bubble bubble--${m.from}`}>
-                {m.text}
-                {m.from === "customer" && (
-                  <span className="bubble__meta"><CheckCheck className={i < shown - 1 || shown === messages.length ? "is-read" : ""} /></span>
-                )}
-              </div>
-            ))}
-            {typing && next && (
-              <div className={`bubble bubble--${next.from} bubble--typing`} aria-hidden="true">
-                <span /><span /><span />
-              </div>
-            )}
-          </div>
-          <div className="phone__input">Type a message…</div>
-        </div>
+    <section className="fx-inbox" aria-label="Example support conversation">
+      <header><span>Fixly 247 / Support inbox</span>
+        <button type="button" aria-label={playing ? "Pause conversation" : "Play conversation"} onClick={() => setPlaying(!playing)}>
+          {playing ? <Pause size={16}/> : <Play size={16}/>}
+        </button>
+      </header>
+      <div className="fx-ticket">
+        <small>Ticket #{48213 + conv}</small>
+        <h2>{CONVERSATIONS[conv]!.name}</h2>
+        <ol key={conv}>{messages.slice(0, shown).map((m, i) => (
+          <li key={i} data-from={m.from}><b>{m.from === "agent" ? "Fixly support" : "Customer"}</b><p>{m.text}</p></li>
+        ))}</ol>
+        <small>{typing ? "Writing a reply…" : shown === messages.length ? "Conversation complete" : "Conversation open"}</small>
       </div>
-      <span className="phone-notify" key={`n-${conv}`} aria-hidden="true">New message</span>
-      <button type="button" className="phone-toggle" onClick={() => setPlaying((p) => !p)}>
-        {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-        {playing ? "Pause chat" : "Play chat"}
-      </button>
-    </div>
+    </section>
   );
 }

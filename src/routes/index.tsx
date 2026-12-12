@@ -46,8 +46,8 @@ function Hero() {
         <motion.div variants={introParent} initial="hidden" animate="show">
           <motion.p variants={introChild} className="eyebrow">Customer support outsourcing</motion.p>
           <motion.h1 variants={introChild} className="mt-6 text-[2.6rem] font-extrabold leading-[1.03] sm:text-6xl lg:text-[4.4rem]">
-            Outsourced Customer Support for{" "}
-            <span className="display-accent">Growing Businesses</span>
+            Your business deserves{" "}
+            <span className="display-accent">better support.</span>
           </motion.h1>
           <motion.p variants={introChild} className="mt-7 max-w-xl text-lg leading-relaxed text-on-dark-muted">
             Fixly 247 handles your customer emails, live chats and phone calls remotely, so you and
@@ -67,16 +67,7 @@ function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          className="lg:self-center"
-          initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -3 }}
-          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-          transition={{ delay: 0.55, duration: 1.1, ease }}
-        >
-          <div className="float-soft">
-          <PhoneChat />
-          </div>
-        </motion.div>
+        <PhoneChat />
       </div>
     </section>
   );

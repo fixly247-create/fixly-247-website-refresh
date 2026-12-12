@@ -16,7 +16,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=pills2" }],
+    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=connect3" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -153,7 +153,7 @@ function ContactPage() {
           </Reveal>
           <Reveal>
             <aside className="contact-directory" aria-labelledby="contact-directory-title">
-              <h2 id="contact-directory-title">Reach out to us</h2>
+              <h2 id="contact-directory-title">Let’s Connect</h2>
               <div className="contact-directory-list">
                 {[
                   { label: "Phone", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, Icon: Phone },

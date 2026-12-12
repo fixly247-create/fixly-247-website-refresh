@@ -103,3 +103,20 @@ main .contact-directory {
   border-top: 2px solid #428d96;
 }
 .fx-easy-steps .step-label { color: #9ee4dd; font-weight: 700; }
+
+.fx-inbox { width: min(100%, 31rem); margin-inline: auto; border-radius: 1.25rem; overflow: hidden; background: #f2f8f7; color: #102e40; box-shadow: 0 18px 55px #00142044; }
+.fx-inbox > header { display: flex; align-items: center; justify-content: space-between; background: #104854; color: white; padding: .6rem 1.4rem; font-weight: 700; }
+.fx-inbox button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #93bec2; }
+.fx-ticket { padding: clamp(1rem, 3vw, 2rem); }
+.fx-ticket small { color: #39616a; font-size: .8rem; }
+.fx-ticket h2 { color: #102e40; font-size: 1.6rem; font-weight: 750; }
+.fx-ticket ol { min-height: 22rem; margin: 1rem 0; padding: 0; list-style: none; }
+.fx-ticket li { position: relative; padding: 0 0 .9rem 1rem; border-left: 2px solid #bfdad7; }
+.fx-ticket li::before { content: ""; position: absolute; top: .4rem; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: #77959b; }
+.fx-ticket li[data-from="agent"]::before { background: #008374; }
+.fx-ticket li b { color: #155d60; font-size: .76rem; }
+.fx-ticket li p { color: #102e40; font-size: .94rem; line-height: 1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-ticket li { animation: fx-ticket-arrive .25s ease-out both; }
+  @keyframes fx-ticket-arrive { from { opacity: 0; transform: translateY(.25rem); } }
+}
