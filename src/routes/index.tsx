@@ -66,7 +66,16 @@ function Hero() {
           </motion.div>
         </motion.div>
 
-        <div className="hero-chat lg:self-center"><PhoneChat /></div>
+        <motion.div
+          className="lg:self-center"
+          initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -3 }}
+          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+          transition={{ delay: 0.55, duration: 1.1, ease }}
+        >
+          <div className="float-soft">
+          <PhoneChat />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

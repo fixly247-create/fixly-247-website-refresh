@@ -16,7 +16,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=brand5" }],
+    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=245bf8f" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -143,27 +143,20 @@ function ContactPage() {
       </PageHero>
 
       <section className="section">
-        <div className="container-site contact-layout">
-          <div className="contact-message">
-            <h2>Your customers are in good hands.</h2>
-            <p>We listen, answer in your voice, and follow up until the issue is settled. That’s how we help your customers feel heard and happy to come back.</p>
-          </div>
-          <Reveal delay={0.1}>
-            <EnquiryForm />
-          </Reveal>
+        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <Reveal>
             <aside className="contact-directory" aria-labelledby="contact-directory-title">
-              <h2 id="contact-directory-title">Let’s Connect</h2>
+              <h2 id="contact-directory-title">Reach out to us</h2>
               <div className="contact-directory-list">
                 {[
                   { label: "Phone", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, Icon: Phone },
                   { label: "WhatsApp", value: CONTACT.whatsappDisplay, href: SOCIAL_LINKS.whatsapp, Icon: WhatsAppIcon },
                   { label: "Email", value: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
                 ].map(({ label, value, href, Icon }) => (
-                  <a key={label} href={href} aria-label={`${label}: ${value}`} className="contact-pill"
+                  <a key={label} href={href} className="contact-directory-row"
                     {...(label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     <span><Icon className="size-5" /></span>
-                    <strong>{value}</strong>
+                    <span><span>{label}</span><strong>{value}</strong></span>
                   </a>
                 ))}
               </div>
@@ -174,7 +167,9 @@ function ContactPage() {
             </aside>
           </Reveal>
 
-
+          <Reveal delay={0.1}>
+            <EnquiryForm />
+          </Reveal>
         </div>
       </section>
     </>

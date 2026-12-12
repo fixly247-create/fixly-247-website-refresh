@@ -1,143 +1,39 @@
+import { CheckCheck, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Msg = { from: "customer" | "agent"; text: string };
 
-const CONVERSATIONS: {name:string; channel:string; messages:Msg[]}[] = [
+const CONVERSATIONS: { name: string; messages: Msg[] }[] = [
   {
-    "name": "Where is my order?",
-    "channel": "Email",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "Could you check whether order #48213 has shipped?"
-      },
-      {
-        "from": "agent",
-        "text": "I checked with dispatch. Your parcel is on its way and is due Thursday. I’ve emailed your tracking link."
-      }
-    ]
+    name: "Order enquiry",
+    messages: [
+      { from: "customer", text: "Hi! My order hasn't arrived yet. Can you check it for me?" },
+      { from: "agent", text: "Of course! Could you share your order number, please?" },
+      { from: "customer", text: "Sure, it's #48213." },
+      { from: "agent", text: "Thanks! It's out for delivery and should reach you today. 📦" },
+    ],
   },
   {
-    "name": "Account access",
-    "channel": "Live chat",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "My sign-in link has expired. Can you help?"
-      },
-      {
-        "from": "agent",
-        "text": "I’ve sent a fresh link to your registered email. Please use the newest one."
-      },
-      {
-        "from": "customer",
-        "text": "I’m back in. Thank you!"
-      }
-    ]
+    name: "Service question",
+    messages: [
+      { from: "customer", text: "Do you offer weekend appointments?" },
+      { from: "agent", text: "Yes, we do! Saturday mornings are available. Shall I book one?" },
+      { from: "customer", text: "Yes please, 10 am works." },
+      { from: "agent", text: "Done ✅ You'll receive a confirmation email shortly." },
+    ],
   },
   {
-    "channel": "E-commerce",
-    "name": "Size exchange · Order #48213",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "The jacket is too small. Could I exchange it for a medium?"
-      },
-      {
-        "from": "agent",
-        "text": "I checked your order and we have medium in stock. I’ve emailed a prepaid return label."
-      },
-      {
-        "from": "customer",
-        "text": "When will the replacement ship?"
-      },
-      {
-        "from": "agent",
-        "text": "Once the carrier scans your return, we’ll dispatch the medium and email your tracking link."
-      }
-    ]
+    name: "Billing help",
+    messages: [
+      { from: "customer", text: "I was charged twice this month." },
+      { from: "agent", text: "Sorry about that! Let me look into it right away." },
+      { from: "agent", text: "I've found the duplicate and requested a refund for you." },
+      { from: "customer", text: "That was quick, thank you! 🙌" },
+    ],
   },
-  {
-    "channel": "Phone",
-    "name": "Callback request",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "I missed the technician’s call. Can someone ring me after three?"
-      },
-      {
-        "from": "agent",
-        "text": "I’ve logged your callback for after 3 pm and added your note so you won’t have to explain again."
-      }
-    ]
-  },
-  {
-    "channel": "Scheduling",
-    "name": "Move a booking",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "Could I move my Thursday booking to Friday afternoon?"
-      },
-      {
-        "from": "agent",
-        "text": "Friday at 2 pm is available. Does that suit you?"
-      },
-      {
-        "from": "customer",
-        "text": "Yes, thank you."
-      },
-      {
-        "from": "agent",
-        "text": "You’re booked for Friday at 2. I’ve sent your updated confirmation."
-      }
-    ]
-  },
-  {
-    "channel": "Lead outreach",
-    "name": "Discovery call",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "We’re interested in support during our evening rush."
-      },
-      {
-        "from": "agent",
-        "text": "Which hours are busiest, and how many calls do you receive?"
-      },
-      {
-        "from": "customer",
-        "text": "Around 30 calls between five and eight."
-      },
-      {
-        "from": "agent",
-        "text": "I’ve added those details to your discovery call so the team can discuss evening coverage."
-      }
-    ]
-  },
-  {
-    "channel": "After-sales",
-    "name": "Setup follow-up",
-    "messages": [
-      {
-        "from": "customer",
-        "text": "My new headset arrived, but nobody can hear me."
-      },
-      {
-        "from": "agent",
-        "text": "Could you select the headset under microphone input and try a test call?"
-      },
-      {
-        "from": "customer",
-        "text": "That worked. They can hear me now."
-      },
-      {
-        "from": "agent",
-        "text": "Glad it’s working. I’ve emailed those steps in case you need them again."
-      }
-    ]
-  }
 ];
+
+/** Animated smartphone showing a looping support chat. Pausable; static for reduced-motion visitors. */
 export function PhoneChat() {
   const [conv, setConv] = useState(0);
   const [shown, setShown] = useState(1);
@@ -165,18 +61,43 @@ export function PhoneChat() {
     return () => clearTimeout(t);
   }, [playing, shown, typing, messages.length]);
 
-  const conversation = CONVERSATIONS[conv]!;
+  const next = messages[shown];
   return (
-    <section className="fx-handset" aria-label="Example support conversation">
-      <header><small>Fixly 247 Support</small><h2>{conversation.channel}</h2></header>
-      <article><h3>{conversation.name}</h3>
-        <ol key={conv}>{messages.slice(Math.max(0, shown - 3), shown).map((message, index) => (
-          <li key={shown - Math.min(shown, 3) + index} data-from={message.from}>
-            <b>{message.from === "agent" ? "Fixly support" : "Customer"}</b>{message.text}
-          </li>
-        ))}</ol>
-        {typing && <small>Writing a reply…</small>}
-      </article>
-    </section>
+    <div className="phone-wrap">
+      <div className="phone" aria-label="Example customer support chat" role="img">
+        <div className="phone__notch" />
+        <div className="phone__screen">
+          <div className="phone__bar">
+            <span className="phone__avatar">F</span>
+            <div className="min-w-0">
+              <p className="phone__title">Fixly 247 Support</p>
+              <p className="phone__status">{typing ? "typing…" : "Online"}</p>
+            </div>
+            <span className="phone__topic">{CONVERSATIONS[conv]!.name}</span>
+          </div>
+          <div className="phone__chat" key={conv}>
+            {messages.slice(0, shown).map((m, i) => (
+              <div key={i} className={`bubble bubble--${m.from}`}>
+                {m.text}
+                {m.from === "customer" && (
+                  <span className="bubble__meta"><CheckCheck className={i < shown - 1 || shown === messages.length ? "is-read" : ""} /></span>
+                )}
+              </div>
+            ))}
+            {typing && next && (
+              <div className={`bubble bubble--${next.from} bubble--typing`} aria-hidden="true">
+                <span /><span /><span />
+              </div>
+            )}
+          </div>
+          <div className="phone__input">Type a message…</div>
+        </div>
+      </div>
+      <span className="phone-notify" key={`n-${conv}`} aria-hidden="true">New message</span>
+      <button type="button" className="phone-toggle" onClick={() => setPlaying((p) => !p)}>
+        {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+        {playing ? "Pause chat" : "Play chat"}
+      </button>
+    </div>
   );
 }
