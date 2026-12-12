@@ -1178,3 +1178,22 @@
   .fx-ticket li { animation: fx-ticket-arrive .25s ease-out both; }
   @keyframes fx-ticket-arrive { from { opacity: 0; transform: translateY(.25rem); } }
 }
+
+:root { --navy: #013c5a; --navy-deep: #012c43; --teal: #25859c; --primary: #196f84; --ring: #25859c; --accent: #dceff3; --background: #f5f8f9; --muted: #e8f2f4; --border: #c7dce1; }
+section.bg-hero, section.home-hero { background: radial-gradient(ellipse at 95% 15%, #25859c80, transparent 52%), linear-gradient(115deg,#012c43,#013c5a 62%,#165f75); }
+.bg-navy, footer.bg-navy { background-color: #013c5a; }
+.laptop-demo { position:relative; margin:0 auto 1.2rem; width:min(94%,36rem); border:.55rem solid #182f3b; border-top-width:.85rem; border-radius:1rem 1rem .35rem .35rem; background:#eff6f8; color:#013c5a; box-shadow:0 .9rem 2.3rem #001d3040; }
+.laptop-demo::before {content:"";position:absolute;top:-.55rem;left:50%;width:4px;height:4px;border-radius:50%;background:#86aab5;}
+.laptop-demo::after {content:"";position:absolute;top:100%;left:-4%;width:108%;height:.7rem;border-radius:0 0 45% 45%;background:linear-gradient(#adc4cd,#688996);}
+.laptop-demo header {display:flex;align-items:center;justify-content:space-between;background:#013c5a;color:white;padding:.5rem 1rem;font-weight:700;}
+.laptop-demo button {min-height:44px;padding:.3rem .7rem;cursor:pointer;}
+.laptop-demo nav {display:flex;gap:.5rem;padding:.3rem .8rem;background:#dcecf0;}
+.laptop-demo nav [aria-pressed=true] {color:#013c5a;font-weight:750;box-shadow:inset 0 -3px #25859c;}
+.laptop-demo article {padding:.8rem 1rem;min-height:19rem;}
+.laptop-demo h2 {font-weight:750;color:#013c5a;font-size:1.1rem;}
+.laptop-demo ol {padding:0;list-style:none;margin-top:.5rem;}
+.laptop-demo li {font-size:.86rem;line-height:1.4;padding:.5rem 0;border-top:1px solid #bfd7df;}
+.laptop-demo li b {color:#176278;display:block;font-size:.75rem;}
+.laptop-demo .live-thread li {border:0;border-radius:.8rem;background:#fff;margin:.45rem 12% .45rem 0;padding:.45rem .75rem;}
+.laptop-demo .live-thread li:nth-child(even) {margin:0 0 0 12%;background:#cce9ee;}
+@media(prefers-reduced-motion:no-preference){.laptop-demo li{animation:fx-ticket-arrive .24s ease-out both;}}

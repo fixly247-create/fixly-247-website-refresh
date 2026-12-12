@@ -1,39 +1,45 @@
-import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Msg = { from: "customer" | "agent"; text: string };
 
-const CONVERSATIONS: { name: string; messages: Msg[] }[] = [
+const CONVERSATIONS: {name:string; channel:string; messages:Msg[]}[] = [
   {
-    name: "Order enquiry",
-    messages: [
-      { from: "customer", text: "Hi! My order hasn't arrived yet. Can you check it for me?" },
-      { from: "agent", text: "Of course! Could you share your order number, please?" },
-      { from: "customer", text: "Sure, it's #48213." },
-      { from: "agent", text: "Thanks! It's out for delivery and should reach you today. 📦" },
-    ],
+    "name": "Where is my order?",
+    "channel": "Email",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "Could you check whether order #48213 has shipped?"
+      },
+      {
+        "from": "agent",
+        "text": "I checked with dispatch. Your parcel is on its way and is due Thursday. I’ve emailed your tracking link."
+      }
+    ]
   },
   {
-    name: "Service question",
-    messages: [
-      { from: "customer", text: "Do you offer weekend appointments?" },
-      { from: "agent", text: "Yes, we do! Saturday mornings are available. Shall I book one?" },
-      { from: "customer", text: "Yes please, 10 am works." },
-      { from: "agent", text: "Done ✅ You'll receive a confirmation email shortly." },
-    ],
-  },
-  {
-    name: "Billing help",
-    messages: [
-      { from: "customer", text: "I was charged twice this month." },
-      { from: "agent", text: "Sorry about that! Let me look into it right away." },
-      { from: "agent", text: "I've found the duplicate and requested a refund for you." },
-      { from: "customer", text: "That was quick, thank you! 🙌" },
-    ],
-  },
+    "name": "Appointment scheduling",
+    "channel": "Live chat",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "Can I move my appointment to Saturday?"
+      },
+      {
+        "from": "agent",
+        "text": "Of course. Would 10 am work for you?"
+      },
+      {
+        "from": "customer",
+        "text": "That’s perfect, thank you!"
+      },
+      {
+        "from": "agent",
+        "text": "You’re booked. Your confirmation is on its way."
+      }
+    ]
+  }
 ];
-
-/** Support inbox showing a looping support chat. Pausable; static for reduced-motion visitors. */
 export function PhoneChat() {
   const [conv, setConv] = useState(0);
   const [shown, setShown] = useState(1);
@@ -61,21 +67,9 @@ export function PhoneChat() {
     return () => clearTimeout(t);
   }, [playing, shown, typing, messages.length]);
 
-  return (
-    <section className="fx-inbox" aria-label="Example support conversation">
-      <header><span>Fixly 247 / Support inbox</span>
-        <button type="button" aria-label={playing ? "Pause conversation" : "Play conversation"} onClick={() => setPlaying(!playing)}>
-          {playing ? <Pause size={16}/> : <Play size={16}/>}
-        </button>
-      </header>
-      <div className="fx-ticket">
-        <small>Ticket #{48213 + conv}</small>
-        <h2>{CONVERSATIONS[conv]!.name}</h2>
-        <ol key={conv}>{messages.slice(0, shown).map((m, i) => (
-          <li key={i} data-from={m.from}><b>{m.from === "agent" ? "Fixly support" : "Customer"}</b><p>{m.text}</p></li>
-        ))}</ol>
-        <small>{typing ? "Writing a reply…" : shown === messages.length ? "Conversation complete" : "Conversation open"}</small>
-      </div>
-    </section>
-  );
+  return (<section className="laptop-demo" aria-label="Example support workspace">
+<header>Fixly 247 Support<button type="button" aria-label={playing ? "Pause demo" : "Play demo"} onClick={()=>setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button></header>
+<nav aria-label="Support channels">{CONVERSATIONS.map((item,i)=><button type="button" key={item.channel} aria-pressed={conv===i} onClick={()=>{setConv(i);setTyping(false);setShown(playing?1:item.messages.length)}}>{item.channel}</button>)}</nav>
+<article><h2>{CONVERSATIONS[conv]!.name}</h2><ol key={conv} className={conv===1?"live-thread":""}>{messages.slice(0,shown).map((m,i)=><li key={i}><b>{m.from==="agent"?"Fixly support":"Customer"}</b>{m.text}</li>)}</ol></article>
+</section>);
 }

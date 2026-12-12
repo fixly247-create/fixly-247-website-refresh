@@ -16,7 +16,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=connect3" }],
+    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=brand5" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -145,8 +145,8 @@ function ContactPage() {
       <section className="section">
         <div className="container-site contact-layout">
           <div className="contact-message">
-            <h2>Your business deserves better support.</h2>
-            <p>When your customers call, write or need a follow-up, our team picks up the conversation where it left off. Tell us where you need a hand.</p>
+            <h2>Your customers are in good hands.</h2>
+            <p>We listen, answer in your voice, and follow up until the issue is settled. That’s how we help your customers feel heard and happy to come back.</p>
           </div>
           <Reveal delay={0.1}>
             <EnquiryForm />
