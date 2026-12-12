@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { PhoneChat } from "@/components/site/PhoneChat";
 import illustrationSrc from "@/assets/customer-service-illustration.jpg";
 import { FxLink } from "@/components/site/FxButton";
-import { Reveal, RevealGroup, RevealItem, introChild, introParent } from "@/components/site/Reveal";
+import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CLIENTS, SERVICES, STEPS } from "@/lib/site";
 
@@ -23,8 +22,6 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
 function HomePage() {
   return (
     <>
@@ -39,43 +36,67 @@ function HomePage() {
 }
 
 function Hero() {
-  return (
-    <section className="home-hero bg-hero on-dark hero-offset" data-header-tone="dark">
-      <div className="container-site grid gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:pb-32">
-        <motion.div variants={introParent} initial="hidden" animate="show">
-          <motion.p variants={introChild} className="eyebrow">Customer support outsourcing</motion.p>
-          <motion.h1 variants={introChild} className="mt-6 text-[2.6rem] font-extrabold leading-[1.03] sm:text-6xl lg:text-[4.4rem]">
-            Your business deserves{" "}
-            <span className="display-accent">better support.</span>
-          </motion.h1>
-          <motion.p variants={introChild} className="mt-7 max-w-xl text-lg leading-relaxed text-on-dark-muted">
-            Fixly 247 handles your customer emails, live chats and phone calls remotely, so you and
-            your team can get on with running the business. We work with companies, startups and
-            entrepreneurs, and we set up support around the way your business already works.
-          </motion.p>
-          <motion.p variants={introChild} className="mt-4 max-w-xl font-semibold text-on-dark">
-            Your customers get a real person who knows your business.
-          </motion.p>
-          <motion.div variants={introChild} className="mt-10 flex flex-wrap gap-4">
-            <FxLink to="/contact" variant="teal">
-              Request a Quote
-            </FxLink>
-            <FxLink to="/services" variant="ghost-dark">
-              Explore Our Services
-            </FxLink>
-          </motion.div>
-        </motion.div>
+  const heroRef = useRef<HTMLElement>(null);
+  const waveRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
 
-        <motion.div
-          className="lg:self-center"
-          initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -3 }}
-          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-          transition={{ delay: 0.55, duration: 1.1, ease }}
-        >
-          <div className="float-soft">
-          <PhoneChat />
+  useEffect(() => {
+    const hero = heroRef.current;
+    const wave = waveRef.current;
+    const scene = sceneRef.current;
+    if (!hero || !wave || !scene) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0;
+    function paint() {
+      raf = 0;
+      if (!hero || !wave || !scene) return;
+      if (reducedMotion.matches) {
+        wave.style.transform = "translateY(100%)";
+        scene.style.transform = "scale(1)";
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      const distance = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / distance));
+      wave.style.transform = `translateY(${(1 - progress) * 100}%) scaleX(${1 + progress * 0.1})`;
+      scene.style.transform = `scale(${1.04 + progress * 0.07})`;
+    }
+    function requestPaint() {
+      if (!raf) raf = requestAnimationFrame(paint);
+    }
+    paint();
+    window.addEventListener("scroll", requestPaint, { passive: true });
+    window.addEventListener("resize", requestPaint);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", requestPaint);
+      window.removeEventListener("resize", requestPaint);
+    };
+  }, []);
+
+  return (
+    <section ref={heroRef} className="cinematic-scroll" data-header-tone="dark" aria-label="Fixly 247 introduction">
+      <div className="cinematic-scroll__sticky">
+        <div className="cinematic-scroll__scene" ref={sceneRef} role="img" aria-label="Sunlit modern office workspace with desktop computers" />
+        <div className="cinematic-scroll__tint" />
+        <div className="cinematic-scroll__content container-site">
+          <div className="cinematic-scroll__copy">
+            <p className="eyebrow">Customer support outsourcing</p>
+            <h1>Your business deserves <span>better support.</span></h1>
+            <p>
+              Fixly 247 handles your customer emails, live chats and phone calls remotely, so you and
+              your team can get on with running the business. We work with companies, startups and
+              entrepreneurs, and we set up support around the way your business already works.
+            </p>
+            <p className="cinematic-scroll__assurance">Your customers get a real person who knows your business.</p>
+            <div className="cinematic-scroll__buttons">
+              <FxLink to="/contact" variant="teal">Request a Quote</FxLink>
+              <FxLink to="/services" variant="ghost-dark">Explore Our Services</FxLink>
+            </div>
           </div>
-        </motion.div>
+        </div>
+        <span className="cinematic-scroll__hint" aria-hidden="true">Scroll to explore ↓</span>
+        <div ref={waveRef} className="cinematic-scroll__wave" aria-hidden="true" />
       </div>
     </section>
   );
