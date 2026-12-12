@@ -1,0 +1,37 @@
+/* Cinematic preview ONLY. Keep every original text node, logo image, page and link. */
+.fx-cinema-stage {height:185svh;position:relative;isolation:isolate}
+.fx-cinema-stage > .home-hero {position:sticky!important;top:0;height:100svh!important;min-height:0!important;overflow:hidden!important;display:flex;align-items:center;isolation:isolate;background:#183243!important}
+.fx-cinema-stage > .home-hero::before {
+  content:"";position:absolute;inset:-6%;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(1,30,46,.89),rgba(1,29,42,.34) 70%),
+    linear-gradient(0deg,rgba(1,30,42,.57),transparent 70%),
+    url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1920&q=82") center/cover no-repeat;
+  transform:scale(calc(1.04 + var(--fx-scene-progress,0)*.085));
+  transition:filter .3s;
+}
+.fx-cinema-stage > .home-hero::after {
+  content:"";position:absolute;z-index:5;pointer-events:none;
+  inset:auto -12% -52vh -12%;width:124%;height:65vh;
+  border-radius:50% 50% 0 0/65% 65% 0 0;
+  background:var(--background,#eff4f5);
+  opacity:1;box-shadow:none;border:0;
+  transform:translateY(calc((1 - var(--fx-scene-progress,0))*100%));
+  animation:none!important;
+}
+.fx-cinema-stage > .home-hero > * {position:relative;z-index:2}
+.fx-cinema-stage .hero-copy h1, .fx-cinema-stage .hero-copy h2 {text-shadow:0 8px 42px #001d2b60}
+.fx-cinema-stage .hero-chat {filter:drop-shadow(0 22px 28px rgba(0,12,24,.37))}
+.fx-cinema-stage .btn-fx {box-shadow:0 12px 36px -16px rgba(0,12,24,.75)}
+.fx-cinema-stage ~ section {position:relative}
+@media(max-width:767px) {
+  .fx-cinema-stage {height:158svh}
+  .fx-cinema-stage > .home-hero {overflow:hidden!important}
+  .fx-cinema-stage > .home-hero::before {background-position:56% center}
+  .fx-cinema-stage > .home-hero::after {height:45vh;bottom:-35vh}
+  .fx-cinema-stage .hero-chat {max-width:65vw;max-height:40vh}
+}
+@media(prefers-reduced-motion:reduce) {
+  .fx-cinema-stage {height:auto}
+  .fx-cinema-stage > .home-hero {height:auto!important;min-height:100svh!important;position:relative!important}
+  .fx-cinema-stage > .home-hero::after {display:none}
+}
