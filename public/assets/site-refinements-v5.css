@@ -139,3 +139,13 @@ section.bg-hero, section.home-hero { background: radial-gradient(ellipse at 95% 
 .laptop-demo .live-thread li {border:0;border-radius:.8rem;background:#fff;margin:.45rem 12% .45rem 0;padding:.45rem .75rem;}
 .laptop-demo .live-thread li:nth-child(even) {margin:0 0 0 12%;background:#cce9ee;}
 @media(prefers-reduced-motion:no-preference){.laptop-demo li{animation:fx-ticket-arrive .24s ease-out both;}}
+
+#how-it-works.section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+#how-it-works .fx-easy-steps { grid-template-columns: 1fr; margin-top: 1.6rem; gap: 1rem; }
+#how-it-works .fx-easy-steps h3 { font-size: 1.18rem; margin-top: .5rem; }
+#how-it-works .fx-easy-steps p { font-size: 1rem; margin-top: .5rem; }
+@media (min-width: 64rem) {
+  #how-it-works .fx-easy-steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+.laptop-demo nav {flex-wrap:wrap;gap:0 .25rem;} .laptop-demo nav button {font-size:.8rem;}

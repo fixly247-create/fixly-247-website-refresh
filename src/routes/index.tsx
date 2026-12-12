@@ -31,7 +31,6 @@ function HomePage() {
       <Hero />
       <Intro />
       <OurSolutions />
-      <WhyOutsource />
       <HowItWorks />
       <OurClients />
       <ClosingCta />
@@ -172,44 +171,6 @@ function ServiceShowcase() {
         <s.icon aria-hidden className="svc-show__ghost" strokeWidth={0.6} />
       </div>
     </div>
-  );
-}
-
-const WHY_OUTSOURCE = [
-  {
-    title: "You get time back.",
-    text: "Replying to customers, returning calls and chasing follow-ups adds up. Handing it over frees your hours for sales, operations and planning.",
-  },
-  {
-    title: "You add support without hiring a team.",
-    text: "Recruiting, training and managing support staff is a project in itself. Outsourcing lets you scale up or down as your needs change.",
-  },
-  {
-    title: "Customers hear from you consistently.",
-    text: "We agree your tone and key information at the start, so customers get clear, courteous answers whoever handles the conversation.",
-  },
-];
-
-function WhyOutsource() {
-  return (
-    <section className="section bg-tint">
-      <div className="container-site">
-        <SectionHeading eyebrow="Why outsource" title="Why businesses outsource customer support" />
-        <RevealGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-          {WHY_OUTSOURCE.map((w) => (
-            <RevealItem key={w.title} className="border-t-2 border-primary pt-6">
-              <h3 className="text-xl font-bold">{w.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{w.text}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <Reveal delay={0.1} className="mt-10">
-          <Link to="/why-choose-us" className="text-link">
-            Why choose Fixly 247 <ArrowUpRight className="size-4" />
-          </Link>
-        </Reveal>
-      </div>
-    </section>
   );
 }
 

@@ -18,24 +18,122 @@ const CONVERSATIONS: {name:string; channel:string; messages:Msg[]}[] = [
     ]
   },
   {
-    "name": "Appointment scheduling",
+    "name": "Account access",
     "channel": "Live chat",
     "messages": [
       {
         "from": "customer",
-        "text": "Can I move my appointment to Saturday?"
+        "text": "My sign-in link has expired. Can you help?"
       },
       {
         "from": "agent",
-        "text": "Of course. Would 10 am work for you?"
+        "text": "I’ve sent a fresh link to your registered email. Please use the newest one."
       },
       {
         "from": "customer",
-        "text": "That’s perfect, thank you!"
+        "text": "I’m back in. Thank you!"
+      }
+    ]
+  },
+  {
+    "channel": "E-commerce",
+    "name": "Size exchange · Order #48213",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "The jacket is too small. Could I exchange it for a medium?"
       },
       {
         "from": "agent",
-        "text": "You’re booked. Your confirmation is on its way."
+        "text": "I checked your order and we have medium in stock. I’ve emailed a prepaid return label."
+      },
+      {
+        "from": "customer",
+        "text": "When will the replacement ship?"
+      },
+      {
+        "from": "agent",
+        "text": "Once the carrier scans your return, we’ll dispatch the medium and email your tracking link."
+      }
+    ]
+  },
+  {
+    "channel": "Phone",
+    "name": "Callback request",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "I missed the technician’s call. Can someone ring me after three?"
+      },
+      {
+        "from": "agent",
+        "text": "I’ve logged your callback for after 3 pm and added your note so you won’t have to explain again."
+      }
+    ]
+  },
+  {
+    "channel": "Scheduling",
+    "name": "Move a booking",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "Could I move my Thursday booking to Friday afternoon?"
+      },
+      {
+        "from": "agent",
+        "text": "Friday at 2 pm is available. Does that suit you?"
+      },
+      {
+        "from": "customer",
+        "text": "Yes, thank you."
+      },
+      {
+        "from": "agent",
+        "text": "You’re booked for Friday at 2. I’ve sent your updated confirmation."
+      }
+    ]
+  },
+  {
+    "channel": "Lead outreach",
+    "name": "Discovery call",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "We’re interested in support during our evening rush."
+      },
+      {
+        "from": "agent",
+        "text": "Which hours are busiest, and how many calls do you receive?"
+      },
+      {
+        "from": "customer",
+        "text": "Around 30 calls between five and eight."
+      },
+      {
+        "from": "agent",
+        "text": "I’ve added those details to your discovery call so the team can discuss evening coverage."
+      }
+    ]
+  },
+  {
+    "channel": "After-sales",
+    "name": "Setup follow-up",
+    "messages": [
+      {
+        "from": "customer",
+        "text": "My new headset arrived, but nobody can hear me."
+      },
+      {
+        "from": "agent",
+        "text": "Could you select the headset under microphone input and try a test call?"
+      },
+      {
+        "from": "customer",
+        "text": "That worked. They can hear me now."
+      },
+      {
+        "from": "agent",
+        "text": "Glad it’s working. I’ve emailed those steps in case you need them again."
       }
     ]
   }

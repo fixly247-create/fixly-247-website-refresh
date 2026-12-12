@@ -20,6 +20,21 @@ export const Route = createFileRoute("/why-choose-us")({
   component: WhyChooseUsPage,
 });
 
+const WHY_OUTSOURCE = [
+  {
+    title: "You get time back.",
+    text: "Replying to customers, returning calls and chasing follow-ups adds up. Handing it over frees your hours for sales, operations and planning.",
+  },
+  {
+    title: "You add support without hiring a team.",
+    text: "Recruiting, training and managing support staff is a project in itself. Outsourcing lets you scale up or down as your needs change.",
+  },
+  {
+    title: "Customers hear from you consistently.",
+    text: "We agree your tone and key information at the start, so customers get clear, courteous answers whoever handles the conversation.",
+  },
+];
+
 function WhyChooseUsPage() {
   return (
     <>
@@ -27,7 +42,7 @@ function WhyChooseUsPage() {
         eyebrow="Why choose us"
         title={
           <>
-            Why Businesses Choose <span className="display-accent">Fixly 247</span>
+            Why Businesses Outsource <span className="display-accent">Fixly 247</span>
           </>
         }
       >
@@ -36,6 +51,16 @@ function WhyChooseUsPage() {
           Here is what we offer, and how we approach it.
         </p>
       </PageHero>
+      <section className="container-site" aria-label="Benefits of outsourcing">
+        <RevealGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          {WHY_OUTSOURCE.map((w) => (
+            <RevealItem key={w.title} className="border-t-2 border-primary pt-6">
+              <h3 className="text-xl font-bold">{w.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{w.text}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </section>
 
       <section className="section">
         <div className="container-site">
