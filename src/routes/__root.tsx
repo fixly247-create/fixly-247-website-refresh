@@ -16,7 +16,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
-import appCss from "../styles.css?url";
+import appCss from "../foundation.css?url";
 import rebuildCss from "../rebuild.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
