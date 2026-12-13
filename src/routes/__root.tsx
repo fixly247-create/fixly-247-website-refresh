@@ -146,6 +146,32 @@ function RootComponent() {
   useEffect(() => {
     firstRender.current = false;
   }, []);
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const selector = [
+      ".sv-section", ".sv-finale", ".sv-service-card",
+      ".sv-more-services__row", ".sv-why__feature", ".sv-process__step",
+      ".sv-faq__item", ".r-section", ".r-pagehero .r-title",
+      ".r-service-row", ".r-approach article", ".r-benefits article",
+      ".fx-careers-roles article",
+    ].join(", ");
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(selector));
+    if (!elements.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("sv-scroll-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
+    elements.forEach((el) => {
+      el.classList.add("sv-scroll-animate");
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
