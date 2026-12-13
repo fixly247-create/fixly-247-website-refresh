@@ -58,17 +58,55 @@ const services = [
 function Services() {
   return (
     <>
-      <section className="r-pagehero">
+      <section className="r-pagehero fx-services-hero">
         <div className="r-wrap">
           <span className="r-eyebrow">Our services</span>
-          <h1 className="r-title" style={{ marginTop: 18 }}>Customer Support and Outsourcing Services</h1>
-          <p className="r-text" style={{ marginTop: 22 }}>
-            No two businesses need the same kind of backup. A cleaning company
-            might need help with bookings; an online store might need someone
-            to handle order questions. Tell us what your customers need, and
-            we will shape the support around your processes—with real people
-            leading and AI helping where it fits.
-          </p>
+          <div className="fx-services-hero__intro">
+            <h1 className="r-title">Expertise that connects strategy with execution.</h1>
+            <p className="r-text">
+              Customer support shouldn't be scattered across different teams.
+              Fixly 247 brings call center operations, live chat, email support,
+              technical support, IT help desk and AI-assisted customer service
+              under one coordinated partner—keeping your support channels connected,
+              your answers consistent and your business moving forward with confidence.
+            </p>
+          </div>
+          <div className="fx-services-hero__image" role="img" aria-label="Warm wooden desk with laptop displaying a sample Fixly 247 support desk and a coffee mug">
+            <img
+              src="https://unsplash.com/photos/RTdvy9izXvw/download?force=true&w=2048"
+              alt=""
+              width={2048}
+              height={1286}
+              loading="eager"
+              decoding="async"
+            />
+            <div className="fx-services-hero__screen" aria-hidden="true">
+              <div className="fx-services-hero__screen-sidebar">
+                <strong>Fixly 247</strong>
+                <small>SUPPORT OPERATIONS</small>
+                <span>Overview</span>
+                <span className="is-selected">Inbox / Live chat</span>
+                <span>Phone support</span>
+                <span>Email support</span>
+                <span>IT help desk</span>
+              </div>
+              <div className="fx-services-hero__screen-main">
+                <div className="fx-services-hero__screen-top"><strong>Customer Care Dashboard</strong><span>● Team online</span></div>
+                <div className="fx-services-hero__screen-body">
+                  <small>CUSTOMER CONVERSATIONS</small>
+                  <strong>Clear answers. Happier customers.</strong>
+                  <p>One connected place for questions and resolutions.</p>
+                  <div className="fx-services-hero__ticket">
+                    <span>Order #1048</span>
+                    <small>Resolved</small>
+                    <p>Customer: Where is my order?</p>
+                    <p>Fixly 247: Good news! It's on its way.</p>
+                    <p>Customer: Perfect, thank you!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
