@@ -3,8 +3,6 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Check, CheckCircle2, Mic, Send } from "lucide-react";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FxButton } from "@/components/site/FxButton";
-import { PageHero } from "@/components/site/PageHero";
-import { Reveal } from "@/components/site/Reveal";
 import { supabase } from "@/integrations/supabase/client";
 import {
   AVAILABILITY, ENGLISH_LEVELS, POSITIONS, RESUME_BUCKET, resumeError, resumePath, validateApplication,
@@ -32,80 +30,23 @@ const EMPTY: Application = {
 };
 
 function CareersPage() {
-  const [position, setPosition] = useState("");
-  const apply = (title: string) => {
-    setPosition(title);
-    requestAnimationFrame(() => document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-  };
-  const back = () => {
-    setPosition("");
-    requestAnimationFrame(() => document.getElementById("positions")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-  };
-  return (
-    <>
-      <PageHero eyebrow="Careers" title={<>Build your career <span className="display-accent">with Fixly 247</span></>}>
-        <p>Explore remote customer support and calling roles, and apply online in a few minutes.</p>
-      </PageHero>
-
-      <section className="section">
-        <div className="container-site grid gap-10 md:grid-cols-2">
-          <Reveal>
-            <h2 className="text-2xl font-extrabold md:text-3xl">About Us</h2>
-            <p className="mt-4 text-muted-foreground">Fixly247 provides remote customer support and communication solutions to businesses. We help companies manage customer interactions, respond to inquiries, and handle daily support operations through reliable and professional remote teams.</p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="text-2xl font-extrabold md:text-3xl">About the Opportunities</h2>
-            <p className="mt-4 text-muted-foreground">We offer remote work opportunities for individuals with good communication skills, a professional attitude, and a willingness to learn. Join our team and help businesses deliver better customer experiences.</p>
-          </Reveal>
-          <Reveal delay={0.15} className="md:col-span-2">
-            <p className="rounded-2xl border border-border bg-accent p-5 text-accent-foreground"><strong>Competitive Salary Packages</strong> – We offer competitive compensation based on experience, skills, and role responsibilities.</p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="positions" className="section scroll-mt-24 pt-0">
-        <div className="container-site">
-          <h2 className="text-2xl font-extrabold md:text-3xl">Available Positions</h2>
-          <p className="mt-2 text-muted-foreground">All three positions are remote opportunities.</p>
-          <div className="fx-careers-roles mt-8 grid gap-6">
-            {POSITIONS.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08}>
-                <article className="card-fx flex h-full flex-col p-7">
-                  <span className="w-fit rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-foreground">Remote</span>
-                  <h3 className="mt-4 text-xl font-extrabold">{p.title}</h3>
-                  <p className="mt-3 text-sm text-muted-foreground">{p.about}</p>
-                  <List title="Key Responsibilities" items={p.responsibilities} />
-                  <List title="Requirements" items={p.requirements} />
-                  <div className="mt-auto pt-7">
-                    <FxButton type="button" variant="teal" onClick={() => apply(p.title)}>Apply Now</FxButton>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {position && (
-        <section id="apply" className="section scroll-mt-24 pt-0">
-          <motion.div key={position} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="container-site max-w-4xl">
-            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="eyebrow">Applying for</p>
-                <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">{position}</h2>
-              </div>
-              <button type="button" onClick={back} className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition-colors hover:bg-accent">
-                <ArrowLeft className="size-4" /> Back to Positions
-              </button>
-            </div>
-            <ApplicationForm key={position} position={position} />
-          </motion.div>
-        </section>
-      )}
-    </>
-  );
+ const [position,setPosition]=useState("");
+ const apply=(title:string)=>{setPosition(title);requestAnimationFrame(()=>document.getElementById("apply")?.scrollIntoView({behavior:"smooth",block:"start"}))};
+ const back=()=>{setPosition("");requestAnimationFrame(()=>document.getElementById("positions")?.scrollIntoView({behavior:"smooth",block:"start"}))};
+ return <>
+  <section className="r-pagehero"><div className="r-wrap"><span className="r-eyebrow">Careers</span><h1 className="r-title" style={{marginTop:18}}>Build your career with Fixly 247.</h1><p className="r-text" style={{marginTop:22}}>Explore remote customer support and calling roles, and apply online in a few minutes.</p></div></section>
+  <section className="r-section r-section--white"><div className="r-wrap r-two" style={{alignItems:"start"}}>
+   <div><span className="r-eyebrow">About us</span><h2 style={{font:"500 32px var(--serif)",marginTop:13}}>Remote support. Real conversations.</h2><p className="r-text" style={{marginTop:15}}>Fixly247 provides remote customer support and communication solutions to businesses. We help companies manage customer interactions, respond to inquiries, and handle daily support operations through reliable and professional remote teams.</p></div>
+   <div><span className="r-eyebrow">The opportunities</span><h2 style={{font:"500 32px var(--serif)",marginTop:13}}>Work from wherever you are.</h2><p className="r-text" style={{marginTop:15}}>We offer remote work opportunities for individuals with good communication skills, a professional attitude, and a willingness to learn. Join our team and help businesses deliver better customer experiences.</p></div>
+  </div></section>
+  <section className="r-section r-section--cream" id="positions"><div className="r-wrap"><span className="r-eyebrow">Available positions</span><h2 className="r-title" style={{margin:"15px 0 18px"}}>Find your role.</h2><p className="r-text" style={{marginBottom:36}}>All three positions are remote opportunities. Competitive compensation is based on experience, skills, and role responsibilities.</p>
+   <div className="fx-careers-roles">{POSITIONS.map((p,i)=><article className="card-fx flex h-full flex-col" key={p.title}>
+    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><button type="button" className="r-btn" onClick={()=>apply(p.title)}>Apply Now</button></div>
+   </article>)}</div>
+  </div></section>
+  {position&&<section id="apply" className="r-section r-section--white"><div className="r-wrap" style={{maxWidth:900}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap",marginBottom:24}}><div><span className="r-eyebrow">Applying for</span><h2 style={{font:"500 34px var(--serif)",marginTop:10}}>{position}</h2></div><button type="button" onClick={back} className="r-btn r-btn--ghost"><ArrowLeft size={15}/> Back to Positions</button></div><ApplicationForm key={position} position={position}/></div></section>}
+ </>;
 }
-
 function List({ title, items }: { title: string; items: readonly string[] }) {
   return (
     <div className="mt-5">
