@@ -46,7 +46,7 @@ p{overflow-wrap:break-word}
 .cinematic-scroll__wave{height:108vh!important;bottom:-41vh!important;border-radius:50% 50% 0 0 / 21% 21% 0 0!important;background:var(--fx-paper)!important}
 .cinematic-intro{padding-block:clamp(5rem,10vw,9rem)!important;background:var(--fx-paper)!important}
 .cinematic-intro__content{grid-template-columns:minmax(0,1fr) minmax(160px,.35fr)!important}
-.cinematic-intro__copy h1{font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;font-size:clamp(3.1rem,6.6vw,6.7rem)!important;line-height:1.05!important;letter-spacing:-.075em!important;max-width:950px}
+.cinematic-intro__copy h1{font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;font-size:clamp(2.8rem,5vw,4.8rem)!important;line-height:1.05!important;letter-spacing:-.075em!important;max-width:950px}
 .cinematic-intro__copy h1 span{font-style:normal!important;color:var(--fx-teal)}
 .cinematic-intro__copy>p:not(.eyebrow){font-size:clamp(1rem,1.35vw,1.15rem)!important;line-height:1.8!important;max-width:640px}
 .cinematic-intro__content::after{border-radius:50%!important;background:radial-gradient(circle at 35% 32%,#e4fbf6,#7bc8c9 52%,#0e536d)!important;opacity:.8}
@@ -66,7 +66,7 @@ p{overflow-wrap:break-word}
 .btn-fx:hover{box-shadow:0 12px 28px rgba(9,72,90,.18)}
 /* Inner-page consistency: less giant text and fewer bloated panels. */
 main:not(:has(.cinematic-scroll)) .section:first-child{padding-top:clamp(7rem,11vw,10rem)}
-main:not(:has(.cinematic-scroll)) h1{font-size:clamp(2.6rem,6vw,5.8rem);line-height:1.07;letter-spacing:-.06em}
+main:not(:has(.cinematic-scroll)) h1{font-size:clamp(2.35rem,4.8vw,4.7rem);line-height:1.07;letter-spacing:-.06em}
 main:not(:has(.cinematic-scroll)) .section h2{font-size:clamp(2rem,3.9vw,3.7rem)}
 @media(max-width:767px){
   .site-header>.container-site{height:65px;padding-inline:12px}
@@ -79,7 +79,7 @@ main:not(:has(.cinematic-scroll)) .section h2{font-size:clamp(2rem,3.9vw,3.7rem)
   .cinematic-scroll__hint{bottom:2.1rem!important;white-space:nowrap;font-size:.61rem!important}
   .cinematic-scroll__wave{height:92vh!important;bottom:-36vh!important}
   .cinematic-intro{padding-block:5rem!important}
-  .cinematic-intro__copy h1{font-size:clamp(2.6rem,11vw,4rem)!important;letter-spacing:-.065em!important}
+  .cinematic-intro__copy h1{font-size:clamp(2.25rem,9vw,3.15rem)!important;letter-spacing:-.065em!important}
   .cinematic-intro__copy>p:not(.eyebrow){font-size:.98rem!important;line-height:1.72!important}
   .cinematic-intro__buttons{margin-top:1.75rem!important}
   .cinematic-intro__buttons .btn-fx{max-width:100%}
