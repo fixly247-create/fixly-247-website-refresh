@@ -311,3 +311,91 @@
   border-color:#f0f6f3;
   color:#143b42;
 }
+
+
+/* True three-column desktop header: original logo at left, six navigation
+   links centered to the viewport, and an independent Quote CTA on the right. */
+.r-header__bar {
+  display:grid;
+  grid-template-columns:minmax(154px,1fr) auto minmax(154px,1fr);
+  align-items:center;
+  gap:clamp(10px,1.4vw,24px);
+}
+.r-header__bar .r-brand {
+  grid-column:1;
+  justify-self:start;
+}
+.r-header__bar .r-nav {
+  display:flex;
+  grid-column:2;
+  justify-self:center;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(11px,1.5vw,25px);
+  white-space:nowrap;
+}
+.r-header__bar .r-header__quote {
+  grid-column:3;
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  gap:18px;
+  min-height:49px;
+  padding:6px 6px 6px 23px!important;
+  border:0;
+  border-radius:999px;
+  margin:0;
+  background:#1e2823;
+  color:#fff!important;
+  font:650 12px/1.2 Manrope,Arial,sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .25s,transform .25s;
+}
+.r-header__bar .r-header__quote::after {
+  content:"+";
+  display:grid;
+  place-items:center;
+  height:37px;
+  width:37px;
+  flex:0 0 37px;
+  border-radius:50%;
+  background:#fff;
+  color:#1d2823;
+  font:400 26px/1 Arial,sans-serif;
+  transition:transform .3s ease;
+}
+.r-header__bar .r-header__quote:hover,
+.r-header__bar .r-header__quote:focus-visible {
+  background:#315f52;
+  transform:translateY(-2px);
+}
+.r-header__bar .r-header__quote:hover::after {
+  transform:rotate(90deg);
+}
+.r-header__bar .r-header__quote:focus-visible {
+  outline:3px solid #549a85;
+  outline-offset:3px;
+}
+@media (min-width:1051px) and (max-width:1220px) {
+  .r-header__bar { gap:12px; padding-inline:clamp(16px,2vw,25px); }
+  .r-header__bar .r-nav { gap:clamp(10px,1.2vw,15px); }
+  .r-header__bar .r-nav a { font-size:11px; }
+  .r-header__bar .r-header__quote { gap:10px; padding-left:15px!important; }
+}
+@media (max-width:1050px) {
+  .r-header__bar {
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .r-header__bar .r-nav,
+  .r-header__bar .r-header__quote { display:none; }
+  .r-header__bar .r-mobile-trigger { display:flex; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .r-header__bar .r-header__quote,
+  .r-header__bar .r-header__quote::after { transition:none; }
+  .r-header__bar .r-header__quote:hover,
+  .r-header__bar .r-header__quote:hover::after { transform:none; }
+}
