@@ -1387,3 +1387,32 @@ footer.bg-navy h2{letter-spacing:.22em}
 .fx-menu-overlay__contact .btn-fx{max-width:100%}
 @media(max-width:767px){.fx-menu-overlay__nav{display:flex!important;flex-direction:column!important;gap:0!important;padding:1rem 1rem 5rem!important}.fx-menu-overlay__nav>.fx-menu-overlay__link{font-size:clamp(1.8rem,8vw,2.6rem)!important;padding:1rem .5rem!important}.fx-menu-overlay__contact{position:relative;top:auto;margin-top:1.5rem;padding:1rem}}
 @media(prefers-reduced-motion:reduce){.fx-menu-overlay__nav>.fx-menu-overlay__link{transition:none}}
+
+
+/* Distinct compositions for About, Contact and homepage introduction. */
+.fx-about-editorial{max-width:1450px;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;align-items:center;gap:clamp(2rem,7vw,9rem)!important}
+.fx-about-editorial>div:first-child{order:2;transform:rotate(1.5deg);position:relative}
+.fx-about-editorial>div:first-child:before{content:"";position:absolute;inset:5% -4% -5% 4%;border:1px solid #a4cfc3;border-radius:3rem;transform:rotate(-5deg);z-index:-1}
+.fx-about-editorial>div:last-child{order:1;padding-block:clamp(2rem,7vw,7rem);border-top:1px solid #77b7ad;border-bottom:1px solid #77b7ad}
+.fx-about-editorial .portrait{border-radius:clamp(2rem,5vw,5rem)!important}
+.fx-about-editorial .portrait img{aspect-ratio:4/5!important;object-fit:cover;object-position:47% center}
+.fx-about-editorial h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(3rem,5vw,5.7rem);line-height:1.03}
+.fx-contact-editorial{max-width:1430px;grid-template-columns:minmax(280px,.7fr) minmax(0,1.3fr)!important;align-items:start;gap:clamp(1.5rem,5vw,6rem)!important}
+.fx-contact-editorial>div:first-child{position:sticky;top:7rem}
+.fx-contact-editorial .contact-directory{background:#0b3b4b!important;color:#f5fbf8;border:1px solid #50847d!important;border-radius:clamp(1.5rem,3vw,3rem)!important;box-shadow:0 35px 90px -52px #031f2b;padding:clamp(2rem,4vw,4rem)}
+.fx-contact-editorial .contact-directory h2{color:#f5fbf8;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(2.5rem,4vw,4.3rem);font-weight:400;line-height:1.04}
+.fx-contact-editorial .contact-directory-row{border-color:#ffffff26;color:#e3f5f2}
+.fx-contact-editorial .contact-directory-row:hover{background:#ffffff12}
+.fx-contact-editorial .contact-directory-row span,.fx-contact-editorial .contact-directory-social p{color:#c8e4df}
+.fx-contact-editorial form.card-fx{background:#fffefa!important;border:1px solid #d4e3df!important;padding:clamp(1.5rem,4vw,4rem);border-radius:clamp(1.6rem,3vw,3rem)!important;box-shadow:0 35px 85px -62px #0a3d4b}
+.fx-contact-editorial form h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.5rem,4vw,4.4rem);line-height:1.05}
+.fx-contact-editorial .field{background:#f8faf8;border:1px solid #b7cbc6;min-height:3.8rem}
+.fx-contact-editorial .choice-chip{border-radius:100px;transition:background .25s,border-color .25s,transform .25s}
+.fx-contact-editorial .choice-chip:has(input:checked){background:#d3eee5;border-color:#288c8b}
+.fx-intro-editorial{max-width:1450px;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)!important;align-items:center;gap:clamp(2rem,7vw,8rem)!important}
+.fx-intro-editorial>div:first-child{order:2;position:relative;transform:rotate(2deg)}
+.fx-intro-editorial>div:first-child img{border-radius:36% 64% 35% 65%/42% 52% 48% 58%;box-shadow:0 30px 95px -58px #155a69}
+.fx-intro-editorial>div:last-child{order:1;border-left:2px solid #7ab5ae;padding-left:clamp(1.25rem,3vw,3rem)}
+.fx-intro-editorial h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(3.5rem,5.7vw,6.5rem);line-height:1.03}
+@media(max-width:960px){.fx-about-editorial,.fx-contact-editorial,.fx-intro-editorial{grid-template-columns:1fr!important}.fx-about-editorial>div:first-child,.fx-intro-editorial>div:first-child{order:2;transform:none}.fx-about-editorial>div:last-child,.fx-intro-editorial>div:last-child{order:1}.fx-contact-editorial>div:first-child{position:static}.fx-about-editorial .portrait img{aspect-ratio:4/3!important}}
+@media(max-width:600px){.fx-about-editorial h2,.fx-intro-editorial h2{font-size:clamp(2.8rem,12vw,4.3rem)}.fx-about-editorial>div:last-child{padding-block:1.5rem}.fx-contact-editorial .contact-directory,.fx-contact-editorial form.card-fx{padding:1.5rem}}
