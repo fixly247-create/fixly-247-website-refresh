@@ -305,9 +305,7 @@ body{background:#f6f5f2;color:#202824;font-family:Manrope,Arial,sans-serif}
 .r-foot a{color:#48534c;font-weight:500}
 .r-foot a:hover{color:#2d755c}
 .r-foot-bottom{border-top-color:#e1e4df;color:#747972}
-.r-foot-display{display:block;color:#202824;text-align:center;
- font:400 clamp(75px,13vw,230px)/.94 Manrope,Arial,sans-serif;
- letter-spacing:-.09em;margin-top:34px;white-space:nowrap;overflow:hidden}
+
 /* Scroll-triggered movement is orchestrated with IntersectionObserver in root. */
 @supports (animation-timeline: view()){
  .sv-about__text,.sv-offers__top,.sv-why__intro,.sv-process__intro,.sv-finale__inner,
@@ -375,7 +373,7 @@ body{background:#f6f5f2;color:#202824;font-family:Manrope,Arial,sans-serif}
  .sv-process__steps{grid-template-columns:1fr}
  .sv-process__step{min-height:255px;gap:42px}
  .sv-finale h2{font-size:clamp(39px,10vw,61px)}
- .r-foot-display{font-size:clamp(53px,14.2vw,80px)}
+ 
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -629,4 +627,29 @@ a.fx-contact__card:focus-visible { outline: 3px solid #347f74; outline-offset: 2
 @media (prefers-reduced-motion: reduce) {
   .fx-contact__card, .fx-contact__photo img, .fx-contact__submit { transition: none; }
   .fx-contact__card:hover, .fx-contact__photo:hover img, .fx-contact__submit:hover { transform: none; }
+}
+
+
+/* Final contact refinements: a tidy three-card layout with no office/location card. */
+.fx-contact__cards > :last-child {
+  grid-column: 1 / -1;
+  min-height: 115px;
+}
+.fx-contact__cards > :last-child .fx-contact__card-label {
+  padding-top: 12px;
+}
+
+/* Light tactile motion on the Send Enquiry arrow, without changing form behaviour. */
+.fx-contact__submit svg {
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: center;
+}
+.fx-contact__submit:not(:disabled):hover svg {
+  transform: translate(3px, -2px) rotate(18deg);
+}
+.fx-contact__submit:not(:disabled):active svg {
+  transform: translate(4px, -3px) rotate(45deg) scale(.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-contact__submit svg { transition: none; transform: none !important; }
 }
