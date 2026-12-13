@@ -167,6 +167,13 @@ function RootComponent() {
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
     elements.forEach((el) => {
+      const staggered = el.matches(
+        ".sv-service-card, .sv-more-services__row, .sv-why__feature, .sv-process__step, .sv-faq__item, .r-service-row, .r-approach article, .fx-careers-roles article"
+      );
+      if (staggered && el.parentElement) {
+        const position = Array.from(el.parentElement.children).indexOf(el);
+        el.style.setProperty("--sv-reveal-delay", `${Math.min(Math.max(position, 0), 5) * 80}ms`);
+      }
       el.classList.add("sv-scroll-animate");
       observer.observe(el);
     });
