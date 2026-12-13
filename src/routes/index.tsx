@@ -50,26 +50,42 @@ function Home(){
 
  return <>
    <section className="sv-hero" aria-labelledby="sv-hero-title">
-     <div className="sv-hero__photo" role="img" aria-label="Professionals collaborating in a modern office"/>
-     <div className="sv-hero__shade"/>
-     <div className="sv-hero__ambient" aria-hidden="true"/>
-     <div className="sv-work" aria-hidden="true">
-       <div className="sv-work__screen">
-         <div className="sv-work__toolbar">
-           <span className="sv-work__brand"><MessageCircle size={14} strokeWidth={1.8}/></span>
-           <span>Customer support</span>
-           <span className="sv-work__demo"><span className="sv-work__pulse"/> Demo</span>
-         </div>
-         <div className="sv-work__thread">
-           <span className="sv-work__label">A SIMPLE SUPPORT WORKFLOW</span>
-           <div className="sv-work__bubble sv-work__bubble--customer"><span>Customer inquiry</span>Could I get an update on my order?</div>
-           <div className="sv-work__typing"><span>Agent typing</span><i/><i/><i/></div>
-           <div className="sv-work__bubble sv-work__bubble--agent"><span>Fixly 247 support</span>Of course. I'll look into it for you.</div>
-           <div className="sv-work__complete"><CheckCircle2 size={15} strokeWidth={1.8}/> Next step shared</div>
-         </div>
+
+     <div className="sv-scene" role="img" aria-label="Warm remote office at sunset, with a mountain landscape through panoramic windows, a wooden desk, keyboard, mouse, and a computer displaying a sample customer support conversation">
+       <div className="sv-scene__landscape" aria-hidden="true"/>
+       <div className="sv-scene__sunlight" aria-hidden="true"/>
+       <div className="sv-scene__window" aria-hidden="true"><span/><span/></div>
+       <div className="sv-scene__table" aria-hidden="true">
+         <div className="sv-scene__keyboard"/>
+         <div className="sv-scene__mouse"/>
        </div>
-       <span className="sv-work__caption">People lead. Technology helps.</span>
+       <div className="sv-scene__monitor">
+         <div className="sv-scene__bezel">
+           <div className="sv-scene__display" aria-hidden="true">
+             <div className="sv-scene__appbar">
+               <span className="sv-scene__app-icon"><MessageCircle size={13}/></span>
+               <span>Fixly 247 <small>Support Desk</small></span>
+               <span className="sv-scene__online"><i/>Online</span>
+             </div>
+             <div className="sv-scene__appbody">
+               <div className="sv-scene__ticket"><span>ORDER INQUIRY</span><strong>Order #1048</strong></div>
+               <div className="sv-scene__messages">
+                 <div className="sv-scene__message sv-scene__message--customer"><small>Customer</small>Hi! My order hasn't arrived. Could you help me?</div>
+                 <div className="sv-scene__typing"><span>Support is typing</span><i/><i/><i/></div>
+                 <div className="sv-scene__message sv-scene__message--agent"><small>Fixly 247 support</small>Of course! Let me check your order for you.</div>
+                 <div className="sv-scene__status"><CheckCircle2 size={14}/> Order in transit · Expected tomorrow</div>
+                 <div className="sv-scene__message sv-scene__message--happy"><small>Customer</small>That's great! Thanks so much! 😊</div>
+                 <div className="sv-scene__message sv-scene__message--final"><small>Fixly 247 support</small>Happy to help. We're here when you need us!</div>
+               </div>
+             </div>
+             <div className="sv-scene__appfoot"><span>Sample conversation</span><span>Human-led. AI-assisted.</span></div>
+           </div>
+         </div>
+         <div className="sv-scene__stand" aria-hidden="true"/>
+         <div className="sv-scene__base" aria-hidden="true"/>
+       </div>
      </div>
+     <div className="sv-hero__shade"/>
      <div className="sv-hero__inner">
        
        <div className="sv-hero__bottom">
