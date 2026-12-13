@@ -460,3 +460,112 @@
   .r-services .r-service-row { padding:23px 18px;gap:10px; }
   .r-services .r-service-row__category { font-size:9px; }
 }
+
+
+/* Compact two-column Services cards: six offerings in three rows. */
+.fx-services { padding-block:clamp(56px,6vw,92px); }
+.fx-services__grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(14px,1.7vw,23px);
+}
+.fx-services__card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:clamp(23px,2.5vw,36px);
+  border:1px solid #e0e8e2;
+  border-radius:16px;
+  background:#f6f8f5;
+  color:#24332d;
+  transition:background .25s ease,box-shadow .25s ease,transform .25s ease,border-color .25s ease;
+}
+.fx-services__card:hover,.fx-services__card:focus-within {
+  background:#edf5ef;
+  border-color:#c3d9cd;
+  box-shadow:0 12px 30px rgba(28,49,37,.08);
+  transform:translateY(-2px);
+}
+.fx-services__card-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:clamp(14px,2vw,25px);
+}
+.fx-services__number {
+  color:#336858;
+  font:750 12px/1.35 Manrope,system-ui,sans-serif;
+  letter-spacing:.06em;
+}
+.fx-services__label {
+  color:#557669;
+  font:750 9px/1.6 Manrope,system-ui,sans-serif;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  text-align:right;
+}
+.fx-services__title {
+  margin:0;
+  font:600 clamp(23px,2.1vw,31px)/1.2 Manrope,system-ui,sans-serif;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+.fx-services__summary {
+  max-width:530px;
+  margin:12px 0 20px;
+  color:#647169;
+  font:400 13px/1.75 Manrope,system-ui,sans-serif;
+}
+.fx-services__details {
+  margin-top:auto;
+  padding-top:13px;
+  border-top:1px solid #dce5df;
+}
+.fx-services__details summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  cursor:pointer;
+  color:#315e50;
+  font:750 12px/1.5 Manrope,system-ui,sans-serif;
+  list-style:none;
+}
+.fx-services__details summary::-webkit-details-marker { display:none; }
+.fx-services__details summary::marker { content:""; }
+.fx-services__details summary:focus-visible {
+  outline:2px solid #2c7869;
+  outline-offset:5px;
+  border-radius:2px;
+}
+.fx-services__details summary span {
+  display:grid;
+  place-items:center;
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  background:#dce9e1;
+  color:#214e3e;
+  border-radius:50%;
+  font:500 19px/1 system-ui,sans-serif;
+  transition:transform .2s ease;
+}
+.fx-services__details[open] summary span { transform:rotate(45deg); }
+.fx-services__details p {
+  margin-top:14px;
+  color:#596d61;
+  font:400 12px/1.8 Manrope,system-ui,sans-serif;
+  max-width:590px;
+}
+@media(max-width:760px) {
+  .fx-services__grid { grid-template-columns:1fr; }
+  .fx-services__card { padding:clamp(23px,6vw,30px); }
+  .fx-services__title { font-size:clamp(23px,5.5vw,30px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fx-services__card,.fx-services__details summary span { transition:none!important; }
+  .fx-services__card:hover { transform:none; }
+}

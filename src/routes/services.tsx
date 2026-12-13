@@ -15,55 +15,43 @@ export const Route = createFileRoute("/services")({
   component: Services,
 });
 
-/* Outcome-led service groups; exact coverage is agreed with each business. */
+/* Clear, scope-led offerings selected by the Fixly 247 team. */
 const services = [
   {
-    category: "Phone, live chat & email",
-    title: "Every Hello Deserves an Answer",
-    description:
-      "Customers reach out in different ways. We handle the calls, chats and emails you choose, with real people representing your brand.",
-    example:
-      "From a missed call about a service to a question in your website chat, we follow your answers, tone and escalation rules to keep the conversation moving.",
+    title: "Call Center Outsourcing",
+    description: "Reliable phone support for incoming questions, callbacks and customer requests.",
+    details: "Our agents follow your scripts and processes, record inquiries, route urgent cases, and arrange follow-ups as agreed.",
+    label: "VOICE SUPPORT",
   },
   {
-    category: "Bookings & scheduling",
-    title: "Bookings Without the Back-and-Forth",
-    description:
-      "A cleaning visit, a consultation or a service appointment: we help book, confirm and reschedule the details around your calendar and process.",
-    example:
-      "For a cleaning business, that might mean responding to appointment requests, confirming available times and helping customers move a booking when plans change.",
+    title: "Live Chat Support",
+    description: "Friendly, real-time website chat that turns questions into clear next steps.",
+    details: "We answer product, service, order and booking questions using your knowledge base, tone and escalation rules.",
+    label: "REAL-TIME CHAT",
   },
   {
-    category: "E-commerce & order care",
-    title: "From Order Placed to Peace of Mind",
-    description:
-      "We help shoppers find answers about products, order updates, deliveries and returns, following the information and policies you provide.",
-    example:
-      "A customer asking 'Where is my order?' gets a clear update or an agreed next step. Requests requiring a refund decision or special approval go back to your team.",
+    title: "Email Support",
+    description: "Organized inbox management and helpful replies in your brand's voice.",
+    details: "We sort incoming messages, respond to routine requests, coordinate follow-ups and flag issues requiring approval.",
+    label: "INBOX MANAGEMENT",
   },
   {
-    category: "Customer follow-ups & callbacks",
-    title: "The Follow-Up That Doesn't Get Forgotten",
-    description:
-      "Open questions, callback requests and pending updates need someone to follow through. We help keep those conversations from slipping away.",
-    example:
-      "We can track agreed follow-ups, send the next update and flag anything that needs your decision, so customers know what happens next.",
+    title: "Technical Support",
+    description: "First-line assistance when customers need help with products or services.",
+    details: "We guide customers through approved troubleshooting steps, document issues and escalate complex technical problems to specialists.",
+    label: "CUSTOMER TROUBLESHOOTING",
   },
   {
-    category: "Day-to-day support operations",
-    title: "The Quiet Work Behind Great Service",
-    description:
-      "We take on agreed routine support tasks such as sorting incoming inquiries, coordinating updates and keeping customer requests organized.",
-    example:
-      "Instead of your team repeatedly checking the same inbox or chasing simple status updates, we can handle the day-to-day coordination within your workflow.",
+    title: "IT Help Desk Support",
+    description: "A dependable first point of contact for everyday workplace IT requests.",
+    details: "We help log, categorize and triage access, device and software support tickets, then coordinate with your IT team where needed.",
+    label: "IT REQUESTS & TICKETS",
   },
   {
-    category: "Flexible, tailored outsourcing",
-    title: "Built Around Your Business, Not a Package",
-    description:
-      "Need booking help, inbox coverage or a mix of support tasks? We work with you to shape the services, handoffs and channels around your needs.",
-    example:
-      "A home-service company may start with appointments and calls; an online store may need orders and chat. We discuss your priorities, scope and pricing before starting.",
+    title: "AI Customer Service",
+    description: "Transform your customer support with secure AI integrations, guided by real people.",
+    details: "We can plan AI-assisted responses and routine workflow automation within your approved systems, with appropriate safeguards, handoffs and human oversight.",
+    label: "AI-ASSISTED SERVICE",
   },
 ] as const;
 
@@ -84,22 +72,24 @@ function Services() {
         </div>
       </section>
 
-      <section className="r-section r-section--white r-services" aria-label="Support services">
-        <div className="r-wrap r-service-list">
-          {services.map((service, index) => (
-            <article className="r-service-row" key={service.title}>
-              <span className="r-eyebrow">{String(index + 1).padStart(2, "0")}</span>
-              <div className="r-service-row__title">
-                <span className="r-service-row__category">{service.category}</span>
-                <h3>{service.title}</h3>
-              </div>
-              <p>{service.description}</p>
-              <details>
-                <summary>What this could look like</summary>
-                <p style={{ marginTop: 12 }}>{service.example}</p>
-              </details>
-            </article>
-          ))}
+      <section className="r-section r-section--white fx-services" aria-label="Our six support services">
+        <div className="r-wrap">
+          <div className="fx-services__grid">
+            {services.map((service, index) => (
+              <article className="fx-services__card" key={service.title}>
+                <div className="fx-services__card-top">
+                  <span className="fx-services__number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="fx-services__label">{service.label}</span>
+                </div>
+                <h2 className="fx-services__title">{service.title}</h2>
+                <p className="fx-services__summary">{service.description}</p>
+                <details className="fx-services__details">
+                  <summary>What's included <span aria-hidden="true">+</span></summary>
+                  <p>{service.details}</p>
+                </details>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
