@@ -52,7 +52,7 @@ function WhyChooseUsPage() {
         </p>
       </PageHero>
       <section className="container-site" aria-label="Benefits of outsourcing">
-        <RevealGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+        <RevealGroup className="fx-reasons-lead mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
           {WHY_OUTSOURCE.map((w) => (
             <RevealItem key={w.title} className="border-t-2 border-primary pt-6">
               <h3 className="text-xl font-bold">{w.title}</h3>
@@ -65,7 +65,7 @@ function WhyChooseUsPage() {
       <section className="section">
         <div className="container-site">
           <SectionHeading eyebrow="Our reasons" title="What working with us looks like" />
-          <RevealGroup className="mt-10 grid gap-x-16 md:grid-cols-2">
+          <RevealGroup className="fx-reasons-list mt-10 grid gap-x-16 md:grid-cols-2">
             {REASONS.map((r) => (
               <RevealItem key={r.title} className="rule-item flex gap-5">
                 <r.icon className="mt-1 size-6 shrink-0 text-primary" strokeWidth={1.6} />
