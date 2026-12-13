@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownRight, Plus, MessageCircle, CheckCircle2 } from "lucide-react";
+import { Plus, MessageCircle, CheckCircle2 } from "lucide-react";
 import { CLIENTS } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -78,13 +78,12 @@ function Home(){
            <p>Your customers want an answer, an update, or someone who will see things through. Our team handles your calls, chats, and emails, with AI helping behind the scenes.</p>
            <div className="sv-hero__buttons"><Action to="/contact">Discuss Your Requirements</Action><Action to="/services" quiet>Explore Our Services</Action></div>
          </div>
-         <div className="sv-hero__aside"><span>People lead the conversation.</span><span>Technology helps with the routine work.</span><ArrowDownRight size={34} strokeWidth={1.4}/></div>
+         <div className="sv-hero__aside"><span>People lead the conversation.</span><span>Technology helps with the routine work.</span></div>
        </div>
      </div>
    </section>
    <section className="sv-clients sv-section" aria-labelledby="sv-clients-title">
      <div className="sv-container sv-clients__heading">
-       <span className="sv-label"><span className="sv-label__dot"/> Working together</span>
        <h2 className="sv-clients__title" id="sv-clients-title">Our Clients</h2>
      </div>
      <div className="sv-logo-rail" aria-label="Our clients">
@@ -108,6 +107,7 @@ function Home(){
      <div className="sv-container">
        <div className="sv-offers__simple">
          <Heading eyebrow="What We Offer" title="The everyday support your business needs" desc="A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone."/>
+         <p className="sv-offers__additional">Choose the help you need, from one support channel to a broader part of your day-to-day workload. Real people lead the work, with AI and automation helping where they fit.</p>
          <div className="sv-space"><Action to="/services">Explore Our Services</Action></div>
        </div>
      </div>
@@ -128,7 +128,7 @@ function Home(){
    </section>
    <section className="sv-section sv-faq">
      <div className="sv-container sv-faq__grid">
-       <div className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Questions about working together." desc="Tell us what your business needs, and we can discuss the right way to support your customers."/><Action to="/contact">Contact Our Team</Action></div>
+       <div className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Questions about working together." desc="Tell us what your business needs, and we can discuss the right way to support your customers."/></div>
        <div className="sv-faq__list">
          {[
            ["Which customer support channels do you cover?","We can help with phone calls, live chat and email support, depending on the channels and tasks you choose."],

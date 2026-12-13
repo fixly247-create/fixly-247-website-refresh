@@ -1,4 +1,45 @@
 import { Link } from "@tanstack/react-router";
+import { Mail, Phone } from "lucide-react";
 import { Logo } from "./Logo";
+import { WhatsAppIcon } from "./BrandIcons";
+import { SocialLinks } from "./SocialLinks";
 import { CONTACT, NAV_ITEMS, SOCIAL_LINKS } from "@/lib/site";
-export function SiteFooter(){return <footer className="r-foot"><div className="r-wrap"><div className="r-foot-grid"><div><div className="r-brand"><Logo/></div><p style={{marginTop:22}}>Fixly 247 provides remote customer support and business outsourcing for companies, startups and growing businesses.</p></div><nav aria-label="Footer links"><h3>Explore</h3>{NAV_ITEMS.map(i=><Link key={i.to} to={i.to}>{i.label}</Link>)}</nav><div><h3>Contact</h3><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a><a href={CONTACT.emailHref}>{CONTACT.email}</a><a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer">WhatsApp · {CONTACT.whatsappDisplay}</a><h3 style={{marginTop:24}}>Social</h3><a href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer">Facebook</a><a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a></div></div><div className="r-foot-bottom">© {new Date().getFullYear()} Fixly 247. All rights reserved.</div></div></footer>}
+
+export function SiteFooter() {
+  return (
+    <footer className="r-foot">
+      <div className="r-wrap">
+        <div className="r-foot-grid">
+          <div>
+            <div className="r-brand"><Logo /></div>
+            <p style={{ marginTop: 22 }}>
+              Fixly 247 provides remote customer support and business outsourcing for companies, startups and growing businesses.
+            </p>
+          </div>
+          <nav aria-label="Footer links">
+            <h3>Explore</h3>
+            {NAV_ITEMS.map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
+          </nav>
+          <div>
+            <h3>Contact</h3>
+            <a className="r-foot-contact-link" href={CONTACT.phoneHref}>
+              <Phone size={17} strokeWidth={1.7} aria-hidden="true" />
+              <span>{CONTACT.phoneDisplay}</span>
+            </a>
+            <a className="r-foot-contact-link" href={CONTACT.emailHref}>
+              <Mail size={17} strokeWidth={1.7} aria-hidden="true" />
+              <span>{CONTACT.email}</span>
+            </a>
+            <a className="r-foot-contact-link" href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              <span>{CONTACT.whatsappDisplay}</span>
+            </a>
+            <h3 style={{ marginTop: 24 }}>Social</h3>
+            <SocialLinks hideWhatsApp className="r-foot-socials" />
+          </div>
+        </div>
+        <div className="r-foot-bottom">© {new Date().getFullYear()} Fixly 247. All rights reserved.</div>
+      </div>
+    </footer>
+  );
+}
