@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Bot, Mail, Phone } from "lucide-react";
+import { Bot, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/BrandIcons";
 import { SocialLinks } from "@/components/site/SocialLinks";
-import { FxButton } from "@/components/site/FxButton";
 import {
   FORMSPREE_ENDPOINT,
   validateEnquiry,
@@ -74,9 +73,7 @@ function ContactPage() {
               <div className="fx-contact__bot" aria-label="Contact form assistant">
                 <span className="fx-contact__bot-icon" aria-hidden="true"><Bot size={29} strokeWidth={1.7}/></span>
                 <span className="fx-contact__bot-copy">Need a hand? Let's talk.</span>
-                <a className="fx-contact__bot-link" href="#contact-form">
-                  Fill out the form <ArrowUpRight size={16} aria-hidden="true"/>
-                </a>
+                <a className="quote-action quote-action--light" href="#contact-form">Fill out the form</a>
               </div>
             </div>
             <figure className="fx-contact__photo">
@@ -201,9 +198,9 @@ function EnquiryForm() {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <FxButton className="fx-ref-button fx-contact__submit" type="submit" icon={<ArrowUpRight size={16} aria-hidden="true" />} disabled={status === "sending"}>
+        <button className="quote-action quote-action--block" type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send Inquiry"}
-        </FxButton>
+        </button>
         <p className="text-xs text-muted-foreground">
           <span className="text-destructive">*</span> Required fields
         </p>

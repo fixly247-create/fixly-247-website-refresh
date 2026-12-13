@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -103,22 +102,19 @@ function Services() {
         </div>
       </section>
 
-      <section className="r-section r-section--cream">
-        <div className="r-wrap">
-          <span className="r-eyebrow">Tailored support</span>
-          <h2 className="r-title" style={{ marginTop: 18 }}>Not sure which services you need?</h2>
-          <p className="r-text" style={{ marginTop: 22 }}>
-            Tell us which conversations and tasks you need covered. We will
-            work through the scope with you and explain what support would involve.
-          </p>
-          <div className="r-actions">
-            <Link className="sv-action" to="/contact">
-              <span>Request a Quote</span>
-              <span className="sv-action__bubble">
-                <Plus size={18} strokeWidth={1.7} aria-hidden="true" />
-              </span>
-            </Link>
-          </div>
+      <section className="fx-services-next" aria-labelledby="services-next-title">
+        <img
+          className="fx-services-next__landscape"
+          src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=82"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="fx-services-next__content">
+          <span className="fx-services-next__label">Next step</span>
+          <h2 id="services-next-title">Ready to move from questions to a clear plan?</h2>
+          <p>Tell us where your customers need a hand. Together, we’ll plan which channels to cover and how to handle each request.</p>
+          <Link className="quote-action quote-action--light" to="/contact">Discuss Your Needs</Link>
         </div>
       </section>
     </>

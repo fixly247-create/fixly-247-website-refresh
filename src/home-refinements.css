@@ -289,30 +289,6 @@
   .r-about-hero .r-text { font-size:14px; }
 }
 
-/* Keep the Facebook icon legible against the dark shared footer. */
-.r-foot .r-foot-socials a.social-btn--facebook {
-  background:#fff;
-  border-color:#fff;
-  color:#193942;
-  box-shadow:0 2px 10px rgba(0,0,0,.16);
-}
-.r-foot .r-foot-socials a.social-btn--facebook svg {
-  width:24px;
-  height:24px;
-  display:block;
-  flex:none;
-  fill:currentColor;
-  opacity:1;
-  filter:none;
-}
-.r-foot .r-foot-socials a.social-btn--facebook:hover,
-.r-foot .r-foot-socials a.social-btn--facebook:focus-visible {
-  background:#f0f6f3;
-  border-color:#f0f6f3;
-  color:#143b42;
-}
-
-
 /* True three-column desktop header: original logo at left, six navigation
    links centered to the viewport, and an independent Quote CTA on the right. */
 .r-header__bar {
@@ -337,45 +313,59 @@
 .r-header__bar .r-header__quote {
   grid-column:3;
   justify-self:end;
+}
+.quote-action,
+.r-mobile-panel .quote-action {
+  --action-bg:#1e2823;
+  --action-ink:#fff;
   display:inline-flex;
   align-items:center;
+  justify-content:space-between;
   gap:18px;
+  width:fit-content;
+  max-width:100%;
   min-height:49px;
-  padding:6px 6px 6px 23px!important;
+  padding:6px 6px 6px 23px;
   border:0;
   border-radius:999px;
-  margin:0;
-  background:#1e2823;
-  color:#fff!important;
+  background:var(--action-bg);
+  color:var(--action-ink);
   font:650 12px/1.2 Manrope,Arial,sans-serif;
   text-decoration:none;
-  white-space:nowrap;
-  transition:background .25s,transform .25s;
+  cursor:pointer;
+  transition:background .25s, transform .25s;
 }
-.r-header__bar .r-header__quote::after {
+.quote-action--light {
+  --action-bg:#fff;
+  --action-ink:#202824;
+  box-shadow:inset 0 0 0 1px #263a3026;
+}
+.quote-action--block { width:100%; }
+.r-mobile-panel .quote-action { margin-top:8px; }
+.quote-action::after {
   content:"+";
+  content:"+" / "";
   display:grid;
   place-items:center;
-  height:37px;
   width:37px;
+  height:37px;
   flex:0 0 37px;
   border-radius:50%;
-  background:#fff;
-  color:#1d2823;
+  background:var(--action-ink);
+  color:var(--action-bg);
   font:400 26px/1 Arial,sans-serif;
   transition:transform .3s ease;
 }
-.r-header__bar .r-header__quote:hover,
-.r-header__bar .r-header__quote:focus-visible {
+.quote-action:not(:disabled):is(:hover, :focus-visible) {
+  color:#fff;
   background:#315f52;
   transform:translateY(-2px);
 }
-.r-header__bar .r-header__quote:hover::after {
-  transform:rotate(90deg);
-}
-.r-header__bar .r-header__quote:focus-visible {
-  outline:3px solid #549a85;
-  outline-offset:3px;
+.quote-action:not(:disabled):hover::after { transform:rotate(90deg); }
+.quote-action:focus-visible { outline:3px solid #549a85; outline-offset:3px; }
+.quote-action:disabled { opacity:.67; cursor:progress; }
+@media (max-width:600px) {
+  .sv-hero__buttons .quote-action { width:100%; }
 }
 @media (min-width:1051px) and (max-width:1220px) {
   .r-header__bar { gap:12px; padding-inline:clamp(16px,2vw,25px); }
@@ -394,10 +384,9 @@
   .r-header__bar .r-mobile-trigger { display:flex; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .r-header__bar .r-header__quote,
-  .r-header__bar .r-header__quote::after { transition:none; }
-  .r-header__bar .r-header__quote:hover,
-  .r-header__bar .r-header__quote:hover::after { transform:none; }
+  .quote-action, .r-mobile-panel .quote-action, .quote-action::after { transition:none; }
+  .quote-action:not(:disabled):is(:hover, :focus-visible),
+  .quote-action:not(:disabled):hover::after { transform:none; }
 }
 
 
@@ -574,7 +563,7 @@
 /* Services editorial introduction, December 2026. */
 .fx-services-hero {
   background:#f6f5f1;
-  padding-top:10px;
+  padding-top:clamp(20px,2.1vw,32px);
   padding-bottom:clamp(55px,6.5vw,90px);
 }
 .fx-services-hero .r-eyebrow {
@@ -612,7 +601,7 @@
 .fx-services-hero__image {
   position:relative;
   display:block;
-  aspect-ratio:2048 / 1286;
+  height:clamp(150px,24vw,340px);
   width:100%;
   border-radius:clamp(15px,2.2vw,28px);
   overflow:hidden;
@@ -626,7 +615,7 @@
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 22%;
+  object-position:50% 17%;
 }
 .fx-services-hero__screen {
   position:absolute;
@@ -755,7 +744,7 @@
   .fx-services-hero__intro .r-text { max-width:760px; }
 }
 @media(max-width:560px) {
-  .fx-services-hero { padding-top:8px;padding-bottom:42px; }
+  .fx-services-hero { padding-top:18px;padding-bottom:42px; }
   .fx-services-hero__intro { margin-top:12px;margin-bottom:32px; }
   .fx-services-hero__intro .r-title { font-size:clamp(39px,9vw,54px); }
   .fx-services-hero__intro .r-text { font-size:14px; }
@@ -822,24 +811,29 @@ body:has(.fx-careers-dialog) .wa-float{pointer-events:none;opacity:0}
 .fx-services-hero__intro .r-title{font-size:clamp(34px,4.1vw,61px);letter-spacing:-.065em;max-width:none}
 .fx-services-hero__line{display:block;white-space:nowrap}
 .fx-services-hero__intro .r-text{max-width:420px;line-height:1.74}
-.fx-services-hero__image{margin:0;aspect-ratio:3840/2411}
+.fx-services-hero__image{margin:0;}
 .fx-services-hero__image img{width:100%;height:100%;object-fit:cover}
 .fx-why-hero{background:#f6f5f1}
 .fx-why-hero__intro{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(0,.94fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:29px}
 .fx-why-hero__intro .r-title{margin:0;max-width:850px;font-size:clamp(42px,4.3vw,73px)}
 .fx-why-hero__intro .r-text{margin:0;max-width:420px;font-size:clamp(14px,1.1vw,17px);line-height:1.74}
-/* Plain official icon glyphs: no extra decorative circle around Facebook. */
-.social-btn.social-btn--facebook,.r-foot .r-foot-socials a.social-btn--facebook{
-  background:transparent;border-color:transparent;box-shadow:none;
-  color:#216aaf;width:43px;height:43px;border-radius:0;
+/* Use the same monochrome treatment for both footer social links. */
+.r-foot .r-foot-socials a {
+  color:#242825;
+  background:#fff;
+  border:1px solid #d6dbd6;
 }
-/* The footer is white: show the Facebook glyph without requiring hover. */
-.r-foot .r-foot-socials a.social-btn--facebook{color:#216aaf}
-.r-foot .r-foot-socials a.social-btn--facebook:hover,
-.r-foot .r-foot-socials a.social-btn--facebook:focus-visible{color:#174f82}
-.social-btn.social-btn--facebook svg,.r-foot .r-foot-socials a.social-btn--facebook svg{width:25px;height:25px;opacity:1;filter:none}
-.social-btn.social-btn--facebook:hover,.r-foot .r-foot-socials a.social-btn--facebook:hover{background:transparent;border-color:transparent;transform:translateY(-2px)}
-.social-btn.social-btn--facebook:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.r-foot .r-foot-socials a:is(:hover, :focus-visible) {
+  color:#fff;
+  background:#242825;
+  border-color:#242825;
+}
+.r-foot .r-foot-socials a:focus-visible {
+  outline:2px solid #315f52;
+  outline-offset:3px;
+}
+.r-foot .r-foot-socials svg path { fill:currentColor; }
+
 .wa-float{isolation:isolate;transition:box-shadow .3s ease,transform .3s ease}
 .wa-float::before{content:"";position:absolute;inset:-5px;z-index:-1;border:2px solid #20af65;border-radius:50%;opacity:0;pointer-events:none}
 .wa-float:hover,.wa-float:focus-visible{animation:fx-wa-wave .62s ease both;box-shadow:0 20px 34px #001b2745}
@@ -923,4 +917,76 @@ body:has(.fx-careers-dialog) .wa-float{pointer-events:none;opacity:0}
     gap:7px 12px;
     padding:20px 0;
   }
+}
+
+/* Closing invitation on the Services page. */
+.fx-services-next {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  min-height:clamp(325px,34vw,510px);
+  margin:0 clamp(12px,1.25vw,24px) clamp(20px,3vw,48px);
+  padding:clamp(44px,6vw,90px) 22px;
+  border-radius:clamp(20px,2.2vw,36px);
+  background:#504e40;
+  color:white;
+  text-align:center;
+}
+.fx-services-next__landscape,
+.fx-services-next::before {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.fx-services-next__landscape {
+  z-index:-2;
+  object-fit:cover;
+  object-position:center 55%;
+  filter:saturate(.45);
+}
+.fx-services-next::before {
+  content:"";
+  z-index:-1;
+  background:linear-gradient(170deg,rgba(89,72,42,.60),rgba(42,44,35,.82));
+}
+.fx-services-next__content {
+  display:grid;
+  justify-items:center;
+  gap:clamp(18px,2vw,28px);
+}
+.fx-services-next__label {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 12px;
+  border:1px solid #ffffff69;
+  border-radius:999px;
+  font:650 11px/1.4 Manrope,system-ui,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.fx-services-next__label::before {
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor;
+}
+.fx-services-next__content h2 {
+  max-width:24ch;
+  margin:0;
+  color:inherit;
+  font:400 clamp(31px,3.5vw,55px)/1.09 Manrope,system-ui,sans-serif;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+}
+.fx-services-next__content p {
+  max-width:54ch;
+  margin:0;
+  color:inherit;
+  font:450 clamp(15px,1.25vw,18px)/1.55 Manrope,system-ui,sans-serif;
+  text-wrap:pretty;
 }

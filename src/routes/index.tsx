@@ -27,7 +27,7 @@ function Heading({tag,eyebrow,title,desc}:{tag?:"h1"|"h2";eyebrow:string;title:s
  return <div className="sv-heading"><div className="sv-label"><span className="sv-label__dot"/> {eyebrow}</div><Head className="sv-heading__title">{title}</Head>{desc&&<p className="sv-heading__desc">{desc}</p>}</div>;
 }
 function Action({to,children,quiet=false}:{to:"/contact"|"/services"|"/about"|"/why-choose-us";children:React.ReactNode;quiet?:boolean}){
- return <Link className={"sv-action"+(quiet?" sv-action--quiet":"")} to={to}><span>{children}</span><span className="sv-action__bubble"><Plus size={18} strokeWidth={1.7}/></span></Link>
+ return <Link className={quiet ? "quote-action" : "quote-action quote-action--light"} to={to}>{children}</Link>
 }
 function Home(){
 

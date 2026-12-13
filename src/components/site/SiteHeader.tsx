@@ -12,9 +12,9 @@ export function SiteHeader(){
  return <header className="r-header" data-scrolled={scrolled} data-menu={open}>
   <div className="r-header__bar"><div className="r-brand"><Logo/></div>
    <nav aria-label="Main navigation" className="r-nav">{NAV_ITEMS.map(i=><Link key={i.to} to={i.to}>{i.label}</Link>)}</nav>
-   <Link className="r-nav__cta r-header__quote" to="/contact">Get a Quote</Link>
+   <Link className="quote-action r-header__quote" to="/contact">Get a Quote</Link>
    <button type="button" className="r-mobile-trigger" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="r-mobile-nav" onClick={()=>setOpen(!open)}>{open?<X size={21}/>:<Menu size={21}/>}</button>
   </div>
-  {open&&<nav id="r-mobile-nav" aria-label="Mobile navigation" className="r-mobile-panel">{NAV_ITEMS.map(i=><Link onClick={()=>setOpen(false)} key={i.to} to={i.to}>{i.label}<ArrowUpRight size={15}/></Link>)}<Link onClick={()=>setOpen(false)} className="r-nav__cta" to="/contact">Get a Quote</Link></nav>}
+  {open&&<nav id="r-mobile-nav" aria-label="Mobile navigation" className="r-mobile-panel">{NAV_ITEMS.map(i=><Link onClick={()=>setOpen(false)} key={i.to} to={i.to}>{i.label}<ArrowUpRight size={15}/></Link>)}<Link onClick={()=>setOpen(false)} className="quote-action" to="/contact">Get a Quote</Link></nav>}
  </header>
 }

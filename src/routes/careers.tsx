@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Check, CheckCircle2, Mic, Plus, Send } from "lucide-react";
+import { Check, CheckCircle2, Mic } from "lucide-react";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { FxButton } from "@/components/site/FxButton";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -42,7 +41,7 @@ function CareersPage() {
   </div></section>
   <section className="r-section r-section--cream" id="positions"><div className="r-wrap"><span className="r-eyebrow">Available positions</span><h2 className="r-title" style={{margin:"15px 0 18px"}}>Find your role.</h2><p className="r-text" style={{marginBottom:36}}>All three positions are remote opportunities. Competitive compensation is based on experience, skills, and role responsibilities.</p>
    <div className="fx-careers-roles">{POSITIONS.map((p,i)=><article className="card-fx flex h-full flex-col" key={p.title}>
-    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><button type="button" className="sv-action fx-careers-apply" onClick={()=>apply(p.title)}><span>Apply Now</span><span className="sv-action__bubble" aria-hidden="true"><Plus size={18} strokeWidth={1.7}/></span></button></div>
+    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><button type="button" className="quote-action quote-action--light" onClick={()=>apply(p.title)}>Apply Now</button></div>
    </article>)}</div>
   </div></section>
   <Dialog open={Boolean(position)} onOpenChange={(open)=>{if(!open)setPosition("");}}>
@@ -204,9 +203,9 @@ function ApplicationForm({ position }: { position: string }) {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <FxButton type="submit" className="fx-ref-button" icon={<Send />} disabled={status === "sending"}>
+        <button type="submit" className="quote-action" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Submitting…" : "Submit Application"}
-        </FxButton>
+        </button>
         <p className="text-xs text-muted-foreground"><span className="text-destructive">*</span> Required fields</p>
       </div>
 
