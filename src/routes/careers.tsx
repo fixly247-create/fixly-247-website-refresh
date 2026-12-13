@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Check, CheckCircle2, Mic, Send } from "lucide-react";
+import { Check, CheckCircle2, Mic, Plus, Send } from "lucide-react";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FxButton } from "@/components/site/FxButton";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -42,7 +42,7 @@ function CareersPage() {
   </div></section>
   <section className="r-section r-section--cream" id="positions"><div className="r-wrap"><span className="r-eyebrow">Available positions</span><h2 className="r-title" style={{margin:"15px 0 18px"}}>Find your role.</h2><p className="r-text" style={{marginBottom:36}}>All three positions are remote opportunities. Competitive compensation is based on experience, skills, and role responsibilities.</p>
    <div className="fx-careers-roles">{POSITIONS.map((p,i)=><article className="card-fx flex h-full flex-col" key={p.title}>
-    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><FxButton className="fx-ref-button" onClick={()=>apply(p.title)}>Apply Now</FxButton></div>
+    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><button type="button" className="sv-action fx-careers-apply" onClick={()=>apply(p.title)}><span>Apply Now</span><span className="sv-action__bubble" aria-hidden="true"><Plus size={18} strokeWidth={1.7}/></span></button></div>
    </article>)}</div>
   </div></section>
   <Dialog open={Boolean(position)} onOpenChange={(open)=>{if(!open)setPosition("");}}>

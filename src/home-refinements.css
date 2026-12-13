@@ -783,6 +783,8 @@
 .fx-ref-button.btn-fx:not(:disabled):hover .btn-fx__icon{transform:translate(2px,-1px) rotate(15deg)}
 .fx-ref-button.btn-fx:focus-visible{outline:3px solid #589f88;outline-offset:3px}
 .fx-ref-button.btn-fx:disabled{opacity:.67;cursor:progress}
+/* Reuse the homepage pill CTA unchanged for all Careers Apply Now triggers. */
+.fx-careers-roles .fx-careers-apply{cursor:pointer}
 .fx-careers-dialog{
   position:fixed!important;z-index:210!important;width:min(94vw,930px)!important;
   max-width:930px!important;max-height:min(91dvh,950px);overflow-y:auto;overscroll-behavior:contain;
@@ -830,7 +832,10 @@ body:has(.fx-careers-dialog) .wa-float{pointer-events:none;opacity:0}
   background:transparent;border-color:transparent;box-shadow:none;
   color:#216aaf;width:43px;height:43px;border-radius:0;
 }
-.r-foot .r-foot-socials a.social-btn--facebook{color:#fff}
+/* The footer is white: show the Facebook glyph without requiring hover. */
+.r-foot .r-foot-socials a.social-btn--facebook{color:#216aaf}
+.r-foot .r-foot-socials a.social-btn--facebook:hover,
+.r-foot .r-foot-socials a.social-btn--facebook:focus-visible{color:#174f82}
 .social-btn.social-btn--facebook svg,.r-foot .r-foot-socials a.social-btn--facebook svg{width:25px;height:25px;opacity:1;filter:none}
 .social-btn.social-btn--facebook:hover,.r-foot .r-foot-socials a.social-btn--facebook:hover{background:transparent;border-color:transparent;transform:translateY(-2px)}
 .social-btn.social-btn--facebook:focus-visible{outline:2px solid currentColor;outline-offset:3px}
