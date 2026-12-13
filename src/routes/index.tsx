@@ -27,6 +27,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <CinematicIntroduction />
       <Intro />
       <OurSolutions />
       <HowItWorks />
@@ -117,8 +118,18 @@ function Hero() {
           </div>
         </div>
         <div className="cinematic-scroll__tint" />
-        <div className="cinematic-scroll__content container-site">
-          <div className="cinematic-scroll__copy">
+        <span className="cinematic-scroll__hint" aria-hidden="true">Scroll to explore ↓</span>
+        <div ref={waveRef} className="cinematic-scroll__wave" aria-hidden="true" />
+      </div>
+    </section>
+  );
+}
+
+function CinematicIntroduction() {
+  return (
+    <section className="cinematic-intro" aria-label="Customer support outsourcing introduction">
+        <div className="cinematic-intro__content container-site">
+          <div className="cinematic-intro__copy">
             <p className="eyebrow">Customer support outsourcing</p>
             <h1>Your business deserves <span>better support.</span></h1>
             <p>
@@ -126,16 +137,13 @@ function Hero() {
               your team can get on with running the business. We work with companies, startups and
               entrepreneurs, and we set up support around the way your business already works.
             </p>
-            <p className="cinematic-scroll__assurance">Your customers get a real person who knows your business.</p>
-            <div className="cinematic-scroll__buttons">
+            <p className="cinematic-intro__assurance">Your customers get a real person who knows your business.</p>
+            <div className="cinematic-intro__buttons">
               <FxLink to="/contact" variant="teal">Request a Quote</FxLink>
-              <FxLink to="/services" variant="ghost-dark">Explore Our Services</FxLink>
+              <FxLink to="/services" variant="navy">Explore Our Services</FxLink>
             </div>
           </div>
         </div>
-        <span className="cinematic-scroll__hint" aria-hidden="true">Scroll to explore ↓</span>
-        <div ref={waveRef} className="cinematic-scroll__wave" aria-hidden="true" />
-      </div>
     </section>
   );
 }
