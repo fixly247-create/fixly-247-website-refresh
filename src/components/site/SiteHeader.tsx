@@ -77,7 +77,7 @@ export function SiteHeader() {
       <div className="container-site flex h-20 items-center justify-between gap-6">
         <Logo onDark={onDark} />
 
-        <nav aria-label="Main" className={cinematicHome ? "hidden" : "hidden items-center gap-7 lg:flex"}>
+        <nav aria-label="Main" className="hidden">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
@@ -91,12 +91,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <FxLink to="/contact" variant="teal" size="sm" className={cinematicHome ? "hidden" : "hidden sm:inline-flex"}>
+          <FxLink to="/contact" variant="teal" size="sm" className="hidden">
             Get Custom Pricing
           </FxLink>
           <button
             type="button"
-            className={cinematicHome ? "menu-toggle" : "menu-toggle lg:hidden"}
+            className="menu-toggle fx-menu-launch"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -112,18 +112,18 @@ export function SiteHeader() {
           <motion.div
             id="mobile-menu"
             key="mobile-menu"
-            className={cinematicHome ? "absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background" : "absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background lg:hidden"}
+            className="fx-menu-overlay fixed inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <nav aria-label="Mobile" className="container-site flex flex-col gap-1 py-6">
+            <nav aria-label="Mobile" className="container-site fx-menu-overlay__nav flex flex-col gap-1 py-6">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="mobile-link"
+                  className="mobile-link fx-menu-overlay__link"
                   activeOptions={{ exact: item.to === "/" }}
                   onClick={() => setOpen(false)}
                 >
@@ -131,7 +131,7 @@ export function SiteHeader() {
                   <ArrowRight className="size-4 text-primary" />
                 </Link>
               ))}
-              <div className="mt-6 flex flex-col gap-6">
+              <div className="fx-menu-overlay__contact mt-6 flex flex-col gap-6">
                 <FxLink to="/contact" variant="teal" block>
                   Get Custom Pricing
                 </FxLink>
