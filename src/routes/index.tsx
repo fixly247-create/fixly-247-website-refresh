@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, ArrowDownRight, Plus } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowDownRight, Plus, MessageCircle, CheckCircle2 } from "lucide-react";
 import { CLIENTS } from "@/lib/site";
 import { useState } from "react";
 
@@ -52,6 +52,24 @@ function Home(){
    <section className="sv-hero" aria-labelledby="sv-hero-title">
      <div className="sv-hero__photo" role="img" aria-label="Professionals collaborating in a modern office"/>
      <div className="sv-hero__shade"/>
+     <div className="sv-hero__ambient" aria-hidden="true"/>
+     <div className="sv-work" aria-hidden="true">
+       <div className="sv-work__screen">
+         <div className="sv-work__toolbar">
+           <span className="sv-work__brand"><MessageCircle size={14} strokeWidth={1.8}/></span>
+           <span>Customer support</span>
+           <span className="sv-work__demo"><span className="sv-work__pulse"/> Demo</span>
+         </div>
+         <div className="sv-work__thread">
+           <span className="sv-work__label">A SIMPLE SUPPORT WORKFLOW</span>
+           <div className="sv-work__bubble sv-work__bubble--customer"><span>Customer inquiry</span>Could I get an update on my order?</div>
+           <div className="sv-work__typing"><span>Agent typing</span><i/><i/><i/></div>
+           <div className="sv-work__bubble sv-work__bubble--agent"><span>Fixly 247 support</span>Of course. I'll look into it for you.</div>
+           <div className="sv-work__complete"><CheckCircle2 size={15} strokeWidth={1.8}/> Next step shared</div>
+         </div>
+       </div>
+       <span className="sv-work__caption">People lead. Technology helps.</span>
+     </div>
      <div className="sv-hero__inner">
        
        <div className="sv-hero__bottom">
