@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Globe2, Mail, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/BrandIcons";
 import { SocialLinks } from "@/components/site/SocialLinks";
@@ -153,11 +153,6 @@ function ContactPage() {
                 <span className="fx-contact__card-label">WhatsApp</span>
                 <span className="fx-contact__card-value">{CONTACT.whatsappDisplay}</span>
               </a>
-              <div className="fx-contact__card fx-contact__card--info">
-                <span className="fx-contact__card-icon"><Globe2 size={18} aria-hidden="true" /></span>
-                <span className="fx-contact__card-label">Remote-first</span>
-                <span className="fx-contact__card-value">Supporting businesses in the USA, UK and Canada</span>
-              </div>
             </div>
             <figure className="fx-contact__photo">
               <img
@@ -171,7 +166,7 @@ function ContactPage() {
             </figure>
             <div className="fx-contact__social">
               <span>Connect with us</span>
-              <SocialLinks />
+              <SocialLinks hideWhatsApp />
             </div>
           </aside>
           <EnquiryForm />
@@ -286,7 +281,7 @@ function EnquiryForm() {
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button className="fx-contact__submit" type="submit" disabled={status === "sending"}>
           <span>{status === "sending" ? "Sending…" : "Send Enquiry"}</span>
-          <Send size={16} aria-hidden="true" />
+          <ArrowUpRight size={16} aria-hidden="true" />
         </button>
         <p className="text-xs text-muted-foreground">
           <span className="text-destructive">*</span> Required fields
