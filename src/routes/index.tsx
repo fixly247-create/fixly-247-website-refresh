@@ -1,340 +1,37 @@
-import "../cinematic.css";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import illustrationSrc from "@/assets/customer-service-illustration.jpg";
-import { FxLink } from "@/components/site/FxButton";
-import { Reveal } from "@/components/site/Reveal";
-import { SectionHeading } from "@/components/site/SectionHeading";
-import { CLIENTS, SERVICES, STEPS } from "@/lib/site";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Customer Support Outsourcing Company | Fixly 247" },
-      { name: "description", content: "Fixly 247 provides outsourced customer support for growing businesses: email, live chat, phone support, scheduling and lead generation. Request a quote." },
-      { property: "og:title", content: "Customer Support Outsourcing Company | Fixly 247" },
-      { property: "og:description", content: "Fixly 247 provides outsourced customer support for growing businesses: email, live chat, phone support, scheduling and lead generation. Request a quote." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: HomePage,
-});
-
-function HomePage() {
-  return (
-    <>
-      <Hero />
-      <CinematicIntroduction />
-      <Intro />
-      <OurSolutions />
-      <HowItWorks />
-      <OurClients />
-      <ClosingCta />
-    </>
-  );
-}
-
-function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-  const waveRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const wave = waveRef.current;
-    const scene = sceneRef.current;
-    if (!hero || !wave || !scene) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
-    function paint() {
-      raf = 0;
-      if (!hero || !wave || !scene) return;
-      if (reducedMotion.matches) {
-        wave.style.transform = "translateY(100%)";
-        scene.style.transform = "scale(1)";
-        return;
-      }
-      const rect = hero.getBoundingClientRect();
-      const distance = Math.max(1, rect.height - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -rect.top / distance));
-      wave.style.transform = `translateY(${(1 - progress) * 100}%) scaleX(${1 + progress * 0.1})`;
-      scene.style.transform = `scale(${1.04 + progress * 0.07})`;
-    }
-    function requestPaint() {
-      if (!raf) raf = requestAnimationFrame(paint);
-    }
-    paint();
-    window.addEventListener("scroll", requestPaint, { passive: true });
-    window.addEventListener("resize", requestPaint);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", requestPaint);
-      window.removeEventListener("resize", requestPaint);
-    };
-  }, []);
-
-  return (
-    <section ref={heroRef} className="cinematic-scroll" data-header-tone="dark" aria-label="Fixly 247 introduction">
-      <div className="cinematic-scroll__sticky">
-        <div className="cinematic-scroll__scene" ref={sceneRef} role="img" aria-label="Sunlit modern office workspace with desktop computers" />
-        <div className="cinematic-set" aria-hidden="true">
-          <div className="cinematic-set__glass" />
-          <div className="cinematic-set__frame cinematic-set__frame--left" />
-          <div className="cinematic-set__frame cinematic-set__frame--right" />
-          <div className="cinematic-set__shelf"><div className="cinematic-set__books" /></div>
-          <div className="cinematic-set__chair" />
-          <div className="cinematic-set__desk" />
-          <div className="cinematic-set__keyboard" />
-          <div className="cinematic-set__mouse" />
-          <div className="cinematic-set__monitor">
-            <div className="cinematic-set__screen">
-              <div className="support-demo support-demo--chat">
-                <div className="support-demo__bar"><b>Fixly 24/7</b><span>● Live Chat</span></div>
-                <div className="support-demo__customer">Hi! Could you help me track my order?</div>
-                <div className="support-demo__typing"><i/><i/><i/></div>
-                <div className="support-demo__agent">Of course! I’ll check that for you right away.</div>
-                <div className="support-demo__success">✓ Customer assisted</div>
-              </div>
-              <div className="support-demo support-demo--email">
-                <div className="support-demo__bar"><b>Fixly 24/7</b><span>✉ Email Support</span></div>
-                <div className="support-demo__subject">Subject: Delivery enquiry</div>
-                <div className="support-demo__customer">Hello, can you confirm my delivery date?</div>
-                <div className="support-demo__agent">Thanks for reaching out. Your order is scheduled for delivery tomorrow.</div>
-                <div className="support-demo__success">✓ Reply sent</div>
-              </div>
-              <div className="support-demo support-demo--desk">
-                <div className="support-demo__bar"><b>Fixly 24/7</b><span>Support Desk</span></div>
-                <div className="support-demo__subject">Customer conversations</div>
-                <div className="support-demo__ticket"><span>Live chat enquiry</span><b>Resolved ✓</b></div>
-                <div className="support-demo__ticket"><span>Email support</span><b>Replied ✓</b></div>
-                <div className="support-demo__ticket"><span>Appointment booking</span><b>Confirmed ✓</b></div>
-              </div>
-            </div>
-            <div className="cinematic-set__stand" />
-            <div className="cinematic-set__base" />
-          </div>
-        </div>
-        <div className="cinematic-scroll__tint" />
-        <span className="cinematic-scroll__hint" aria-hidden="true">Scroll to explore ↓</span>
-        <div ref={waveRef} className="cinematic-scroll__wave" aria-hidden="true" />
-      </div>
-    </section>
-  );
-}
-
-function CinematicIntroduction() {
-  return (
-    <section className="cinematic-intro" aria-label="Customer support outsourcing introduction">
-        <div className="cinematic-intro__content container-site">
-          <div className="cinematic-intro__copy">
-            <p className="eyebrow">Customer support outsourcing</p>
-            <h1>Your business deserves <span>better support.</span></h1>
-            <p>
-              Fixly 247 handles your customer emails, live chats and phone calls remotely, so you and
-              your team can get on with running the business. We work with companies, startups and
-              entrepreneurs, and we set up support around the way your business already works.
-            </p>
-            <p className="cinematic-intro__assurance">Your customers get a real person who knows your business.</p>
-            <div className="cinematic-intro__buttons">
-              <FxLink to="/contact" variant="teal">Request a Quote</FxLink>
-              <FxLink to="/services" variant="navy">Explore Our Services</FxLink>
-            </div>
-          </div>
-        </div>
-    </section>
-  );
-}
-
-function Intro() {
-  return (
-    <section className="section bg-card">
-      <div className="container-site fx-intro-editorial grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <Reveal effect="image" className="order-2 lg:order-1">
-          <img
-            src={illustrationSrc}
-            alt="Illustration of a friendly customer support agent helping customers by email, chat and phone"
-            className="mx-auto w-full max-w-xl"
-            loading="lazy"
-            width={1920}
-            height={1152}
-          />
-        </Reveal>
-
-        <div className="order-1 lg:order-2">
-          <SectionHeading eyebrow="Meet Fixly 247" title="An extension of your team, not another vendor">
-            <p>
-              Fixly 247 is a remote customer support and business outsourcing provider. We answer
-              your customers’ emails, chats and calls, book appointments and follow up with leads,
-              using your tone and your way of doing things.
-            </p>
-            <p>
-              Support usually becomes a problem when it starts taking time away from running the
-              business. If that sounds familiar, we can take over part of the workload or most of it.
-            </p>
-          </SectionHeading>
-          <Reveal delay={0.1} className="mt-8">
-            <Link to="/about" className="text-link">
-              More about us <ArrowUpRight className="size-4" />
-            </Link>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function OurSolutions() {
-  return (
-    <section className="section">
-      <div className="container-site">
-        <SectionHeading eyebrow="What we offer" title="Support for every way your customers get in touch">
-          <p>Start with one service or combine several. Each is explained in full on the Services page.</p>
-        </SectionHeading>
-        <Reveal effect="zoom" delay={0.1} className="mt-12">
-          <ServiceShowcase />
-        </Reveal>
-        <Reveal delay={0.15} className="mt-10">
-          <FxLink to="/services" variant="navy">View All Services</FxLink>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function ServiceShowcase() {
-  const [active, setActive] = useState(0);
-  const s = SERVICES[active]!;
-  const desc = s.summary.charAt(0).toUpperCase() + s.summary.slice(1);
-  return (
-    <div className="svc-show">
-      <ul className="svc-show__list" role="tablist" aria-label="Our services">
-        {SERVICES.map((x, i) => (
-          <li key={x.title}>
-            <button
-              type="button" role="tab" aria-selected={i === active} aria-controls="svc-panel"
-              className="svc-show__item" data-active={i === active || undefined}
-              onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
-            >
-              {i === active && <motion.span layoutId="svc-indicator" className="svc-show__indicator" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-              <span className="svc-show__num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="svc-show__title">{x.title}</span>
-              <ArrowUpRight className="svc-show__arrow size-4" />
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div id="svc-panel" role="tabpanel" className="svc-show__panel on-dark" aria-live="polite">
-        <AnimatePresence mode="wait">
-          <motion.div key={s.title} className="relative z-10 flex h-full flex-col"
-            initial={{ opacity: 0, x: 28, filter: "blur(6px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, x: -20, filter: "blur(6px)" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-            <motion.span className="svc-show__icon" initial={{ scale: 0.6, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.05 }}>
-              <s.icon className="size-9" strokeWidth={1.6} />
-            </motion.span>
-            <p className="eyebrow mt-8">Service {String(active + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}</p>
-            <h3 className="mt-4 text-3xl font-extrabold leading-tight md:text-4xl">{s.title}</h3>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-on-dark-muted">{desc}</p>
-            <div className="mt-auto pt-10">
-              <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-on-dark underline-offset-4 hover:underline">
-                Learn more <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-        <s.icon aria-hidden className="svc-show__ghost" strokeWidth={0.6} />
-      </div>
-    </div>
-  );
-}
-
-function HowItWorks() {
-  return (
-    <section id="how-it-works" className="section bg-navy on-dark" data-header-tone="dark">
-      <div className="container-site">
-        <SectionHeading eyebrow="How it works" title="How outsourcing your customer support works">
-          <p className="text-on-dark-muted">
-            A clear process, in five steps. Timelines depend on the size and scope of your support
-            needs, and we will discuss them with you directly. Pricing is by custom quotation, based
-            on your requirements.
-          </p>
-        </SectionHeading>
-        <ol className="fx-easy-steps">
-          {STEPS.map((step, i) => (
-            <li key={step.title}>
-              <span className="step-label">Step {i + 1}</span>
-              <h3 className="mt-4 text-lg font-bold text-on-dark">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-        <Reveal delay={0.1} className="mt-12 flex flex-wrap items-center gap-5">
-          <p className="text-lg font-semibold text-on-dark">Ready to talk?</p>
-          <FxLink to="/contact" variant="teal">Request a Quote</FxLink>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function OurClients() {
-  // Two identical runs let the strip loop seamlessly; the copy is hidden from screen readers.
-  const runs = [0, 1];
-  return (
-    <section className="section bg-card" aria-labelledby="our-clients">
-      <div className="container-site">
-        <Reveal>
-          <h2 id="our-clients" className="text-center text-3xl font-extrabold leading-tight md:text-5xl">
-            Our Clients
-          </h2>
-        </Reveal>
-      </div>
-      <Reveal effect="right" delay={0.1} className="logo-marquee mt-12 md:mt-16">
-        <div className="logo-marquee__track">
-          {runs.map((run) => (
-            <ul key={run} className="logo-marquee__run" aria-hidden={run === 1 || undefined}>
-              {CLIENTS.map((c) => (
-                <li key={c.name} className="logo-marquee__item">
-                  <img
-                    src={c.src}
-                    alt={run === 0 ? c.name : ""}
-                    width={c.width}
-                    height={c.height}
-                    loading="lazy"
-                    decoding="async"
-                    className={`client-logo client-logo--${c.shape}`}
-                  />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function ClosingCta() {
-  return (
-    <section className="section">
-      <div className="container-site">
-        <Reveal effect="left" className="grid items-end gap-10 md:grid-cols-[1.5fr_1fr]">
-          <div>
-            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
-              Tell us what you need <span className="display-accent">support with</span>
-            </h2>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Share a few details about your business and we will come back with a quotation based on
-              the services you need.
-            </p>
-          </div>
-          <div className="md:justify-self-end">
-            <FxLink to="/contact" variant="navy">Get a Free Consultation</FxLink>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { CLIENTS } from "@/lib/site";
+const services=[
+["Customer Support Outsourcing","Customer questions handled across the channels you choose."],
+["Call Center & Phone Support","Helpful responses to your customers over the phone."],
+["Live Chat Support","Real-time answers when visitors need them."],
+["Email Support","Professional replies, sorting and follow-ups."],
+["Appointment Scheduling","Booking, confirmations and rescheduling."],
+["E-commerce Support","Order, delivery and product questions."]
+];
+const steps=[
+["Contact Fixly 247","Tell us where you need support, by phone, message, email, or the contact form."],
+["Discuss your business requirements","We ask how your customers contact you, what you want handled and what you would rather keep in-house."],
+["Identify the right support services","Based on the conversation, we recommend the services that fit, from a single channel to a combination."],
+["Agree the scope and pricing","We set out the services, responsibilities, and pricing so you know what is included."],
+["Discuss onboarding and get started","We learn your processes, agree how to handle questions and exceptions, and get started."]
+];
+const conversation=[
+{from:"customer",text:"Hi! I placed an order a few days ago, but it hasn't arrived yet. Could you please help?"},
+{from:"agent",text:"Of course! I'd be happy to help. Let me check your order details for you."},
+{from:"agent",text:"Good news! Your order is on its way and is expected to arrive tomorrow."},
+{from:"customer",text:"That's great! Thank you so much for your help! 😊"},
+{from:"agent",text:"You're very welcome! We're always happy to help."}
+];
+export const Route=createFileRoute("/")({head:()=>({meta:[{title:"Remote Customer Support & Outsourcing | Fixly 247"},{name:"description",content:"Human-led customer support powered by AI-assisted workflows. Fixly 247 handles business calls, live chat, emails and scheduling."},{property:"og:title",content:"Fixly 247 | Human-led support, powered by AI"}]}),component:Home});
+function Monitor(){const [step,setStep]=useState(0);useEffect(()=>{const i=window.setInterval(()=>setStep(s=>(s+1)%7),3200);return()=>clearInterval(i)},[]);return <div className="r-cinema__screen"><div className="r-monitor"><div className="r-monitor__top"><span>Fixly 247 · Support Desk</span><span>● Online</span></div><div className="r-monitor__body">{conversation.slice(0,Math.min(5,step+1)).map((m,i)=><div key={i} className={"r-message"+(m.from==="agent"?" r-message--agent":"")}>{m.text}</div>)}{step===1&&<div className="r-monitor__typing"><i/><i/><i/></div>}{step>=5&&<div className="r-monitor__state">✓ Conversation resolved · Customer satisfied</div>}</div></div></div>}
+function Home(){return <>
+<section className="r-cinema" aria-label="Cinematic office experience"><div className="r-cinema__scene" role="img" aria-label="Office background preview pending final cinematic video"/><video className="r-cinema__video" autoPlay muted loop playsInline preload="metadata" poster="/assets/customer-service-illustration-BiAXex94.jpg"><source src="/assets/fixly-cinematic-office.webm" type="video/webm"/><source src="/assets/fixly-cinematic-office.mp4" type="video/mp4"/></video><div className="r-cinema__glass"/><Monitor/><a className="r-cinema__note" href="#introduction">Scroll to explore <ArrowDown size={12} style={{display:"inline",verticalAlign:"middle"}}/></a><span className="r-cinema__assetnote">Cinematic video asset pending</span></section>
+<section id="introduction" className="r-section r-section--cream"><div className="r-wrap"><div className="r-eyebrow">Human-led support, powered by AI.</div><h1 className="r-title" style={{marginTop:22}}>Your business deserves <em>better support.</em></h1><p className="r-text" style={{marginTop:22}}>Your customers want an answer, an update, or someone who will see things through. Our team handles your calls, chats, and emails, with AI helping behind the scenes.</p><p style={{fontWeight:700,marginTop:18}}>People lead the conversation. Technology helps with the routine work.</p><div className="r-actions"><Link className="r-btn" to="/contact">Discuss Your Requirements <ArrowUpRight size={17}/></Link><Link className="r-btn r-btn--ghost" to="/services">Explore Our Services <ArrowUpRight size={17}/></Link></div></div></section>
+<section className="r-section r-section--white" aria-label="Our Clients"><div className="r-wrap"><div className="r-eyebrow">Trusted to help</div><h2 className="r-title" style={{margin:"12px 0 42px"}}>Our Clients</h2></div><div className="r-client-mask"><div className="r-clients-track">{[0,1].map(run=><div key={run} className="r-clients-run" aria-hidden={run===1}>{CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="lazy" />)}</div>)}</div></div></section>
+<section className="r-section r-section--cream"><div className="r-wrap r-two"><div className="r-flow"><span className="r-eyebrow">Meet Fixly 247</span><h2 className="r-title">Your support team, <em>working your way.</em></h2><p className="r-text">We answer customer questions, keep track of follow-ups, and help manage appointments. We learn how your business works so our replies sound like you.</p><p className="r-text">AI and automation help with repetitive work. Our people stay responsible for the response, the details, and knowing when to bring an issue back to you.</p><div><Link className="r-btn r-btn--ghost" to="/about">More About Us <ArrowUpRight size={16}/></Link></div></div><img className="r-photo" src="/assets/customer-service-illustration-BiAXex94.jpg" alt="Customer support illustration" loading="lazy"/></div></section>
+<section className="r-section r-section--white"><div className="r-wrap"><div className="r-eyebrow">What we offer</div><h2 className="r-title" style={{marginTop:14}}>The everyday support your business needs</h2><p className="r-text" style={{margin:"22px 0 40px"}}>A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone. Choose the help you need, from one support channel to a broader part of your day-to-day workload. Real people lead the work, with AI and automation helping where they fit.</p><div className="r-service-grid">{services.map((s,i)=><Link className="r-service" key={s[0]} to="/services"><span className="r-service__index">0{i+1}</span><h3>{s[0]}</h3><p>{s[1]}</p><ArrowUpRight className="r-service__arrow" size={19}/></Link>)}</div><div className="r-actions"><Link className="r-btn" to="/services">Explore All Services <ArrowUpRight size={16}/></Link></div></div></section>
+<section id="how-it-works" className="r-section r-section--dark"><div className="r-wrap"><div className="r-eyebrow">How it works</div><h2 className="r-title" style={{marginTop:14}}>A few conversations. <em style={{color:"#99d1d2"}}>A clear plan.</em></h2><p className="r-text" style={{marginTop:18}}>Together we decide which routine tasks can be automated and which conversations need a person. Then we agree on the handoff and prepare your support team.</p><div className="r-steps">{steps.map((s,i)=><article key={s[0]} className="r-step"><span>0{i+1}</span><h3>{s[0]}</h3><p>{s[1]}</p></article>)}</div></div></section>
+<section className="r-section r-section--cream"><div className="r-wrap"><div className="r-eyebrow">Start a conversation</div><h2 className="r-title" style={{marginTop:18}}>Tell us where you need a hand.</h2><p className="r-text" style={{marginTop:20}}>Tell us what your team is handling and where you could use some help. We can work out the right support together.</p><div className="r-actions"><Link className="r-btn" to="/contact">Contact Us <ArrowUpRight size={16}/></Link></div></div></section>
+</>}
