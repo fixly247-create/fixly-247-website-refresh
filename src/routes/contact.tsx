@@ -143,7 +143,7 @@ function ContactPage() {
       </PageHero>
 
       <section className="section">
-        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+        <div className="container-site fx-contact-editorial grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <Reveal>
             <aside className="contact-directory" aria-labelledby="contact-directory-title">
               <h2 id="contact-directory-title">Reach out to us</h2>
