@@ -68,7 +68,7 @@ function Services() {
               and your organization can move forward with confidence.
             </p>
           </div>
-          <figure className="fx-services-hero__image">
+          <figure data-scroll-reveal className="fx-services-hero__image">
             <img
               src="/assets/fixly-services-building.webp"
               alt="Modern curved glass-fronted building with warm light reflecting off its exterior"
@@ -85,7 +85,7 @@ function Services() {
         <div className="r-wrap">
           <div className="fx-services__grid">
             {services.map((service, index) => (
-              <article className="fx-services__card" key={service.title}>
+              <article data-scroll-reveal className="fx-services__card" key={service.title}>
                 <div className="fx-services__card-top">
                   <span className="fx-services__number">{String(index + 1).padStart(2, "0")}</span>
                   <span className="fx-services__label">{service.label}</span>
@@ -110,7 +110,7 @@ function Services() {
           loading="lazy"
           decoding="async"
         />
-        <div className="fx-services-next__content">
+        <div data-scroll-reveal className="fx-services-next__content">
           <span className="fx-services-next__label">Next step</span>
           <h2 id="services-next-title">Ready to move from questions to a clear plan?</h2>
           <p>Tell us where your customers need a hand. Together, we’ll plan which channels to cover and how to handle each request.</p>

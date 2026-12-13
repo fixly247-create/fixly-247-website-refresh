@@ -82,7 +82,7 @@ function Home(){
        </div>
      </div>
    </section>
-   <section className="sv-clients sv-section" aria-labelledby="sv-clients-title">
+   <section data-scroll-reveal className="sv-clients sv-section" aria-labelledby="sv-clients-title">
      <div className="sv-container sv-clients__heading">
        <h2 className="sv-clients__title" id="sv-clients-title">Our Clients</h2>
      </div>
@@ -95,8 +95,8 @@ function Home(){
      </div>
    </section>
    <section className="sv-section sv-about sv-container">
-     <div className="sv-about__photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
-     <div className="sv-about__text">
+     <div data-scroll-reveal className="sv-about__photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
+     <div data-scroll-reveal className="sv-about__text">
        <Heading eyebrow="Meet Fixly 247" title="Your support team, working your way"/>
        <p>We answer customer questions, keep track of follow-ups, and help manage appointments. We learn how your business works so our replies sound like you.</p>
        <p>AI and automation help with repetitive work. Our people stay responsible for the response, the details, and knowing when to bring an issue back to you.</p>
@@ -105,7 +105,7 @@ function Home(){
    </section>
    <section className="sv-section sv-offers" id="services">
      <div className="sv-container">
-       <div className="sv-offers__simple">
+       <div data-scroll-reveal className="sv-offers__simple">
          <Heading eyebrow="What We Offer" title="The everyday support your business needs" desc="A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone."/>
          <p className="sv-offers__additional">Choose the help you need, from one support channel to a broader part of your day-to-day workload. Real people lead the work, with AI and automation helping where they fit.</p>
          <div className="sv-space"><Action to="/services">Explore Our Services</Action></div>
@@ -114,11 +114,11 @@ function Home(){
    </section>
    <section className="sv-section sv-why sv-how-dark" id="how-it-works">
      <div className="sv-container">
-       <div className="sv-why__intro">
+       <div data-scroll-reveal className="sv-why__intro">
          <Heading eyebrow="How It Works" title="A few conversations. A clear plan." desc="Together we decide which routine tasks can be automated and which conversations need a person. Then we agree on the handoff and prepare your support team."/>
        </div>
        <div className="sv-why__features">
-         {steps.map((step,i)=><article className="sv-why__feature sv-how-dark__step" key={step[0]}>
+         {steps.map((step,i)=><article data-scroll-reveal className="sv-why__feature sv-how-dark__step" key={step[0]}>
            <span>{String(i+1).padStart(2,"0")} / HOW IT WORKS</span>
            <h3>{step[0]}</h3>
            <p>{step[1]}</p>
@@ -128,19 +128,19 @@ function Home(){
    </section>
    <section className="sv-section sv-faq">
      <div className="sv-container sv-faq__grid">
-       <div className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Questions about working together." desc="Tell us what your business needs, and we can discuss the right way to support your customers."/></div>
+       <div data-scroll-reveal className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Questions about working together." desc="Tell us what your business needs, and we can discuss the right way to support your customers."/></div>
        <div className="sv-faq__list">
          {[
            ["Which customer support channels do you cover?","We can help with phone calls, live chat and email support, depending on the channels and tasks you choose."],
            ["Can you work with our existing processes?","Yes. We learn your products, tone of voice, processes and preferred handoffs before the team starts handling customer conversations."],
            ["How is the support scope agreed?","We discuss your requirements, identify the right services, and agree the responsibilities and pricing before onboarding."],
            ["How do we get started?","Get in touch through the contact page, phone, or WhatsApp. We will discuss the support you need and the next steps."]
-         ].map((item,i)=><details key={item[0]} className="sv-faq__item">
+         ].map((item,i)=><details data-scroll-reveal key={item[0]} className="sv-faq__item">
            <summary><span>{item[0]}</span><span className="sv-faq__plus" aria-hidden="true"><Plus size={19}/></span></summary><p>{item[1]}</p>
          </details>)}
        </div>
      </div>
    </section>
-   <section className="sv-finale"><div className="sv-container sv-finale__inner"><span className="sv-label sv-label--light"><span className="sv-label__dot"/> Let's work together</span><h2>Tell us where you need a hand.</h2><p>Tell us what your team is handling and where you could use some help. We can work out the right support together.</p><Action to="/contact">Contact Us</Action></div></section>
+   <section className="sv-finale"><div data-scroll-reveal className="sv-container sv-finale__inner"><span className="sv-label sv-label--light"><span className="sv-label__dot"/> Let's work together</span><h2>Tell us where you need a hand.</h2><p>Tell us what your team is handling and where you could use some help. We can work out the right support together.</p><Action to="/contact">Contact Us</Action></div></section>
  </>;
 }

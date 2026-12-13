@@ -9,8 +9,8 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { MotionConfig, motion } from "framer-motion";
-import { useEffect, useRef, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import { useEffect, type ReactNode } from "react";
 
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -146,42 +146,29 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const firstRender = useRef(true);
   useEffect(() => {
-    firstRender.current = false;
-  }, []);
-  useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const selector = [
-      ".sv-section", ".sv-finale", ".sv-service-card",
-      ".sv-more-services__row", ".sv-why__feature", ".sv-process__step",
-      ".sv-faq__item", ".r-section", ".r-pagehero .r-title",
-      ".r-service-row", ".r-approach article", ".r-benefits article",
-      ".fx-careers-roles article",
-    ].join(", ");
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(selector));
-    if (!elements.length) return;
+
+    const blocks = document.querySelectorAll("#main [data-scroll-reveal], .r-foot-grid > *");
+    const offscreen = new WeakSet<Element>();
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("sv-scroll-visible");
-          observer.unobserve(entry.target);
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          offscreen.add(entry.target);
+          continue;
         }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
-    elements.forEach((el) => {
-      const staggered = el.matches(
-        ".sv-service-card, .sv-more-services__row, .sv-why__feature, .sv-process__step, .sv-faq__item, .r-service-row, .r-approach article, .fx-careers-roles article"
-      );
-      if (staggered && el.parentElement) {
-        const position = Array.from(el.parentElement.children).indexOf(el);
-        el.style.setProperty("--sv-reveal-delay", `${Math.min(Math.max(position, 0), 5) * 80}ms`);
+        // Leave the first screen and restored scroll positions immediately readable.
+        if (offscreen.has(entry.target)) entry.target.classList.add("sv-scroll-enter");
+        observer.unobserve(entry.target);
       }
-      el.classList.add("sv-scroll-animate");
-      observer.observe(el);
     });
-    return () => observer.disconnect();
+    blocks.forEach((block) => observer.observe(block));
+
+    return () => {
+      observer.disconnect();
+      blocks.forEach((block) => block.classList.remove("sv-scroll-enter"));
+    };
   }, [pathname]);
 
   return (
@@ -194,16 +181,10 @@ function RootComponent() {
           Skip to content
         </a>
         <SiteHeader />
-        <motion.main
-          id="main"
-          key={pathname}
-          initial={firstRender.current ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <main id="main" key={pathname}>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
-        </motion.main>
+        </main>
         <SiteFooter />
         <WhatsAppFloat />
       </MotionConfig>

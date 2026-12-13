@@ -55,28 +55,28 @@ function ContactPage() {
         <section className="fx-contact__layout" aria-label="Get in touch with Fixly 247">
           <aside className="fx-contact__left" aria-label="Contact details">
             <div className="fx-contact__cards">
-              <a className="fx-contact__card" href={CONTACT.emailHref}>
+              <a data-scroll-reveal className="fx-contact__card" href={CONTACT.emailHref}>
                 <span className="fx-contact__card-icon"><Mail size={18} aria-hidden="true" /></span>
                 <span className="fx-contact__card-label">Email</span>
                 <span className="fx-contact__card-value">{CONTACT.email}</span>
               </a>
-              <a className="fx-contact__card" href={CONTACT.phoneHref}>
+              <a data-scroll-reveal className="fx-contact__card" href={CONTACT.phoneHref}>
                 <span className="fx-contact__card-icon"><Phone size={18} aria-hidden="true" /></span>
                 <span className="fx-contact__card-label">Phone</span>
                 <span className="fx-contact__card-value">{CONTACT.phoneDisplay}</span>
               </a>
-              <a className="fx-contact__card" href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+              <a data-scroll-reveal className="fx-contact__card" href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
                 <span className="fx-contact__card-icon"><WhatsAppIcon /></span>
                 <span className="fx-contact__card-label">WhatsApp</span>
                 <span className="fx-contact__card-value">{CONTACT.whatsappDisplay}</span>
               </a>
-              <div className="fx-contact__bot" aria-label="Contact form assistant">
+              <div data-scroll-reveal className="fx-contact__bot" aria-label="Contact form assistant">
                 <span className="fx-contact__bot-icon" aria-hidden="true"><Bot size={29} strokeWidth={1.7}/></span>
                 <span className="fx-contact__bot-copy">Need a hand? Let's talk.</span>
                 <a className="quote-action quote-action--light" href="#contact-form">Fill out the form</a>
               </div>
             </div>
-            <figure className="fx-contact__photo">
+            <figure data-scroll-reveal className="fx-contact__photo">
               <img
                 src="https://images.unsplash.com/photo-1584116573363-8de6d6bcac78?auto=format&fit=crop&w=1000&q=82"
                 alt="People walking along a sunlit city street in warm golden-hour light"
@@ -86,7 +86,7 @@ function ContactPage() {
                 decoding="async"
               />
             </figure>
-            <div className="fx-contact__social">
+            <div data-scroll-reveal className="fx-contact__social">
               <span>Connect with us</span>
               <SocialLinks hideWhatsApp />
             </div>
@@ -154,7 +154,7 @@ function EnquiryForm() {
         We will discuss your requirements and prepare a quotation based on the services you need.
       </p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div data-scroll-reveal className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id="fullName" label="Full Name" required error={errors.fullName}>
           <input id="f-fullName" name="name" className="field" autoComplete="name" value={values.fullName} onChange={set("fullName")} aria-invalid={!!errors.fullName} placeholder="Your full name" />
         </Field>
@@ -197,7 +197,7 @@ function EnquiryForm() {
         </Field>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div data-scroll-reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button className="quote-action quote-action--block" type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send Inquiry"}
         </button>

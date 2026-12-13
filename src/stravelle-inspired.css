@@ -12,16 +12,26 @@ body{background:var(--sv-soft);color:var(--sv-ink)}.sv-container{width:min(100%,
 
 /* Editorial motion pass: animated entrance, scroll-linked imagery and tactile navigation.
    All motion is optional and honors OS reduced-motion preferences. */
-@keyframes sv-enter-up{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes sv-enter-fade{from{opacity:0}to{opacity:1}}
 @keyframes sv-image-settle{from{transform:scale(1.10)}to{transform:scale(1)}}
 @keyframes sv-line-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sv-hero__photo{animation:sv-image-settle 1.8s cubic-bezier(.2,.7,.2,1) both}
-.sv-hero__top{animation:sv-enter-fade .65s ease both}
-.sv-hero h1{animation:sv-enter-up .95s .15s cubic-bezier(.2,.7,.2,1) both}
-.sv-hero__message>p{animation:sv-enter-up .85s .33s cubic-bezier(.2,.7,.2,1) both}
-.sv-hero__buttons{animation:sv-enter-up .85s .48s cubic-bezier(.2,.7,.2,1) both}
-.sv-hero__aside{animation:sv-enter-fade 1s .65s ease both}
+/* A short entrance keeps the homepage readable while the first actions settle. */
+@keyframes sv-content-enter {
+  from { opacity:.55; translate:0 10px; }
+  to { opacity:1; translate:0 0; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .sv-hero__top,
+  .sv-hero h1,
+  .sv-hero__message > p,
+  .sv-hero__buttons,
+  .sv-hero__aside {
+    animation:sv-content-enter 360ms cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .sv-hero__message > p { animation-delay:55ms; }
+  .sv-hero__buttons, .sv-hero__aside { animation-delay:100ms; }
+  .sv-scroll-enter { animation:sv-content-enter 340ms cubic-bezier(.22,1,.36,1); }
+}
 .sv-offers__row{position:relative;isolation:isolate}
 .sv-offers__row::before{content:"";position:absolute;inset:0;background:#ffffff65;transform:scaleX(0);transform-origin:left center;transition:transform .48s cubic-bezier(.22,1,.36,1);z-index:-1}
 .sv-offers__row:hover::before,.sv-offers__row:focus-visible::before{transform:scaleX(1)}
@@ -34,34 +44,11 @@ body{background:var(--sv-soft);color:var(--sv-ink)}.sv-container{width:min(100%,
 .sv-about__photo img{transition:transform 1s cubic-bezier(.22,1,.36,1)}
 .sv-about__photo:hover img{transform:scale(1.04)}
 .sv-action:focus-visible,.sv-offers__row:focus-visible{outline:3px solid #2a7e84;outline-offset:4px}
-@supports (animation-timeline:view()){
- .sv-about__text,.sv-offers__top,.sv-why__intro,.sv-process__intro,.sv-finale__inner{animation:sv-enter-up 1s both;animation-timeline:view();animation-range:entry 4% cover 28%}
- .sv-why__feature,.sv-process__step{animation:sv-enter-up .8s both;animation-timeline:view();animation-range:entry 0% cover 23%}
-}
 @media(prefers-reduced-motion:reduce){
  .sv-hero__photo,.sv-hero__top,.sv-hero h1,.sv-hero__message>p,.sv-hero__buttons,.sv-hero__aside,
  .sv-about__text,.sv-offers__top,.sv-why__intro,.sv-process__intro,.sv-finale__inner,.sv-why__feature,.sv-process__step{animation:none!important;transform:none!important;opacity:1!important}
  .sv-offers__row::before,.sv-offers__row svg,.sv-action svg,.sv-about__photo img,.sv-why__feature{transition:none!important}
  .sv-logo-rail__track{animation:none!important}
-}
-
-
-/* Cross-browser scroll reveals. Applied only after JS starts observing elements. */
-@media (prefers-reduced-motion: no-preference) {
- .sv-section.sv-scroll-animate:not(.sv-scroll-visible),
- .sv-finale.sv-scroll-animate:not(.sv-scroll-visible) {
-   opacity: .01;
-   transform: translate3d(0, 36px, 0);
- }
- .sv-section.sv-scroll-animate,
- .sv-finale.sv-scroll-animate {
-   transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
- }
- .sv-section.sv-scroll-visible,
- .sv-finale.sv-scroll-visible {
-   opacity:1;
-   transform:translate3d(0,0,0);
- }
 }
 
 
@@ -306,16 +293,6 @@ body{background:#f6f5f2;color:#202824;font-family:Manrope,Arial,sans-serif}
 .r-foot a:hover{color:#2d755c}
 .r-foot-bottom{border-top-color:#e1e4df;color:#747972}
 
-/* Scroll-triggered movement is orchestrated with IntersectionObserver in root. */
-@supports (animation-timeline: view()){
- .sv-about__text,.sv-offers__top,.sv-why__intro,.sv-process__intro,.sv-finale__inner,
- .sv-why__feature,.sv-process__step{animation:none}
-}
-@media (prefers-reduced-motion:no-preference){
- .sv-scroll-animate{transition:opacity .76s cubic-bezier(.22,1,.36,1),transform .76s cubic-bezier(.22,1,.36,1)}
- .sv-scroll-animate:not(.sv-scroll-visible){opacity:0;transform:translate3d(0,34px,0)}
- .sv-scroll-visible{opacity:1;transform:translate3d(0,0,0)}
-}
 @media(max-width:1350px){
  .sv-process__steps{grid-template-columns:repeat(3,minmax(0,1fr))}
  .sv-why__features{grid-template-columns:1fr 1fr}
@@ -377,13 +354,9 @@ body{background:#f6f5f2;color:#202824;font-family:Manrope,Arial,sans-serif}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .sv-scroll-animate{opacity:1!important;transform:none!important;transition:none!important}
  .sv-service-card,.sv-more-services__row,.sv-process__step,.sv-why__feature{transition:none!important}
  .sv-service-card:hover,.sv-more-services__row:hover,.sv-process__step:hover,.sv-why__feature:hover{transform:none}
 }
-
-/* Staggered card entrances captured in the user's reference recording. */
-@media(prefers-reduced-motion:no-preference){.sv-scroll-animate{transition-delay:var(--sv-reveal-delay,0ms)}}
 
 
 /* Contact page: reference-led editorial layout; original Fixly 247 content. */
