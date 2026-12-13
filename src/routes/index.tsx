@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, ArrowDownRight, Plus, MessageCircle, CheckCircle2 } from "lucide-react";
+import { ArrowDownRight, Plus, MessageCircle, CheckCircle2 } from "lucide-react";
 import { CLIENTS } from "@/lib/site";
-import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,21 +15,6 @@ export const Route = createFileRoute("/")({
   component: Home
 });
 
-const services = [
-  ["Customer Support Outsourcing", "Customer questions handled by email, live chat, and phone across the channels you choose."],
-  ["Call Center & Phone Support", "Answering incoming calls and customer inquiries."],
-  ["Live Chat Support", "Answering product, service, and general questions."],
-  ["Email Support", "Reading, sorting, and replying to customer emails."],
-  ["Appointment Scheduling", "Arranging appointments and confirming the relevant details."],
-  ["Outsourcing", "Handling customer inquiries and follow-ups on your behalf."],
-  ["E-commerce Support", "Answering order-status, delivery, and product questions."]
-];
-const benefits = [
-  ["You get time back.", "Replying to customers, returning calls and chasing follow-ups adds up. Handing it over frees your hours for sales, operations and planning."],
-  ["You add support without hiring a team.", "Recruiting, training and managing support staff is a project in itself. Outsourcing lets you scale up or down as your needs change."],
-  ["Customers hear from you consistently.", "We agree your tone and key information at the start, so customers get clear, courteous answers whoever handles the conversation."],
-  ["Clear responsibilities.", "We agree what we handle, what needs your approval, and how to pass an issue back to your team."]
-];
 const steps = [
   ["Contact Fixly 247", "Tell us where you need support, by phone, message, email, or the contact form."],
   ["Discuss your business requirements", "We ask how your customers contact you, what you want handled and what you would rather keep in-house."],
@@ -46,7 +30,6 @@ function Action({to,children,quiet=false}:{to:"/contact"|"/services"|"/about"|"/
  return <Link className={"sv-action"+(quiet?" sv-action--quiet":"")} to={to}><span>{children}</span><span className="sv-action__bubble"><Plus size={18} strokeWidth={1.7}/></span></Link>
 }
 function Home(){
- const [active,setActive]=useState(0);
 
  return <>
    <section className="sv-hero" aria-labelledby="sv-hero-title">
@@ -100,11 +83,20 @@ function Home(){
      </div>
    </section>
    <section className="sv-clients sv-section" aria-labelledby="sv-clients-title">
-     <div className="sv-container"><div className="sv-heading-row"><span className="sv-label"><span className="sv-label__dot"/> Working together</span><h2 id="sv-clients-title">Our Clients</h2></div></div>
-     <div className="sv-logo-rail"><div className="sv-logo-rail__track">{[0,1].map(run=><div key={run} className="sv-logo-rail__set" aria-hidden={run===1}>{CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="lazy" decoding="async"/>)}</div>)}</div></div>
+     <div className="sv-container sv-clients__heading">
+       <span className="sv-label"><span className="sv-label__dot"/> Working together</span>
+       <h2 className="sv-clients__title" id="sv-clients-title">Our Clients</h2>
+     </div>
+     <div className="sv-logo-rail" aria-label="Our clients">
+       <div className="sv-logo-rail__track">
+         {Array.from({length:6},(_,run)=><div key={run} className="sv-logo-rail__set" aria-hidden={run>0}>
+           {CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="eager" decoding="async"/>)}
+         </div>)}
+       </div>
+     </div>
    </section>
    <section className="sv-section sv-about sv-container">
-     <div className="sv-about__photo"><img src="/assets/customer-service-illustration-BiAXex94.jpg" alt="Illustration of customer service and communication" loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
+     <div className="sv-about__photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
      <div className="sv-about__text">
        <Heading eyebrow="Meet Fixly 247" title="Your support team, working your way"/>
        <p>We answer customer questions, keep track of follow-ups, and help manage appointments. We learn how your business works so our replies sound like you.</p>
@@ -114,33 +106,24 @@ function Home(){
    </section>
    <section className="sv-section sv-offers" id="services">
      <div className="sv-container">
-       <div className="sv-offers__top"><Heading eyebrow="What We Offer" title="The everyday support your business needs" desc="A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone."/><p>Choose the help you need, from one support channel to a broader part of your day-to-day workload. Real people lead the work, with AI and automation helping where they fit.</p></div>
-       <div className="sv-service-grid">
-         {services.slice(0,3).map((s,i)=><Link to="/services" key={s[0]} className="sv-service-card">
-           <div aria-hidden="true" className={"sv-service-card__image sv-service-card__image--"+(i+1)}/>
-           <div className="sv-service-card__body">
-             <span className="sv-service-card__number">[ 0{i+1} ]</span>
-             <h3>{s[0]}</h3><p>{s[1]}</p>
-             <span className="sv-service-card__icon"><Plus size={18} strokeWidth={1.7}/></span>
-           </div>
-         </Link>)}
+       <div className="sv-offers__simple">
+         <Heading eyebrow="What We Offer" title="The everyday support your business needs" desc="A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone."/>
+         <div className="sv-space"><Action to="/services">Explore Our Services</Action></div>
        </div>
-       <div className="sv-more-services">{services.slice(3).map((s,i)=><Link to="/services" key={s[0]} className="sv-more-services__row" data-active={active===i+3} onMouseEnter={()=>setActive(i+3)} onFocus={()=>setActive(i+3)}>
-         <span>{String(i+4).padStart(2,"0")}</span><h3>{s[0]}</h3><p>{s[1]}</p><span className="sv-more-services__icon"><Plus size={19}/></span>
-       </Link>)}</div>
-       <div className="sv-space"><Action to="/services">Explore All Services</Action></div>
      </div>
    </section>
-   <section className="sv-section sv-why">
+   <section className="sv-section sv-why sv-how-dark" id="how-it-works">
      <div className="sv-container">
-       <div className="sv-why__intro"><Heading eyebrow="Why Fixly 247" title="People lead. AI helps." desc="Choosing a support team means trusting people with your customers. Our team leads the conversations, while AI and automation help with routine work. Here is how that fits into your business."/><Action to="/why-choose-us">Why Choose Us</Action></div>
-       <div className="sv-why__features">{benefits.map((b,i)=><article key={b[0]} className="sv-why__feature"><span>{String(i+1).padStart(2,"0")} / OUR APPROACH</span><h3>{b[0]}</h3><p>{b[1]}</p></article>)}</div>
-     </div>
-   </section>
-   <section className="sv-section sv-process" id="how-it-works">
-     <div className="sv-container">
-       <div className="sv-process__intro"><Heading eyebrow="How It Works" title="A few conversations. A clear plan." desc="Together we decide which routine tasks can be automated and which conversations need a person. Then we agree on the handoff and prepare your support team."/></div>
-       <div className="sv-process__steps">{steps.map((s,i)=><div className="sv-process__step" key={s[0]}><span className="sv-process__count">{String(i+1).padStart(2,"0")}</span><div><h3>{s[0]}</h3><p>{s[1]}</p></div><ArrowRight size={19} strokeWidth={1.5}/></div>)}</div>
+       <div className="sv-why__intro">
+         <Heading eyebrow="How It Works" title="A few conversations. A clear plan." desc="Together we decide which routine tasks can be automated and which conversations need a person. Then we agree on the handoff and prepare your support team."/>
+       </div>
+       <div className="sv-why__features">
+         {steps.map((step,i)=><article className="sv-why__feature sv-how-dark__step" key={step[0]}>
+           <span>{String(i+1).padStart(2,"0")} / HOW IT WORKS</span>
+           <h3>{step[0]}</h3>
+           <p>{step[1]}</p>
+         </article>)}
+       </div>
      </div>
    </section>
    <section className="sv-section sv-faq">

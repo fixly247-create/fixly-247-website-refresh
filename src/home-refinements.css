@@ -1,0 +1,75 @@
+/* Homepage-only refinements based on approved Fixly 247 review, December 2026. */
+
+/* Center the Our Clients heading and loop enough logo sets for large displays. */
+.sv-clients__heading {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.sv-clients__title {
+  margin:14px 0 0;
+  color:#222b26;
+  font:700 clamp(31px,3.4vw,47px)/1.2 Manrope,system-ui,sans-serif;
+  letter-spacing:-.052em;
+}
+.sv-logo-rail {
+  width:100%;
+  margin-top:42px;
+  overflow:hidden;
+}
+.sv-logo-rail__track {
+  display:flex;
+  width:max-content;
+  animation:sv-continuous-client-logos 48s linear infinite;
+  will-change:transform;
+}
+.sv-logo-rail__set {
+  flex:0 0 auto;
+}
+@keyframes sv-continuous-client-logos {
+  to { transform:translate3d(-16.6666666667%,0,0); }
+}
+
+/* Let the new team photo breathe slightly taller without stretching the image. */
+.sv-about__photo { min-height:545px; }
+.sv-about__photo img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 48%;
+}
+
+/* Services are explained on the dedicated page, not duplicated on the homepage. */
+.sv-offers__simple { max-width:880px; }
+.sv-offers__simple .sv-heading__desc { max-width:780px; }
+.sv-offers__simple .sv-space { margin-top:35px; }
+
+/* Keep the prior dark Why-section styling and card-hover behavior, but show
+   the actual five-step How It Works workflow inside it instead. */
+.sv-how-dark .sv-why__features { align-content:start; }
+.sv-how-dark .sv-how-dark__step { min-height:250px; }
+.sv-how-dark .sv-how-dark__step:last-child {
+  grid-column:1 / -1;
+  min-height:190px;
+}
+.sv-how-dark .sv-how-dark__step h3 {
+  font-size:clamp(20px,1.9vw,29px);
+}
+.sv-how-dark .sv-why__intro .sv-heading__desc {
+  max-width:490px;
+}
+@media (max-width:800px) {
+  .sv-about__photo { min-height:365px; max-height:560px; }
+}
+@media (max-width:560px) {
+  .sv-clients__title { font-size:34px; }
+  .sv-logo-rail { margin-top:35px; }
+  .sv-about__photo { min-height:325px; max-height:none; aspect-ratio:1.25; }
+  .sv-how-dark .sv-how-dark__step,
+  .sv-how-dark .sv-how-dark__step:last-child { min-height:0; grid-column:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sv-logo-rail__track { animation:none!important; will-change:auto; }
+}
