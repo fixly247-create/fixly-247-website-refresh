@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, ArrowDownRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowDownRight, Plus } from "lucide-react";
 import { CLIENTS } from "@/lib/site";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,35 +43,21 @@ function Heading({tag,eyebrow,title,desc}:{tag?:"h1"|"h2";eyebrow:string;title:s
  return <div className="sv-heading"><div className="sv-label"><span className="sv-label__dot"/> {eyebrow}</div><Head className="sv-heading__title">{title}</Head>{desc&&<p className="sv-heading__desc">{desc}</p>}</div>;
 }
 function Action({to,children,quiet=false}:{to:"/contact"|"/services"|"/about"|"/why-choose-us";children:React.ReactNode;quiet?:boolean}){
- return <Link className={"sv-action"+(quiet?" sv-action--quiet":"")} to={to}><span>{children}</span><ArrowUpRight size={18}/></Link>
+ return <Link className={"sv-action"+(quiet?" sv-action--quiet":"")} to={to}><span>{children}</span><span className="sv-action__bubble"><Plus size={18} strokeWidth={1.7}/></span></Link>
 }
 function Home(){
  const [active,setActive]=useState(0);
- useEffect(()=>{
-   const elements=Array.from(document.querySelectorAll<HTMLElement>(".sv-section, .sv-finale"));
-   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-   if(!("IntersectionObserver" in window)) return;
-   elements.forEach(el=>el.classList.add("sv-scroll-animate"));
-   const observer=new IntersectionObserver(entries=>{
-     entries.forEach(entry=>{
-       if(entry.isIntersecting){
-         entry.target.classList.add("sv-scroll-visible");
-         observer.unobserve(entry.target);
-       }
-     });
-   },{threshold:0.08,rootMargin:"0px 0px -30px 0px"});
-   elements.forEach(el=>observer.observe(el));
-   return ()=>observer.disconnect();
- },[]);
+
  return <>
    <section className="sv-hero" aria-labelledby="sv-hero-title">
-     <div className="sv-hero__photo" role="img" aria-label="Fixly 247 founder working at a computer in a modern office"/>
+     <div className="sv-hero__photo" role="img" aria-label="Professionals collaborating in a modern office"/>
      <div className="sv-hero__shade"/>
      <div className="sv-hero__inner">
-       <div className="sv-hero__top"><span className="sv-label sv-label--light"><span className="sv-label__dot"/>Human-led support, powered by AI.</span></div>
+       
        <div className="sv-hero__bottom">
          <div className="sv-hero__message">
-           <h1 id="sv-hero-title">Your business<br/>deserves <em>better support.</em></h1>
+           <div className="sv-hero__top"><span className="sv-label sv-label--light"><span className="sv-label__dot"/>Human-led support, powered by AI.</span></div>
+           <h1 id="sv-hero-title">Your business deserves<br/>better support.</h1>
            <p>Your customers want an answer, an update, or someone who will see things through. Our team handles your calls, chats, and emails, with AI helping behind the scenes.</p>
            <div className="sv-hero__buttons"><Action to="/contact">Discuss Your Requirements</Action><Action to="/services" quiet>Explore Our Services</Action></div>
          </div>
@@ -95,7 +81,19 @@ function Home(){
    <section className="sv-section sv-offers" id="services">
      <div className="sv-container">
        <div className="sv-offers__top"><Heading eyebrow="What We Offer" title="The everyday support your business needs" desc="A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone."/><p>Choose the help you need, from one support channel to a broader part of your day-to-day workload. Real people lead the work, with AI and automation helping where they fit.</p></div>
-       <div className="sv-offers__list">{services.map((s,i)=><Link to="/services" key={s[0]} className="sv-offers__row" onMouseEnter={()=>setActive(i)} onFocus={()=>setActive(i)} data-active={active===i}><span className="sv-offers__number">{String(i+1).padStart(2,"0")}</span><h3>{s[0]}</h3><p>{s[1]}</p><ArrowUpRight size={22} strokeWidth={1.5}/></Link>)}</div>
+       <div className="sv-service-grid">
+         {services.slice(0,3).map((s,i)=><Link to="/services" key={s[0]} className="sv-service-card">
+           <div aria-hidden="true" className={"sv-service-card__image sv-service-card__image--"+(i+1)}/>
+           <div className="sv-service-card__body">
+             <span className="sv-service-card__number">[ 0{i+1} ]</span>
+             <h3>{s[0]}</h3><p>{s[1]}</p>
+             <span className="sv-service-card__icon"><Plus size={18} strokeWidth={1.7}/></span>
+           </div>
+         </Link>)}
+       </div>
+       <div className="sv-more-services">{services.slice(3).map((s,i)=><Link to="/services" key={s[0]} className="sv-more-services__row" data-active={active===i+3} onMouseEnter={()=>setActive(i+3)} onFocus={()=>setActive(i+3)}>
+         <span>{String(i+4).padStart(2,"0")}</span><h3>{s[0]}</h3><p>{s[1]}</p><span className="sv-more-services__icon"><Plus size={19}/></span>
+       </Link>)}</div>
        <div className="sv-space"><Action to="/services">Explore All Services</Action></div>
      </div>
    </section>
@@ -109,6 +107,21 @@ function Home(){
      <div className="sv-container">
        <div className="sv-process__intro"><Heading eyebrow="How It Works" title="A few conversations. A clear plan." desc="Together we decide which routine tasks can be automated and which conversations need a person. Then we agree on the handoff and prepare your support team."/></div>
        <div className="sv-process__steps">{steps.map((s,i)=><div className="sv-process__step" key={s[0]}><span className="sv-process__count">{String(i+1).padStart(2,"0")}</span><div><h3>{s[0]}</h3><p>{s[1]}</p></div><ArrowRight size={19} strokeWidth={1.5}/></div>)}</div>
+     </div>
+   </section>
+   <section className="sv-section sv-faq">
+     <div className="sv-container sv-faq__grid">
+       <div className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Questions about working together." desc="Tell us what your business needs, and we can discuss the right way to support your customers."/><Action to="/contact">Contact Our Team</Action></div>
+       <div className="sv-faq__list">
+         {[
+           ["Which customer support channels do you cover?","We can help with phone calls, live chat and email support, depending on the channels and tasks you choose."],
+           ["Can you work with our existing processes?","Yes. We learn your products, tone of voice, processes and preferred handoffs before the team starts handling customer conversations."],
+           ["How is the support scope agreed?","We discuss your requirements, identify the right services, and agree the responsibilities and pricing before onboarding."],
+           ["How do we get started?","Get in touch through the contact page, phone, or WhatsApp. We will discuss the support you need and the next steps."]
+         ].map((item,i)=><details key={item[0]} className="sv-faq__item">
+           <summary><span>{item[0]}</span><span className="sv-faq__plus" aria-hidden="true"><Plus size={19}/></span></summary><p>{item[1]}</p>
+         </details>)}
+       </div>
      </div>
    </section>
    <section className="sv-finale"><div className="sv-container sv-finale__inner"><span className="sv-label sv-label--light"><span className="sv-label__dot"/> Let's work together</span><h2>Tell us where you need a hand.</h2><p>Tell us what your team is handling and where you could use some help. We can work out the right support together.</p><Action to="/contact">Contact Us</Action></div></section>
