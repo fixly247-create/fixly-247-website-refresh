@@ -151,7 +151,7 @@ function CinematicIntroduction() {
 function Intro() {
   return (
     <section className="section bg-card">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      <div className="container-site fx-intro-editorial grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <Reveal effect="image" className="order-2 lg:order-1">
           <img
             src={illustrationSrc}
