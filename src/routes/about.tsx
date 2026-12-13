@@ -54,7 +54,7 @@ function AboutPage() {
       </PageHero>
 
       <section className="section">
-        <div className="container-site grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+        <div className="container-site fx-about-editorial grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <Reveal className="mx-auto w-full max-w-xl lg:max-w-none">
             <figure className="portrait relative overflow-hidden rounded-[1.75rem] border border-teal/15 bg-white shadow-[0_26px_75px_-38px_rgba(1,45,68,.48)]">
               <img
