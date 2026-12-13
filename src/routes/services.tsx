@@ -71,10 +71,10 @@ function Services() {
           </div>
           <figure className="fx-services-hero__image">
             <img
-              src="/assets/fixly247-services-hero-4k.webp"
-              alt="A customer support workspace with a laptop showing an illustrative Fixly 247 support dashboard"
-              width={3840}
-              height={2411}
+              src="/assets/fixly-services-building-640.avif"
+              alt="Modern curved glass-fronted building with warm light reflecting off its exterior"
+              width={640}
+              height={400}
               loading="eager"
               decoding="async"
             />
