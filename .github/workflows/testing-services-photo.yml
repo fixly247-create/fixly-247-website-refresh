@@ -1,0 +1,34 @@
+name: Generate 4K Services photo on testing
+on:
+  push:
+    branches: [testing]
+    paths:
+      - 'scripts/generate_services_photo.py'
+      - '.github/workflows/testing-services-photo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/testing'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Pillow for photo composition
+        run: python -m pip install --disable-pip-version-check pillow
+      - name: Generate website's 4K WebP photo with Fixly 247 screen
+        run: python scripts/generate_services_photo.py
+      - name: Commit 4K photo asset exclusively to testing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/fixly247-services-hero-4k.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "assets(testing): add 4K Fixly 247 services photograph [skip ci]"
+            git push origin HEAD:testing
+          fi

@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Phone, Send } from "lucide-react";
+import { Bot, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/BrandIcons";
-import { FxButton } from "@/components/site/FxButton";
-import { PageHero } from "@/components/site/PageHero";
-import { Reveal } from "@/components/site/Reveal";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import {
   FORMSPREE_ENDPOINT,
@@ -16,7 +13,8 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=245bf8f" }],
+    
+    links: [{ rel: "canonical", href: "https://fixly247.site/contact" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -42,140 +40,63 @@ const SERVICE_OPTIONS = [
 ];
 
 
-const COUNTRY_DIAL_CODES = "AF:93,AX:358,AL:355,DZ:213,AS:1,AD:376,AO:244,AI:1,AG:1,AR:54,AM:374,AW:297,AU:61,AT:43,AZ:994,BS:1,BH:973,BD:880,BB:1,BY:375,BE:32,BZ:501,BJ:229,BM:1,BT:975,BO:591,BQ:599,BA:387,BW:267,BR:55,IO:246,VG:1,BN:673,BG:359,BF:226,BI:257,KH:855,CM:237,CA:1,CV:238,KY:1,CF:236,TD:235,CL:56,CN:86,CX:61,CC:61,CO:57,KM:269,CG:242,CD:243,CK:682,CR:506,CI:225,HR:385,CU:53,CW:599,CY:357,CZ:420,DK:45,DJ:253,DM:1,DO:1,EC:593,EG:20,SV:503,GQ:240,ER:291,EE:372,SZ:268,ET:251,FK:500,FO:298,FJ:679,FI:358,FR:33,GF:594,PF:689,GA:241,GM:220,GE:995,DE:49,GH:233,GI:350,GR:30,GL:299,GD:1,GP:590,GU:1,GT:502,GG:44,GN:224,GW:245,GY:592,HT:509,HN:504,HK:852,HU:36,IS:354,IN:91,ID:62,IR:98,IQ:964,IE:353,IM:44,IL:972,IT:39,JM:1,JP:81,JE:44,JO:962,KZ:7,KE:254,KI:686,XK:383,KW:965,KG:996,LA:856,LV:371,LB:961,LS:266,LR:231,LY:218,LI:423,LT:370,LU:352,MO:853,MG:261,MW:265,MY:60,MV:960,ML:223,MT:356,MH:692,MQ:596,MR:222,MU:230,YT:262,MX:52,FM:691,MD:373,MC:377,MN:976,ME:382,MS:1,MA:212,MZ:258,MM:95,NA:264,NR:674,NP:977,NL:31,NC:687,NZ:64,NI:505,NE:227,NG:234,NU:683,NF:672,KP:850,MK:389,MP:1,NO:47,OM:968,PK:92,PW:680,PS:970,PA:507,PG:675,PY:595,PE:51,PH:63,PL:48,PT:351,PR:1,QA:974,RE:262,RO:40,RU:7,RW:250,BL:590,SH:290,KN:1,LC:1,MF:590,PM:508,VC:1,WS:685,SM:378,ST:239,SA:966,SN:221,RS:381,SC:248,SL:232,SG:65,SX:1,SK:421,SI:386,SB:677,SO:252,ZA:27,KR:82,SS:211,ES:34,LK:94,SD:249,SR:597,SJ:47,SE:46,CH:41,SY:963,TW:886,TJ:992,TZ:255,TH:66,TL:670,TG:228,TK:690,TO:676,TT:1,TN:216,TR:90,TM:993,TC:1,TV:688,VI:1,UG:256,UA:380,AE:971,GB:44,US:1,UY:598,UZ:998,VU:678,VA:39,VE:58,VN:84,WF:681,EH:212,YE:967,ZM:260,ZW:263".split(",").map((item) => {
-  const [iso, code] = item.split(":");
-  return { iso, dial: `+${code}` };
-});
-
-function PhoneWithCountryCode({
-  value,
-  onChange,
-  invalid,
-}: {
-  value: string;
-  onChange: (phone: string) => void;
-  invalid: boolean;
-}) {
-  const [countryIso, setCountryIso] = useState("US");
-  const [isOpen, setIsOpen] = useState(false);
-  const selected = COUNTRY_DIAL_CODES.find((country) => country.iso === countryIso)!;
-  const localNumber = value.startsWith(`${selected.dial} `)
-    ? value.slice(selected.dial.length + 1)
-    : value;
-
-  const flag = (iso: string) => `https://flagcdn.com/w40/${iso.toLowerCase()}.png`;
-
+function ContactPage() {
   return (
-    <div className="relative flex min-w-0 gap-2"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
-      }}>
-      <button
-        type="button"
-        aria-label={`Select country calling code, current ${countryIso} ${selected.dial}`}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        onClick={() => setIsOpen((open) => !open)}
-        className="field !w-[112px] !px-2 flex shrink-0 items-center justify-center gap-2"
-      >
-        <img src={flag(countryIso)} width={24} height={16} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
-        <span className="whitespace-nowrap text-sm">{selected.dial}</span>
-        <span className="text-xs" aria-hidden="true">⌄</span>
-      </button>
-      <input
-        id="f-phone"
-        name="phone"
-        type="tel"
-        autoComplete="tel-national"
-        inputMode="tel"
-        value={localNumber}
-        onChange={(event) => {
-          const next = event.target.value;
-          onChange(next.trim() ? `${selected.dial} ${next}` : "");
-        }}
-        aria-invalid={invalid}
-        className="field min-w-0 flex-1"
-        placeholder="Local number"
-      />
-      {isOpen && (
-        <div role="listbox" aria-label="Country calling codes"
-          className="absolute left-0 top-full z-50 mt-1 max-h-64 w-44 overflow-y-auto rounded-xl border border-input bg-background p-1 shadow-xl">
-          {COUNTRY_DIAL_CODES.map(({ iso, dial }) => (
-            <button
-              key={iso}
-              type="button"
-              role="option"
-              aria-selected={iso === countryIso}
-              aria-label={`${iso} ${dial}`}
-              onClick={() => {
-                const nextLocal = localNumber.trim();
-                setCountryIso(iso);
-                onChange(nextLocal ? `${dial} ${nextLocal}` : "");
-                setIsOpen(false);
-              }}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-accent focus:bg-accent focus:outline-none"
-            >
-              <img src={flag(iso)} width={24} height={16} loading="lazy" alt="" className="h-4 w-6 rounded-sm object-cover" />
-              <span>{dial}</span>
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="fx-contact">
+      <div className="fx-contact__container">
+        <section className="fx-contact__intro" aria-labelledby="fx-contact-heading">
+          <h1 id="fx-contact-heading">Let's Talk About Your Support Needs</h1>
+          <p>
+            Tell us which customer conversations or tasks you need help with. We will discuss
+            the scope, how our team and AI-assisted workflows fit in, and the pricing.
+          </p>
+        </section>
+
+        <section className="fx-contact__layout" aria-label="Get in touch with Fixly 247">
+          <aside className="fx-contact__left" aria-label="Contact details">
+            <div className="fx-contact__cards">
+              <a data-scroll-reveal className="fx-contact__card" href={CONTACT.emailHref}>
+                <span className="fx-contact__card-icon"><Mail size={18} aria-hidden="true" /></span>
+                <span className="fx-contact__card-label">Email</span>
+                <span className="fx-contact__card-value">{CONTACT.email}</span>
+              </a>
+              <a data-scroll-reveal className="fx-contact__card" href={CONTACT.phoneHref}>
+                <span className="fx-contact__card-icon"><Phone size={18} aria-hidden="true" /></span>
+                <span className="fx-contact__card-label">Phone</span>
+                <span className="fx-contact__card-value">{CONTACT.phoneDisplay}</span>
+              </a>
+              <a data-scroll-reveal className="fx-contact__card" href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+                <span className="fx-contact__card-icon"><WhatsAppIcon /></span>
+                <span className="fx-contact__card-label">WhatsApp</span>
+                <span className="fx-contact__card-value">{CONTACT.whatsappDisplay}</span>
+              </a>
+              <div data-scroll-reveal className="fx-contact__bot" aria-label="Contact form assistant">
+                <span className="fx-contact__bot-icon" aria-hidden="true"><Bot size={29} strokeWidth={1.7}/></span>
+                <span className="fx-contact__bot-copy">Need a hand? Let's talk.</span>
+                <a className="quote-action quote-action--light" href="#contact-form">Fill out the form</a>
+              </div>
+            </div>
+            <figure data-scroll-reveal className="fx-contact__photo">
+              <img
+                src="https://images.unsplash.com/photo-1584116573363-8de6d6bcac78?auto=format&fit=crop&w=1000&q=82"
+                alt="People walking along a sunlit city street in warm golden-hour light"
+                width={1000}
+                height={640}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div data-scroll-reveal className="fx-contact__social">
+              <span>Connect with us</span>
+              <SocialLinks hideWhatsApp />
+            </div>
+          </aside>
+          <EnquiryForm />
+        </section>
+      </div>
     </div>
   );
 }
-
-function ContactPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Contact us"
-        title={
-          <>
-            Let’s Talk About <span className="display-accent">Your Support Needs</span>
-          </>
-        }
-      >
-        <p>
-          Tell us a little about your business and what you would like help with. We will discuss your
-          requirements and prepare a quotation based on the services you need.
-        </p>
-      </PageHero>
-
-      <section className="section">
-        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-          <Reveal>
-            <aside className="contact-directory" aria-labelledby="contact-directory-title">
-              <h2 id="contact-directory-title">Reach out to us</h2>
-              <div className="contact-directory-list">
-                {[
-                  { label: "Phone", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, Icon: Phone },
-                  { label: "WhatsApp", value: CONTACT.whatsappDisplay, href: SOCIAL_LINKS.whatsapp, Icon: WhatsAppIcon },
-                  { label: "Email", value: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
-                ].map(({ label, value, href, Icon }) => (
-                  <a key={label} href={href} className="contact-directory-row"
-                    {...(label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    <span><Icon className="size-5" /></span>
-                    <span><span>{label}</span><strong>{value}</strong></span>
-                  </a>
-                ))}
-              </div>
-              <div className="contact-directory-social">
-                <p>Follow &amp; message us</p>
-                <SocialLinks />
-              </div>
-            </aside>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <EnquiryForm />
-          </Reveal>
-        </div>
-      </section>
-    </>
-  );
-}
-
 function EnquiryForm() {
   const [values, setValues] = useState<Enquiry>(EMPTY);
   const [errors, setErrors] = useState<EnquiryErrors>({});
@@ -223,31 +144,28 @@ function EnquiryForm() {
   };
 
   return (
-    <form noValidate onSubmit={onSubmit} action={FORMSPREE_ENDPOINT} method="POST" className="card-fx p-7 md:p-10">
+    <form id="contact-form" noValidate onSubmit={onSubmit} action={FORMSPREE_ENDPOINT} method="POST" className="r-contact-form">
       <h2 className="text-2xl font-extrabold md:text-3xl">Discuss your requirements</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Share your company, the services you are interested in and anything you are unsure about.
+        Tell us which customer conversations or tasks you need help with.
         “Not sure yet” is a perfectly good answer.
       </p>
       <p className="mt-2 text-sm font-semibold text-foreground">
-        Pricing is by custom quotation, based on the services and support you need.
+        We will discuss your requirements and prepare a quotation based on the services you need.
       </p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div data-scroll-reveal className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id="fullName" label="Full Name" required error={errors.fullName}>
           <input id="f-fullName" name="name" className="field" autoComplete="name" value={values.fullName} onChange={set("fullName")} aria-invalid={!!errors.fullName} placeholder="Your full name" />
         </Field>
         <Field id="email" label="Email" required error={errors.email}>
           <input id="f-email" name="email" type="email" className="field" autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} placeholder="you@company.com" />
         </Field>
-        <Field id="phone" label="Phone Number" error={errors.phone}>
-          <PhoneWithCountryCode value={values.phone} invalid={!!errors.phone} onChange={(phone) => {
-            setValues((current) => ({ ...current, phone }));
-            if (errors.phone) setErrors((current) => ({ ...current, phone: undefined }));
-          }} />
-        </Field>
         <Field id="company" label="Company Name">
           <input id="f-company" name="company" className="field" autoComplete="organization" value={values.company} onChange={set("company")} placeholder="Your company" />
+        </Field>
+        <Field id="phone" label="Phone Number" error={errors.phone}>
+          <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" value={values.phone} onChange={set("phone")} aria-invalid={!!errors.phone} placeholder="Phone number" />
         </Field>
       </div>
 
@@ -279,10 +197,10 @@ function EnquiryForm() {
         </Field>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <FxButton type="submit" variant="teal" icon={<Send />} disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send Enquiry"}
-        </FxButton>
+      <div data-scroll-reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <button className="quote-action quote-action--block" type="submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send Inquiry"}
+        </button>
         <p className="text-xs text-muted-foreground">
           <span className="text-destructive">*</span> Required fields
         </p>

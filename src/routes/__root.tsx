@@ -9,14 +9,18 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { MotionConfig, motion } from "framer-motion";
-import { useEffect, useRef, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import { useEffect, type ReactNode } from "react";
 
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
-import appCss from "../styles.css?url";
+import appCss from "../foundation.css?url";
+import rebuildCss from "../rebuild.css?url";
+import stravelleCss from "../stravelle-inspired.css?url";
+import sunsetOfficeCss from "../sunset-office.css?url";
+import homeRefinementsCss from "../home-refinements.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -31,7 +35,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="quote-action"
           >
             Go home
           </Link>
@@ -63,13 +67,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="quote-action"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="quote-action quote-action--light"
           >
             Go home
           </a>
@@ -104,12 +108,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: rebuildCss },
+      { rel: "stylesheet", href: stravelleCss },
+      { rel: "stylesheet", href: sunsetOfficeCss },
+      { rel: "stylesheet", href: homeRefinementsCss },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
@@ -138,10 +146,30 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const firstRender = useRef(true);
   useEffect(() => {
-    firstRender.current = false;
-  }, []);
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const blocks = document.querySelectorAll("#main [data-scroll-reveal], .r-foot-grid > *");
+    const offscreen = new WeakSet<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          offscreen.add(entry.target);
+          continue;
+        }
+        // Leave the first screen and restored scroll positions immediately readable.
+        if (offscreen.has(entry.target)) entry.target.classList.add("sv-scroll-enter");
+        observer.unobserve(entry.target);
+      }
+    });
+    blocks.forEach((block) => observer.observe(block));
+
+    return () => {
+      observer.disconnect();
+      blocks.forEach((block) => block.classList.remove("sv-scroll-enter"));
+    };
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -153,16 +181,10 @@ function RootComponent() {
           Skip to content
         </a>
         <SiteHeader />
-        <motion.main
-          id="main"
-          key={pathname}
-          initial={firstRender.current ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <main id="main" key={pathname}>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
-        </motion.main>
+        </main>
         <SiteFooter />
         <WhatsAppFloat />
       </MotionConfig>

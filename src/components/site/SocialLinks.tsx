@@ -9,10 +9,10 @@ const ITEMS = [
 ] as const;
 
 /** The single set of social buttons used everywhere on the site. */
-export function SocialLinks({ className }: { className?: string }) {
+export function SocialLinks({ className, hideWhatsApp = false }: { className?: string; hideWhatsApp?: boolean }) {
   return (
     <ul className={cn("flex items-center gap-3", className)} aria-label="Fixly 247 social media">
-      {ITEMS.map(({ key, label, href, Icon }) => (
+      {ITEMS.filter((item) => !hideWhatsApp || item.key !== "whatsapp").map(({ key, label, href, Icon }) => (
         <li key={key}>
           <a
             href={href}

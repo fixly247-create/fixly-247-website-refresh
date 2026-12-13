@@ -1,115 +1,120 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check } from "lucide-react";
-import { FxLink } from "@/components/site/FxButton";
-import { PageHero } from "@/components/site/PageHero";
-import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
-import { SERVICES } from "@/lib/site";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://fixly247.site/services" }],
     meta: [
-      { title: "Outsourced Customer Support Services | Fixly 247" },
-      { name: "description", content: "Customer support outsourcing, phone support, live chat, email, appointment scheduling, lead generation, Shopify and real estate support. Request a quote." },
-      { property: "og:title", content: "Outsourced Customer Support Services | Fixly 247" },
-      { property: "og:description", content: "Customer support outsourcing, phone support, live chat, email, appointment scheduling, lead generation, Shopify and real estate support. Request a quote." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Flexible Customer Support & Outsourcing Services | Fixly 247" },
+      {
+        name: "description",
+        content: "Customer support shaped around your business: phone, chat, email, appointments, e-commerce orders, follow-ups and routine operations.",
+      },
     ],
   }),
-  component: ServicesPage,
+  component: Services,
 });
 
-function ServicesPage() {
-  const [main, ...more] = SERVICES;
+/* Clear, scope-led offerings selected by the Fixly 247 team. */
+const services = [
+  {
+    title: "Call Center Outsourcing",
+    description: "Reliable phone support for incoming questions, callbacks and customer requests.",
+    details: "Our agents follow your scripts and processes, record inquiries, route urgent cases, and arrange follow-ups as agreed.",
+    label: "VOICE SUPPORT",
+  },
+  {
+    title: "Live Chat Support",
+    description: "Friendly, real-time website chat that turns questions into clear next steps.",
+    details: "We answer product, service, order and booking questions using your knowledge base, tone and escalation rules.",
+    label: "REAL-TIME CHAT",
+  },
+  {
+    title: "Email Support",
+    description: "Organized inbox management and helpful replies in your brand's voice.",
+    details: "We sort incoming messages, respond to routine requests, coordinate follow-ups and flag issues requiring approval.",
+    label: "INBOX MANAGEMENT",
+  },
+  {
+    title: "Technical Support",
+    description: "First-line assistance when customers need help with products or services.",
+    details: "We guide customers through approved troubleshooting steps, document issues and escalate complex technical problems to specialists.",
+    label: "CUSTOMER TROUBLESHOOTING",
+  },
+  {
+    title: "IT Help Desk Support",
+    description: "A dependable first point of contact for everyday workplace IT requests.",
+    details: "We help log, categorize and triage access, device and software support tickets, then coordinate with your IT team where needed.",
+    label: "IT REQUESTS & TICKETS",
+  },
+  {
+    title: "AI Customer Service",
+    description: "Transform your customer support with secure AI integrations, guided by real people.",
+    details: "We can plan AI-assisted responses and routine workflow automation within your approved systems, with appropriate safeguards, handoffs and human oversight.",
+    label: "AI-ASSISTED SERVICE",
+  },
+] as const;
+
+function Services() {
   return (
     <>
-      <PageHero
-        eyebrow="Our services"
-        title={
-          <>
-            Customer Support and <span className="display-accent">Outsourcing Services</span>
-          </>
-        }
-      >
-        <p>
-          Use one service or combine several. We shape each arrangement around your business, and
-          pricing is by custom quotation.
-        </p>
-      </PageHero>
+      <section className="r-pagehero fx-services-hero">
+        <div className="r-wrap">
+          <span className="r-eyebrow">Our services</span>
+          <div className="fx-services-hero__intro">
+            <h1 className="r-title"><span className="fx-services-hero__line">Expertise that connects</span><span className="fx-services-hero__line">strategy with execution</span></h1>
+            <p className="r-text">
+              Business challenges rarely sit in one department. Fixly 247 brings strategic and
+              operational perspectives together so your decisions reinforce one another
+              and your organization can move forward with confidence.
+            </p>
+          </div>
+          <figure data-scroll-reveal className="fx-services-hero__image">
+            <img
+              src="/assets/fixly-services-building.webp"
+              alt="Modern curved glass-fronted building with warm light reflecting off its exterior"
+              width={1536}
+              height={2047}
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
 
-      <section className="section">
-        <div className="container-site">
-          {main && (
-            <Reveal>
-              <article className="service-feature bg-navy on-dark">
-                <div>
-                  <span className="service-feature__icon"><main.icon className="size-7" strokeWidth={1.6} /></span>
-                  <p className="eyebrow mt-6">Main service</p>
-                  <h2 className="mt-3 text-3xl font-extrabold leading-tight md:text-4xl">{main.title}</h2>
-                  <p className="mt-4 text-lg leading-relaxed text-on-dark-muted">{main.description}</p>
+      <section className="r-section r-section--white fx-services" aria-label="Our six support services">
+        <div className="r-wrap">
+          <div className="fx-services__grid">
+            {services.map((service, index) => (
+              <article data-scroll-reveal className="fx-services__card" key={service.title}>
+                <div className="fx-services__card-top">
+                  <span className="fx-services__number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="fx-services__label">{service.label}</span>
                 </div>
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-glow">Includes</p>
-                  <ul className="mt-4 grid gap-3">
-                    {main.points.map((p) => (
-                      <li key={p} className="flex gap-3 text-on-dark">
-                        <Check className="mt-1 size-4 shrink-0 text-teal-glow" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-6 font-semibold text-on-dark">{main.benefit}</p>
-                  <div className="mt-8">
-                    <FxLink to="/contact" variant="teal">{main.cta}</FxLink>
-                  </div>
-                </div>
+                <h2 className="fx-services__title">{service.title}</h2>
+                <p className="fx-services__summary">{service.description}</p>
+                <details className="fx-services__details">
+                  <summary>What's included <span aria-hidden="true">+</span></summary>
+                  <p>{service.details}</p>
+                </details>
               </article>
-            </Reveal>
-          )}
-
-          <h2 className="mt-20 text-3xl font-extrabold leading-tight md:text-4xl">
-            More ways we can support your business
-          </h2>
-          <RevealGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
-            {more.map((s) => (
-              <RevealItem key={s.title} className="h-full">
-                <article className="service-card card-fx">
-                  <span className="icon-chip"><s.icon /></span>
-                  <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.description}</p>
-                  <ul className="mt-5 grid gap-2">
-                    {s.points.map((p) => (
-                      <li key={p} className="flex gap-2.5 text-sm font-semibold">
-                        <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{s.benefit}</p>
-                  <Link to="/contact" className="text-link mt-auto self-start pt-6">
-                    {s.cta} <ArrowUpRight className="size-4" />
-                  </Link>
-                </article>
-              </RevealItem>
             ))}
-          </RevealGroup>
+          </div>
+        </div>
+      </section>
 
-          <Reveal className="mt-16 grid gap-6 rounded-[var(--radius-2xl)] bg-muted p-8 md:grid-cols-[1.6fr_1fr] md:items-center md:p-12">
-            <div>
-              <h2 className="text-2xl font-extrabold md:text-3xl">Not sure which services you need?</h2>
-              <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
-                Tell us how your customers contact you today and where it is taking up your time. We
-                will suggest a combination that fits and prepare a quotation.
-              </p>
-            </div>
-            <div className="flex flex-col gap-4 md:items-end">
-              <FxLink to="/contact" variant="navy">Request a Quote</FxLink>
-              <div className="flex gap-5 text-sm">
-                <Link to="/" hash="how-it-works" className="text-link">How it works</Link>
-                <Link to="/why-choose-us" className="text-link">Why choose us</Link>
-              </div>
-            </div>
-          </Reveal>
+      <section className="fx-services-next" aria-labelledby="services-next-title">
+        <img
+          className="fx-services-next__landscape"
+          src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=82"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div data-scroll-reveal className="fx-services-next__content">
+          <span className="fx-services-next__label">Next step</span>
+          <h2 id="services-next-title">Ready to move from questions to a clear plan?</h2>
+          <p>Tell us where your customers need a hand. Together, we’ll plan which channels to cover and how to handle each request.</p>
+          <Link className="quote-action quote-action--light" to="/contact">Discuss Your Needs</Link>
         </div>
       </section>
     </>
