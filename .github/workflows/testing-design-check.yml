@@ -1,0 +1,22 @@
+name: Testing branch website build check
+on:
+  push:
+    branches: [testing]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.4'
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Build the complete multipage website and Cloudflare preview configuration
+        run: bun run build
+      - name: Confirm generated worker and assets exist
+        run: |
+          test -f .output/server/wrangler.json
+          test -d .output/public/assets
+          node -e "const f=require('fs');const c=JSON.parse(f.readFileSync('.output/server/wrangler.json','utf8'));if(!c.previews)process.exit(1)"
