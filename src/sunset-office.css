@@ -18,12 +18,12 @@
 .sv-scene__landscape {
   position:absolute;
   inset:-4% -4% 26%;
-  background-color:#9a695b;
+  background-color:#b78765;
   background-image:
-    linear-gradient(180deg,rgba(230,158,125,.18),rgba(250,146,83,.16) 43%,rgba(52,73,49,.18) 95%),
-    url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85");
+    linear-gradient(180deg,rgba(255,185,124,.16),rgba(253,167,92,.11) 43%,rgba(53,51,31,.11) 95%),
+    url("https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=2400&q=85");
   background-repeat:no-repeat;
-  background-position:center 45%;
+  background-position:center 52%;
   background-size:cover;
   filter:saturate(1.14) contrast(1.04);
   transform-origin:center 44%;
