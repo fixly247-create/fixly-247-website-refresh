@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, ArrowDownRight } from "lucide-react";
 import { CLIENTS } from "@/lib/site";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,6 +47,22 @@ function Action({to,children,quiet=false}:{to:"/contact"|"/services"|"/about"|"/
 }
 function Home(){
  const [active,setActive]=useState(0);
+ useEffect(()=>{
+   const elements=Array.from(document.querySelectorAll<HTMLElement>(".sv-section, .sv-finale"));
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+   if(!("IntersectionObserver" in window)) return;
+   elements.forEach(el=>el.classList.add("sv-scroll-animate"));
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       if(entry.isIntersecting){
+         entry.target.classList.add("sv-scroll-visible");
+         observer.unobserve(entry.target);
+       }
+     });
+   },{threshold:0.08,rootMargin:"0px 0px -30px 0px"});
+   elements.forEach(el=>observer.observe(el));
+   return ()=>observer.disconnect();
+ },[]);
  return <>
    <section className="sv-hero" aria-labelledby="sv-hero-title">
      <div className="sv-hero__photo" role="img" aria-label="Fixly 247 founder working at a computer in a modern office"/>
