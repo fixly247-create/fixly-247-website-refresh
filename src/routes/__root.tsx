@@ -19,6 +19,7 @@ import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import appCss from "../foundation.css?url";
 import rebuildCss from "../rebuild.css?url";
 import stravelleCss from "../stravelle-inspired.css?url";
+import sunsetOfficeCss from "../sunset-office.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -114,6 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: rebuildCss },
       { rel: "stylesheet", href: stravelleCss },
+      { rel: "stylesheet", href: sunsetOfficeCss },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
