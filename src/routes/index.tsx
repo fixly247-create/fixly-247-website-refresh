@@ -79,6 +79,43 @@ function Hero() {
     <section ref={heroRef} className="cinematic-scroll" data-header-tone="dark" aria-label="Fixly 247 introduction">
       <div className="cinematic-scroll__sticky">
         <div className="cinematic-scroll__scene" ref={sceneRef} role="img" aria-label="Sunlit modern office workspace with desktop computers" />
+        <div className="cinematic-set" aria-hidden="true">
+          <div className="cinematic-set__glass" />
+          <div className="cinematic-set__frame cinematic-set__frame--left" />
+          <div className="cinematic-set__frame cinematic-set__frame--right" />
+          <div className="cinematic-set__shelf"><div className="cinematic-set__books" /></div>
+          <div className="cinematic-set__chair" />
+          <div className="cinematic-set__desk" />
+          <div className="cinematic-set__keyboard" />
+          <div className="cinematic-set__mouse" />
+          <div className="cinematic-set__monitor">
+            <div className="cinematic-set__screen">
+              <div className="support-demo support-demo--chat">
+                <div className="support-demo__bar"><b>Fixly 24/7</b><span>● Live Chat</span></div>
+                <div className="support-demo__customer">Hi! Could you help me track my order?</div>
+                <div className="support-demo__typing"><i/><i/><i/></div>
+                <div className="support-demo__agent">Of course! I’ll check that for you right away.</div>
+                <div className="support-demo__success">✓ Customer assisted</div>
+              </div>
+              <div className="support-demo support-demo--email">
+                <div className="support-demo__bar"><b>Fixly 24/7</b><span>✉ Email Support</span></div>
+                <div className="support-demo__subject">Subject: Delivery enquiry</div>
+                <div className="support-demo__customer">Hello, can you confirm my delivery date?</div>
+                <div className="support-demo__agent">Thanks for reaching out. Your order is scheduled for delivery tomorrow.</div>
+                <div className="support-demo__success">✓ Reply sent</div>
+              </div>
+              <div className="support-demo support-demo--desk">
+                <div className="support-demo__bar"><b>Fixly 24/7</b><span>Support Desk</span></div>
+                <div className="support-demo__subject">Customer conversations</div>
+                <div className="support-demo__ticket"><span>Live chat enquiry</span><b>Resolved ✓</b></div>
+                <div className="support-demo__ticket"><span>Email support</span><b>Replied ✓</b></div>
+                <div className="support-demo__ticket"><span>Appointment booking</span><b>Confirmed ✓</b></div>
+              </div>
+            </div>
+            <div className="cinematic-set__stand" />
+            <div className="cinematic-set__base" />
+          </div>
+        </div>
         <div className="cinematic-scroll__tint" />
         <div className="cinematic-scroll__content container-site">
           <div className="cinematic-scroll__copy">
@@ -185,7 +222,7 @@ function ServiceShowcase() {
         <AnimatePresence mode="wait">
           <motion.div key={s.title} className="relative z-10 flex h-full flex-col"
             initial={{ opacity: 0, x: 28, filter: "blur(6px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, x: -20, filter: "blur(6px)" }} transition={{ duration: 0.45, ease }}>
+            exit={{ opacity: 0, x: -20, filter: "blur(6px)" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
             <motion.span className="svc-show__icon" initial={{ scale: 0.6, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.05 }}>
               <s.icon className="size-9" strokeWidth={1.6} />
             </motion.span>
