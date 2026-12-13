@@ -864,3 +864,47 @@ body:has(.fx-careers-dialog) .wa-float{pointer-events:none;opacity:0}
  .fx-ref-button.btn-fx:hover,.wa-float:hover{transform:none!important}
  .fx-contact__bot-link svg{transition:none}
 }
+
+/* Why Choose Us / Working with us: layout only.
+   Keep every feature's copy, existing card colors, borders, type and hover styles. */
+.fx-working-layout {
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:clamp(32px,6vw,96px);
+  align-items:center;
+}
+.fx-working-layout__intro,
+.fx-working-layout__list { min-width:0; }
+.fx-working-layout__list.r-service-grid {
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+}
+.fx-working-layout__list > .r-service {
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  gap:7px 16px;
+  align-items:start;
+  min-height:0;
+  padding:18px 22px;
+}
+.fx-working-layout__list > .r-service .r-service__index {
+  grid-row:1 / span 2;
+  align-self:start;
+  padding-top:3px;
+}
+.fx-working-layout__list > .r-service h3,
+.fx-working-layout__list > .r-service p {
+  grid-column:2;
+  min-width:0;
+}
+@media(max-width:900px) {
+  .fx-working-layout { grid-template-columns:minmax(0,1fr);gap:28px; }
+}
+@media(max-width:560px) {
+  .fx-working-layout__list > .r-service {
+    grid-template-columns:28px minmax(0,1fr);
+    gap:7px 12px;
+    padding:18px;
+  }
+}
