@@ -67,7 +67,7 @@ function CareersPage() {
         <div className="container-site">
           <h2 className="text-2xl font-extrabold md:text-3xl">Available Positions</h2>
           <p className="mt-2 text-muted-foreground">All three positions are remote opportunities.</p>
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <div className="fx-careers-roles mt-8 grid gap-6">
             {POSITIONS.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
                 <article className="card-fx flex h-full flex-col p-7">
