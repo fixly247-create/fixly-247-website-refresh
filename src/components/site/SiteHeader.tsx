@@ -70,7 +70,6 @@ export function SiteHeader() {
 
   const shownTone: Tone = open ? "light" : tone;
   const onDark = shownTone !== "light";
-  const cinematicHome = pathname === "/";
 
   return (
     <header className="site-header" data-tone={shownTone}>
