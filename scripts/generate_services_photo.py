@@ -11,8 +11,8 @@ from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 URLS = [
-    "https://unsplash.com/photos/RTdvy9izXvw/download?force=true&w=2048",
-    "https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-wooden-desk-RTdvy9izXvw/download?force=true&w=2048",
+    "https://images.unsplash.com/photo-1678690832311-bb6e361989ca?fm=jpg&w=2048&q=92",
+    "https://images.unsplash.com/photo-1678690832311-bb6e361989ca?fm=jpg&w=2048",
 ]
 
 def load_photo():
