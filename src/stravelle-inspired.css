@@ -383,3 +383,6 @@ body{background:#f6f5f2;color:#202824;font-family:Manrope,Arial,sans-serif}
  .sv-service-card,.sv-more-services__row,.sv-process__step,.sv-why__feature{transition:none!important}
  .sv-service-card:hover,.sv-more-services__row:hover,.sv-process__step:hover,.sv-why__feature:hover{transform:none}
 }
+
+/* Staggered card entrances captured in the user's reference recording. */
+@media(prefers-reduced-motion:no-preference){.sv-scroll-animate{transition-delay:var(--sv-reveal-delay,0ms)}}
