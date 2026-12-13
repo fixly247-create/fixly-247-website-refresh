@@ -111,7 +111,7 @@ export function SiteHeader() {
           <motion.div
             id="mobile-menu"
             key="mobile-menu"
-            className="fx-menu-overlay fixed inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background"
+            className="fx-menu-overlay absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
