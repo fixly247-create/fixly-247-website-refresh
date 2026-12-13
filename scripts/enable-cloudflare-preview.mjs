@@ -8,5 +8,7 @@ if (!existsSync(path)) {
 }
 const config = JSON.parse(readFileSync(path, "utf8"));
 config.previews ??= {};
+// Enable workers.dev preview URLs on the testing build when no setting exists.
+config.preview_urls ??= true;
 writeFileSync(path, JSON.stringify(config, null, 2) + "\n");
 console.log("Cloudflare preview configuration enabled in " + path);
