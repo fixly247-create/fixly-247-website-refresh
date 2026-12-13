@@ -653,3 +653,233 @@ a.fx-contact__card:focus-visible { outline: 3px solid #347f74; outline-offset: 2
 @media (prefers-reduced-motion: reduce) {
   .fx-contact__submit svg { transition: none; transform: none !important; }
 }
+
+
+/* Hero office-motion demo: original CSS interaction inspired by the supplied office screenshot.
+   The background photograph and Stravelle-led layout remain unchanged. */
+.sv-hero__inner { position:relative; z-index:3; }
+.sv-hero__ambient {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 42% 62% at 86% 26%, rgba(255,190,106,.19), transparent 75%),
+    linear-gradient(125deg, transparent 55%, rgba(248,195,120,.1) 74%, transparent 99%);
+  mix-blend-mode:screen;
+  opacity:.34;
+}
+.sv-work {
+  position:absolute;
+  z-index:2;
+  top:clamp(34px,7vh,85px);
+  right:clamp(27px,6vw,105px);
+  width:clamp(270px,23.5vw,345px);
+  max-width:calc(100% - 44px);
+  pointer-events:none;
+  color:#1d2b28;
+  font-family:Manrope,system-ui,sans-serif;
+}
+.sv-work__screen {
+  overflow:hidden;
+  border:5px solid rgba(22,33,31,.96);
+  border-radius:17px;
+  background:rgba(248,249,246,.98);
+  box-shadow:0 25px 70px rgba(0,0,0,.25),0 2px 5px rgba(0,0,0,.15);
+  transform:translateZ(0);
+}
+.sv-work__toolbar {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:42px;
+  padding:9px 13px;
+  border-bottom:1px solid #e3e9e4;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:-.01em;
+}
+.sv-work__brand {
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:8px;
+  background:#dcebe3;
+  color:#2a6356;
+}
+.sv-work__demo {
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 7px;
+  background:#edf4ef;
+  color:#5f776a;
+  border-radius:999px;
+  font-size:8px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.sv-work__pulse {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#559e79;
+}
+.sv-work__thread {
+  padding:15px 17px 17px;
+}
+.sv-work__label {
+  display:block;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.095em;
+  color:#85968b;
+  margin-bottom:9px;
+}
+.sv-work__bubble {
+  width:88%;
+  padding:9px 12px;
+  border-radius:12px;
+  font-size:10px;
+  line-height:1.5;
+  font-weight:550;
+  box-shadow:0 1px 2px #18292312;
+}
+.sv-work__bubble > span {
+  display:block;
+  font-size:9px;
+  line-height:1.45;
+  font-weight:800;
+  color:#68776f;
+  margin-bottom:3px;
+}
+.sv-work__bubble--customer {
+  background:#fff;
+  border:1px solid #e7ebe6;
+}
+.sv-work__bubble--agent {
+  background:#dfeee5;
+  border:1px solid #cee4d5;
+  margin-left:auto;
+  color:#23463a;
+}
+.sv-work__bubble--agent > span { color:#356c50; }
+.sv-work__typing {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  height:28px;
+  margin-left:4px;
+  font-size:9px;
+  color:#7b8c82;
+}
+.sv-work__typing > span { margin-right:5px; }
+.sv-work__typing i {
+  display:block;
+  height:4px;
+  width:4px;
+  background:#608a71;
+  border-radius:50%;
+}
+.sv-work__complete {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:10px 0 0 auto;
+  width:max-content;
+  max-width:100%;
+  padding:6px 9px;
+  background:#f4f8f3;
+  border:1px solid #dde9dd;
+  border-radius:999px;
+  color:#467353;
+  font-size:9px;
+  font-weight:700;
+}
+.sv-work__caption {
+  display:block;
+  text-align:right;
+  margin-top:9px;
+  font-size:10px;
+  line-height:1.4;
+  letter-spacing:.015em;
+  color:rgba(255,255,255,.85);
+  text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+
+@keyframes sv-office-breathe {
+  from { transform:translate3d(-.65%,0,0) scale(1.055); }
+  to { transform:translate3d(.65%,-.35%,0) scale(1.085); }
+}
+@keyframes sv-office-warmth {
+  from { opacity:.2; transform:translate3d(-2%,0,0); }
+  to { opacity:.49; transform:translate3d(2%,-1%,0); }
+}
+@keyframes sv-work-hover {
+  from { transform:translateY(0); }
+  to { transform:translateY(-6px); }
+}
+@keyframes sv-work-first {
+  0%,4% { opacity:0;transform:translateY(8px); }
+  12%,89% { opacity:1;transform:translateY(0); }
+  99%,100% { opacity:0;transform:translateY(0); }
+}
+@keyframes sv-work-typing-visible {
+  0%,18% { opacity:0; }
+  24%,38% { opacity:1; }
+  45%,100% { opacity:0; }
+}
+@keyframes sv-work-agent {
+  0%,38% { opacity:0;transform:translateY(8px); }
+  48%,89% { opacity:1;transform:translateY(0); }
+  99%,100% { opacity:0;transform:translateY(0); }
+}
+@keyframes sv-work-finish {
+  0%,62% { opacity:0;transform:translateY(5px); }
+  69%,89% { opacity:1;transform:translateY(0); }
+  99%,100% { opacity:0;transform:translateY(0); }
+}
+@keyframes sv-work-dot {
+  0%,60%,100% { opacity:.4;transform:translateY(0); }
+  30% { opacity:1;transform:translateY(-3px); }
+}
+@keyframes sv-work-pulse {
+  from { box-shadow:0 0 0 0 rgba(82,158,119,.32); }
+  to { box-shadow:0 0 0 6px rgba(82,158,119,0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sv-hero__photo {
+    animation:sv-office-breathe 26s cubic-bezier(.45,0,.55,1) infinite alternate;
+    transform-origin:center center;
+  }
+  .sv-hero__ambient { animation:sv-office-warmth 13s ease-in-out infinite alternate; }
+  .sv-work { animation:sv-work-hover 7s ease-in-out infinite alternate; }
+  .sv-work__bubble--customer { animation:sv-work-first 12s ease-in-out infinite; }
+  .sv-work__typing { animation:sv-work-typing-visible 12s ease-in-out infinite; }
+  .sv-work__bubble--agent { animation:sv-work-agent 12s ease-in-out infinite; }
+  .sv-work__complete { animation:sv-work-finish 12s ease-in-out infinite; }
+  .sv-work__typing i { animation:sv-work-dot 1s ease-in-out infinite; }
+  .sv-work__typing i:nth-child(3) { animation-delay:.16s; }
+  .sv-work__typing i:nth-child(4) { animation-delay:.32s; }
+  .sv-work__pulse { animation:sv-work-pulse 1.7s ease-out infinite; }
+}
+@media (max-width:970px) {
+  .sv-work { right:22px;top:33px;width:280px; }
+  .sv-work__caption { font-size:9px; }
+}
+@media (max-width:710px) {
+  /* The mobile hero keeps its photograph moving without overlapping the CTA text. */
+  .sv-work { top:25px;right:20px;width:235px;max-width:calc(100% - 40px); }
+  .sv-work__screen { border-width:3px;border-radius:999px; }
+  .sv-work__toolbar { min-height:40px;padding:7px 12px;font-size:10px; }
+  .sv-work__thread,.sv-work__caption { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sv-hero__ambient,.sv-work,.sv-work__pulse,.sv-work__bubble,
+  .sv-work__typing,.sv-work__typing i,.sv-work__complete { animation:none!important;transform:none!important; }
+  .sv-work__bubble,.sv-work__complete { opacity:1!important; }
+  .sv-work__typing { display:none; }
+}
