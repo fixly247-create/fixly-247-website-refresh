@@ -16,7 +16,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: "/assets/contact-directory.css?v=245bf8f" }],
+    
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
@@ -126,56 +126,9 @@ function PhoneWithCountryCode({
 }
 
 function ContactPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Contact us"
-        title={
-          <>
-            Let’s Talk About <span className="display-accent">Your Support Needs</span>
-          </>
-        }
-      >
-        <p>
-          Tell us a little about your business and what you would like help with. We will discuss your
-          requirements and prepare a quotation based on the services you need.
-        </p>
-      </PageHero>
-
-      <section className="section">
-        <div className="container-site fx-contact-editorial grid gap-10 lg:grid-cols-[1fr_1.5fr]">
-          <Reveal>
-            <aside className="contact-directory" aria-labelledby="contact-directory-title">
-              <h2 id="contact-directory-title">Reach out to us</h2>
-              <div className="contact-directory-list">
-                {[
-                  { label: "Phone", value: CONTACT.phoneDisplay, href: CONTACT.phoneHref, Icon: Phone },
-                  { label: "WhatsApp", value: CONTACT.whatsappDisplay, href: SOCIAL_LINKS.whatsapp, Icon: WhatsAppIcon },
-                  { label: "Email", value: CONTACT.email, href: CONTACT.emailHref, Icon: Mail },
-                ].map(({ label, value, href, Icon }) => (
-                  <a key={label} href={href} className="contact-directory-row"
-                    {...(label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    <span><Icon className="size-5" /></span>
-                    <span><span>{label}</span><strong>{value}</strong></span>
-                  </a>
-                ))}
-              </div>
-              <div className="contact-directory-social">
-                <p>Follow &amp; message us</p>
-                <SocialLinks />
-              </div>
-            </aside>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <EnquiryForm />
-          </Reveal>
-        </div>
-      </section>
-    </>
-  );
+ return <><section className="r-pagehero"><div className="r-wrap"><span className="r-eyebrow">Contact us</span><h1 className="r-title" style={{marginTop:18}}>Let's Talk About Your Support Needs</h1><p className="r-text" style={{marginTop:22}}>Tell us which customer conversations or tasks you need help with. We will discuss the scope, how our team and AI-assisted workflows fit in, and the pricing.</p></div></section>
+ <section className="r-section r-section--white"><div className="r-wrap r-two" style={{alignItems:"start"}}><aside className="r-flow"><span className="r-eyebrow">Get in touch</span><h2 style={{font:"500 38px/1.15 var(--serif)"}}>A conversation is a good place to begin.</h2><div className="r-contact-info"><a href={CONTACT.phoneHref}>Phone · {CONTACT.phoneDisplay}</a><a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer">WhatsApp · {CONTACT.whatsappDisplay}</a><a href={CONTACT.emailHref}>Email · {CONTACT.email}</a></div><SocialLinks/></aside><EnquiryForm/></div></section></>;
 }
-
 function EnquiryForm() {
   const [values, setValues] = useState<Enquiry>(EMPTY);
   const [errors, setErrors] = useState<EnquiryErrors>({});
@@ -223,14 +176,14 @@ function EnquiryForm() {
   };
 
   return (
-    <form noValidate onSubmit={onSubmit} action={FORMSPREE_ENDPOINT} method="POST" className="card-fx p-7 md:p-10">
+    <form noValidate onSubmit={onSubmit} action={FORMSPREE_ENDPOINT} method="POST" className="r-contact-form">
       <h2 className="text-2xl font-extrabold md:text-3xl">Discuss your requirements</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Share your company, the services you are interested in and anything you are unsure about.
+        Tell us which customer conversations or tasks you need help with.
         “Not sure yet” is a perfectly good answer.
       </p>
       <p className="mt-2 text-sm font-semibold text-foreground">
-        Pricing is by custom quotation, based on the services and support you need.
+        We will discuss your requirements and prepare a quotation based on the services you need.
       </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
