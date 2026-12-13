@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-export const Route=createFileRoute("/about")({head:()=>({meta:[{title:"About Fixly 247 | Remote Support Partner"},{name:"description",content:"Learn how Fixly 247 delivers human-led remote customer support and business outsourcing with AI assistance."}]}),component:About});
+export const Route=createFileRoute("/about")({head:()=>({links: [{ rel: "canonical", href: "https://fixly247.site/about" }],
+    meta:[{title:"About Fixly 247 | Remote Support Partner"},{name:"description",content:"Learn how Fixly 247 delivers human-led remote customer support and business outsourcing with AI assistance."}]}),component:About});
 const approach=[
 ["We learn your business first.","Before we answer a single customer, we need to understand your products or services, your customers and the way you like to communicate."],
 ["We keep communication clear.","Customers should get a straight answer in plain language. If something needs your attention, we pass it on with the details you need."],

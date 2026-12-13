@@ -17,6 +17,7 @@ import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     
+    links: [{ rel: "canonical", href: "https://fixly247.site/contact" }],
     meta: [
       { title: "Contact Fixly 247 | Request a Support Quote" },
       { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },

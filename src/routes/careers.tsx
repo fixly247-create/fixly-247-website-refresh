@@ -11,6 +11,7 @@ import {
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://fixly247.site/careers" }],
     meta: [
       { title: "Careers — Remote Support Jobs | Fixly 247" },
       { name: "description", content: "Join Fixly 247 remotely as a Phone Support Representative, Email Support Representative or Cold Caller. Apply online." },

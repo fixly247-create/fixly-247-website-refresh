@@ -1,5 +1,6 @@
 import {createFileRoute,Link} from "@tanstack/react-router";import{ArrowUpRight}from"lucide-react";
-export const Route=createFileRoute("/services")({head:()=>({meta:[{title:"Customer Support Outsourcing Services | Fixly 247"},{name:"description",content:"Remote customer support, phone answering, live chat, email, scheduling and e-commerce support from Fixly 247."}]}),component:Services});
+export const Route=createFileRoute("/services")({head:()=>({links: [{ rel: "canonical", href: "https://fixly247.site/services" }],
+    meta:[{title:"Customer Support Outsourcing Services | Fixly 247"},{name:"description",content:"Remote customer support, phone answering, live chat, email, scheduling and e-commerce support from Fixly 247."}]}),component:Services});
 const items=[
 ["Customer Support Outsourcing","Customer questions handled by email, live chat, and phone across the channels you choose."],
 ["Call Center & Phone Support","Answering incoming calls and customer inquiries."],
