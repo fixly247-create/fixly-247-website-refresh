@@ -95,3 +95,181 @@ main:not(:has(.cinematic-scroll)) .section h2{font-size:clamp(2rem,3.9vw,3.7rem)
   .cinematic-scroll__wave{display:none!important}
   .cinematic-scroll__scene{transform:none!important}
 }
+
+
+/* Menu and logo correction: explicitly supersede the legacy full-screen navigation.
+   Desktop: comfortable 16px typography in a 370px dropdown.
+   Mobile: edge-aware 16px typography and 48px touch targets. */
+.site-header {
+  z-index: 80 !important;
+  overflow: visible !important;
+}
+.site-header > .container-site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.site-header > .container-site > a[aria-label="Fixly 247 home"] {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(180px, 46vw);
+  width: auto;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.site-header > .container-site > a[aria-label="Fixly 247 home"] img {
+  height: 54px !important;
+  max-height: 54px;
+  max-width: min(180px, 46vw);
+  width: auto !important;
+  object-fit: contain;
+  object-position: left center;
+}
+.site-header .fx-menu-launch {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  padding: 0;
+  border-radius: 14px !important;
+  transform: none !important;
+  transition: background .2s ease, border-color .2s ease !important;
+}
+.site-header .fx-menu-launch:hover {
+  transform: none !important;
+}
+.site-header #mobile-menu.fx-menu-overlay {
+  position: absolute !important;
+  display: block !important;
+  z-index: 79 !important;
+  top: 72px !important;
+  left: auto !important;
+  right: clamp(12px, 3vw, 48px) !important;
+  width: min(370px, calc(100vw - 24px)) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(680px, calc(100dvh - 88px)) !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 1px solid #d9e7e8 !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 22px 65px rgba(5, 37, 55, .2) !important;
+  pointer-events: auto !important;
+}
+.site-header #mobile-menu.fx-menu-overlay::before,
+.site-header #mobile-menu.fx-menu-overlay::after {
+  display: none !important;
+}
+.site-header #mobile-menu .fx-menu-overlay__nav {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  align-content: initial !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  padding: 12px !important;
+  margin: 0 !important;
+}
+.site-header #mobile-menu .fx-menu-overlay__nav > .fx-menu-overlay__link {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #103a4b !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: 15.5px !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em !important;
+  text-align: left !important;
+  white-space: normal !important;
+  transform: none !important;
+  transition: background .18s ease, color .18s ease !important;
+}
+.site-header #mobile-menu .fx-menu-overlay__nav > .fx-menu-overlay__link:hover,
+.site-header #mobile-menu .fx-menu-overlay__nav > .fx-menu-overlay__link[data-status="active"] {
+  padding: 12px 14px !important;
+  background: #e8f6f7 !important;
+  color: #0a5869 !important;
+  transform: none !important;
+}
+.site-header #mobile-menu .fx-menu-overlay__nav > .fx-menu-overlay__link svg {
+  flex: 0 0 17px !important;
+  width: 17px !important;
+  height: 17px !important;
+  color: #218a9d !important;
+}
+.site-header #mobile-menu .fx-menu-overlay__contact {
+  box-sizing: border-box;
+  position: static !important;
+  display: flex !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  margin: 8px 0 0 !important;
+  padding: 14px 3px 2px !important;
+  gap: 14px !important;
+  top: auto !important;
+  border: 0 !important;
+  border-top: 1px solid #e3edef !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.site-header #mobile-menu .fx-menu-overlay__contact .btn-fx {
+  width: 100%;
+  min-height: 46px !important;
+  font-size: 14px !important;
+}
+@media (max-width:767px) {
+  .site-header > .container-site {
+    height: 68px !important;
+    padding-inline: 15px !important;
+  }
+  .site-header > .container-site > a[aria-label="Fixly 247 home"] {
+    max-width: min(145px, 47vw) !important;
+  }
+  .site-header > .container-site > a[aria-label="Fixly 247 home"] img {
+    height: 44px !important;
+    max-height: 44px !important;
+    max-width: min(145px,47vw) !important;
+  }
+  .site-header .fx-menu-launch {
+    flex-basis: 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+  .site-header #mobile-menu.fx-menu-overlay {
+    top: 64px !important;
+    right: 12px !important;
+    width: min(350px, calc(100vw - 24px)) !important;
+    max-height: calc(100dvh - 78px) !important;
+  }
+  .site-header #mobile-menu .fx-menu-overlay__nav > .fx-menu-overlay__link {
+    font-size: 15px !important;
+    min-height: 46px !important;
+  }
+}
