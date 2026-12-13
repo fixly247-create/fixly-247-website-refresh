@@ -248,3 +248,66 @@
   .r-foot .r-foot-socials a { transition:none; }
   .r-foot .r-foot-socials a:hover { transform:none; }
 }
+
+/* About Us: editorial co-founder introduction and matching homepage CTA. */
+.r-about-hero .r-title {
+  max-width:670px;
+  font-size:clamp(37px,4vw,63px);
+  line-height:1.095;
+  text-wrap:balance;
+}
+.r-about-hero .r-flow { gap:clamp(16px,1.7vw,23px); }
+.r-about-hero .r-text {
+  max-width:610px;
+  color:#606962;
+  font-size:clamp(14px,1vw,16px);
+  line-height:1.75;
+}
+.r-about-signature {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  width:max-content;
+  max-width:100%;
+  margin-top:10px;
+  padding-left:17px;
+  border-left:3px solid #608d7d;
+  font-family:Manrope,system-ui,sans-serif;
+}
+.r-about-signature strong {
+  color:#273b31;
+  font-size:15px;
+  font-weight:780;
+}
+.r-about-signature span {
+  color:#6c7b71;
+  font-size:12px;
+  font-weight:600;
+}
+@media(max-width:720px) {
+  .r-about-hero .r-title { font-size:clamp(35px,9vw,49px); }
+  .r-about-hero .r-text { font-size:14px; }
+}
+
+/* Keep the Facebook icon legible against the dark shared footer. */
+.r-foot .r-foot-socials a.social-btn--facebook {
+  background:#fff;
+  border-color:#fff;
+  color:#193942;
+  box-shadow:0 2px 10px rgba(0,0,0,.16);
+}
+.r-foot .r-foot-socials a.social-btn--facebook svg {
+  width:24px;
+  height:24px;
+  display:block;
+  flex:none;
+  fill:currentColor;
+  opacity:1;
+  filter:none;
+}
+.r-foot .r-foot-socials a.social-btn--facebook:hover,
+.r-foot .r-foot-socials a.social-btn--facebook:focus-visible {
+  background:#f0f6f3;
+  border-color:#f0f6f3;
+  color:#143b42;
+}
