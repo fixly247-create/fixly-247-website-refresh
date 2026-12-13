@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Phone, Send } from "lucide-react";
+import { Globe2, Mail, Phone, Send } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/site/BrandIcons";
-import { FxButton } from "@/components/site/FxButton";
-import { PageHero } from "@/components/site/PageHero";
-import { Reveal } from "@/components/site/Reveal";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import {
   FORMSPREE_ENDPOINT,
@@ -127,8 +124,61 @@ function PhoneWithCountryCode({
 }
 
 function ContactPage() {
- return <><section className="r-pagehero"><div className="r-wrap"><span className="r-eyebrow">Contact us</span><h1 className="r-title" style={{marginTop:18}}>Let's Talk About Your Support Needs</h1><p className="r-text" style={{marginTop:22}}>Tell us which customer conversations or tasks you need help with. We will discuss the scope, how our team and AI-assisted workflows fit in, and the pricing.</p></div></section>
- <section className="r-section r-section--white"><div className="r-wrap r-two" style={{alignItems:"start"}}><aside className="r-flow"><span className="r-eyebrow">Get in touch</span><h2 style={{font:"500 38px/1.15 var(--serif)"}}>A conversation is a good place to begin.</h2><div className="r-contact-info"><a href={CONTACT.phoneHref}>Phone · {CONTACT.phoneDisplay}</a><a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer">WhatsApp · {CONTACT.whatsappDisplay}</a><a href={CONTACT.emailHref}>Email · {CONTACT.email}</a></div><SocialLinks/></aside><EnquiryForm/></div></section></>;
+  return (
+    <div className="fx-contact">
+      <div className="fx-contact__container">
+        <section className="fx-contact__intro" aria-labelledby="fx-contact-heading">
+          <h1 id="fx-contact-heading">Let's Talk About Your Support Needs</h1>
+          <p>
+            Tell us which customer conversations or tasks you need help with. We will discuss
+            the scope, how our team and AI-assisted workflows fit in, and the pricing.
+          </p>
+        </section>
+
+        <section className="fx-contact__layout" aria-label="Get in touch with Fixly 247">
+          <aside className="fx-contact__left" aria-label="Contact details">
+            <div className="fx-contact__cards">
+              <a className="fx-contact__card" href={CONTACT.emailHref}>
+                <span className="fx-contact__card-icon"><Mail size={18} aria-hidden="true" /></span>
+                <span className="fx-contact__card-label">Email</span>
+                <span className="fx-contact__card-value">{CONTACT.email}</span>
+              </a>
+              <a className="fx-contact__card" href={CONTACT.phoneHref}>
+                <span className="fx-contact__card-icon"><Phone size={18} aria-hidden="true" /></span>
+                <span className="fx-contact__card-label">Phone</span>
+                <span className="fx-contact__card-value">{CONTACT.phoneDisplay}</span>
+              </a>
+              <a className="fx-contact__card" href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+                <span className="fx-contact__card-icon"><WhatsAppIcon /></span>
+                <span className="fx-contact__card-label">WhatsApp</span>
+                <span className="fx-contact__card-value">{CONTACT.whatsappDisplay}</span>
+              </a>
+              <div className="fx-contact__card fx-contact__card--info">
+                <span className="fx-contact__card-icon"><Globe2 size={18} aria-hidden="true" /></span>
+                <span className="fx-contact__card-label">Remote-first</span>
+                <span className="fx-contact__card-value">Supporting businesses in the USA, UK and Canada</span>
+              </div>
+            </div>
+            <figure className="fx-contact__photo">
+              <img
+                src="https://images.unsplash.com/photo-1584116573363-8de6d6bcac78?auto=format&fit=crop&w=1000&q=82"
+                alt="People walking along a sunlit city street in warm golden-hour light"
+                width={1000}
+                height={640}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div className="fx-contact__social">
+              <span>Connect with us</span>
+              <SocialLinks />
+            </div>
+          </aside>
+          <EnquiryForm />
+        </section>
+      </div>
+    </div>
+  );
 }
 function EnquiryForm() {
   const [values, setValues] = useState<Enquiry>(EMPTY);
@@ -194,14 +244,14 @@ function EnquiryForm() {
         <Field id="email" label="Email" required error={errors.email}>
           <input id="f-email" name="email" type="email" className="field" autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} placeholder="you@company.com" />
         </Field>
+        <Field id="company" label="Company Name">
+          <input id="f-company" name="company" className="field" autoComplete="organization" value={values.company} onChange={set("company")} placeholder="Your company" />
+        </Field>
         <Field id="phone" label="Phone Number" error={errors.phone}>
           <PhoneWithCountryCode value={values.phone} invalid={!!errors.phone} onChange={(phone) => {
             setValues((current) => ({ ...current, phone }));
             if (errors.phone) setErrors((current) => ({ ...current, phone: undefined }));
           }} />
-        </Field>
-        <Field id="company" label="Company Name">
-          <input id="f-company" name="company" className="field" autoComplete="organization" value={values.company} onChange={set("company")} placeholder="Your company" />
         </Field>
       </div>
 
@@ -234,9 +284,10 @@ function EnquiryForm() {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <FxButton type="submit" variant="teal" icon={<Send />} disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send Enquiry"}
-        </FxButton>
+        <button className="fx-contact__submit" type="submit" disabled={status === "sending"}>
+          <span>{status === "sending" ? "Sending…" : "Send Enquiry"}</span>
+          <Send size={16} aria-hidden="true" />
+        </button>
         <p className="text-xs text-muted-foreground">
           <span className="text-destructive">*</span> Required fields
         </p>
