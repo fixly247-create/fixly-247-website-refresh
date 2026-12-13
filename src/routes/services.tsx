@@ -62,51 +62,23 @@ function Services() {
         <div className="r-wrap">
           <span className="r-eyebrow">Our services</span>
           <div className="fx-services-hero__intro">
-            <h1 className="r-title">Expertise that connects strategy with execution.</h1>
+            <h1 className="r-title"><span className="fx-services-hero__line">Customer Support and</span><span className="fx-services-hero__line">Outsourcing Services</span></h1>
             <p className="r-text">
-              Customer support shouldn't be scattered across different teams.
-              Fixly 247 brings call center operations, live chat, email support,
-              technical support, IT help desk and AI-assisted customer service
-              under one coordinated partner—keeping your support channels connected,
-              your answers consistent and your business moving forward with confidence.
+              A real team behind your customer conversations, with AI helping on the
+              routine work. Choose the support you need and we will shape it around
+              your processes.
             </p>
           </div>
-          <div className="fx-services-hero__image" role="img" aria-label="Warm wooden desk with laptop displaying a sample Fixly 247 support desk and a coffee mug">
+          <figure className="fx-services-hero__image">
             <img
-              src="https://unsplash.com/photos/RTdvy9izXvw/download?force=true&w=2048"
-              alt=""
-              width={2048}
-              height={1286}
+              src="/assets/fixly247-services-hero-4k.webp"
+              alt="A customer support workspace with a laptop showing an illustrative Fixly 247 support dashboard"
+              width={3840}
+              height={2411}
               loading="eager"
               decoding="async"
             />
-            <div className="fx-services-hero__screen" aria-hidden="true">
-              <div className="fx-services-hero__screen-sidebar">
-                <strong>Fixly 247</strong>
-                <small>SUPPORT OPERATIONS</small>
-                <span>Overview</span>
-                <span className="is-selected">Inbox / Live chat</span>
-                <span>Phone support</span>
-                <span>Email support</span>
-                <span>IT help desk</span>
-              </div>
-              <div className="fx-services-hero__screen-main">
-                <div className="fx-services-hero__screen-top"><strong>Customer Care Dashboard</strong><span>● Team online</span></div>
-                <div className="fx-services-hero__screen-body">
-                  <small>CUSTOMER CONVERSATIONS</small>
-                  <strong>Clear answers. Happier customers.</strong>
-                  <p>One connected place for questions and resolutions.</p>
-                  <div className="fx-services-hero__ticket">
-                    <span>Order #1048</span>
-                    <small>Resolved</small>
-                    <p>Customer: Where is my order?</p>
-                    <p>Fixly 247: Good news! It's on its way.</p>
-                    <p>Customer: Perfect, thank you!</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </figure>
         </div>
       </section>
 

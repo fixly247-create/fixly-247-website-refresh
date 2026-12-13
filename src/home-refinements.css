@@ -762,3 +762,100 @@
   .fx-services-hero__screen-sidebar span:nth-of-type(n+4),
   .fx-services-hero__screen-body > p { display:none; }
 }
+
+
+/* December 2026 requested refinements: consistent CTAs, application modal,
+   an evenly balanced Contact grid and lightweight accessible motion. */
+.fx-ref-button.btn-fx{
+  width:auto;min-height:52px;display:inline-flex;align-items:center;gap:20px;
+  border:1px solid #202824;border-radius:999px;
+  background:#202824;color:#fff;justify-content:space-between;
+  padding:5px 6px 5px 21px;font:650 12px/1.3 Manrope,system-ui,sans-serif;
+  transition:transform .24s ease,background .24s ease,box-shadow .24s ease;
+}
+.fx-ref-button .btn-fx__icon{
+  display:grid;place-items:center;flex:none;width:39px;height:39px;
+  border-radius:50%;background:#fff;color:#202824;
+  transition:transform .3s ease,background .3s ease;
+}
+.fx-ref-button .btn-fx__icon svg{width:18px;height:18px}
+.fx-ref-button.btn-fx:not(:disabled):hover{background:#35665c;border-color:#35665c;box-shadow:0 10px 24px #1b2f251f}
+.fx-ref-button.btn-fx:not(:disabled):hover .btn-fx__icon{transform:translate(2px,-1px) rotate(15deg)}
+.fx-ref-button.btn-fx:focus-visible{outline:3px solid #589f88;outline-offset:3px}
+.fx-ref-button.btn-fx:disabled{opacity:.67;cursor:progress}
+.fx-careers-dialog{
+  position:fixed!important;z-index:210!important;width:min(94vw,930px)!important;
+  max-width:930px!important;max-height:min(91dvh,950px);overflow-y:auto;overscroll-behavior:contain;
+  background:#f6f5f2!important;border:1px solid #e0e4dd!important;
+  border-radius:23px!important;padding:clamp(18px,2.7vw,34px)!important;
+}
+.fx-careers-dialog__header{padding-right:36px;margin-bottom:5px;align-items:flex-start;text-align:left}
+.fx-careers-dialog__title{margin:6px 0;font:500 clamp(24px,3vw,36px)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.05em;color:#202824}
+.fx-careers-dialog .card-fx{border:1px solid #e2e7df;border-radius:18px;background:#fff}
+.fx-careers-dialog .field{border-radius:11px}
+.fx-careers-dialog .field:focus-visible{outline:3px solid #77b19d;outline-offset:1px}
+body:has(.fx-careers-dialog) .fixed.inset-0[data-state="open"]{z-index:200!important}
+body:has(.fx-careers-dialog) .wa-float{pointer-events:none;opacity:0}
+.fx-contact__cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.fx-contact__cards > :last-child{grid-column:auto;min-height:145px}
+.fx-contact__cards > :last-child .fx-contact__card-label{padding-top:22px}
+.fx-contact__card{height:100%;min-height:145px}
+.fx-contact__bot{
+  border-radius:18px;min-height:145px;padding:17px;
+  background:#e5eee7;color:#223b30;border:1px solid #d6e7d9;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+}
+.fx-contact__bot-icon{width:37px;height:37px;display:grid;place-items:center;position:relative;border-radius:12px;background:#fff;color:#35665c;animation:fx-bot-greet 3.5s ease-in-out infinite}
+.fx-contact__bot-icon::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#3cab72;right:-3px;top:-3px;box-shadow:0 0 0 4px #e5eee7}
+.fx-contact__bot-copy{font:650 13px/1.35 Manrope,system-ui,sans-serif;margin:5px 0}
+.fx-contact__bot-link{display:inline-flex;align-items:center;gap:7px;color:#315f4e;font:750 11px/1.4 Manrope,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.fx-contact__bot-link svg{transition:transform .25s ease}
+.fx-contact__bot-link:hover svg,.fx-contact__bot-link:focus-visible svg{transform:translate(3px,-2px)}
+.fx-contact__bot-link:focus-visible{outline:2px solid #397f67;outline-offset:4px}
+@keyframes fx-bot-greet{0%,65%,100%{transform:translateY(0) rotate(0)}72%{transform:translateY(-4px) rotate(-7deg)}79%{transform:translateY(0) rotate(5deg)}86%{transform:rotate(0)}}
+#contact-form{scroll-margin-top:106px}
+.fx-contact .r-contact-form .fx-contact__submit{width:100%;min-height:52px;padding:5px 6px 5px 21px;border-radius:999px}
+.fx-services-hero__intro{grid-template-columns:minmax(0,1.74fr) minmax(0,.94fr);gap:clamp(30px,5vw,80px)}
+.fx-services-hero__intro .r-title{font-size:clamp(42px,4.3vw,73px);letter-spacing:-.068em;max-width:none}
+.fx-services-hero__line{display:block;white-space:nowrap}
+.fx-services-hero__intro .r-text{max-width:420px;line-height:1.74}
+.fx-services-hero__image{margin:0;aspect-ratio:3840/2411}
+.fx-services-hero__image img{width:100%;height:100%;object-fit:cover}
+.fx-why-hero{background:#f6f5f1}
+.fx-why-hero__intro{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(0,.94fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:29px}
+.fx-why-hero__intro .r-title{margin:0;max-width:850px;font-size:clamp(42px,4.3vw,73px)}
+.fx-why-hero__intro .r-text{margin:0;max-width:420px;font-size:clamp(14px,1.1vw,17px);line-height:1.74}
+/* Plain official icon glyphs: no extra decorative circle around Facebook. */
+.social-btn.social-btn--facebook,.r-foot .r-foot-socials a.social-btn--facebook{
+  background:transparent;border-color:transparent;box-shadow:none;
+  color:#216aaf;width:43px;height:43px;border-radius:0;
+}
+.r-foot .r-foot-socials a.social-btn--facebook{color:#fff}
+.social-btn.social-btn--facebook svg,.r-foot .r-foot-socials a.social-btn--facebook svg{width:25px;height:25px;opacity:1;filter:none}
+.social-btn.social-btn--facebook:hover,.r-foot .r-foot-socials a.social-btn--facebook:hover{background:transparent;border-color:transparent;transform:translateY(-2px)}
+.social-btn.social-btn--facebook:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wa-float{isolation:isolate;transition:box-shadow .3s ease,transform .3s ease}
+.wa-float::before{content:"";position:absolute;inset:-5px;z-index:-1;border:2px solid #20af65;border-radius:50%;opacity:0;pointer-events:none}
+.wa-float:hover,.wa-float:focus-visible{animation:fx-wa-wave .62s ease both;box-shadow:0 20px 34px #001b2745}
+.wa-float:hover::before,.wa-float:focus-visible::before{animation:fx-wa-ring .72s ease-out both}
+.wa-float:focus-visible{outline:3px solid #1d845d;outline-offset:5px}
+.wa-float:focus-visible .wa-float__tip{opacity:1}
+@keyframes fx-wa-wave{0%{transform:translateY(0) rotate(0) scale(1)}33%{transform:translateY(-5px) rotate(-10deg) scale(1.06)}66%{transform:translateY(-6px) rotate(9deg) scale(1.08)}100%{transform:translateY(-5px) rotate(0) scale(1.06)}}
+@keyframes fx-wa-ring{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.48)}}
+@media(max-width:920px){
+ .fx-services-hero__intro,.fx-why-hero__intro{grid-template-columns:1fr;gap:22px}
+ .fx-services-hero__intro .r-title,.fx-why-hero__intro .r-title{font-size:clamp(42px,7vw,66px)}
+ .fx-services-hero__intro .r-text,.fx-why-hero__intro .r-text{max-width:730px}
+}
+@media(max-width:600px){
+ .fx-services-hero__line{white-space:normal}
+ .fx-services-hero__intro .r-title,.fx-why-hero__intro .r-title{font-size:clamp(38px,8.7vw,53px)}
+ .fx-careers-dialog{max-height:93dvh;padding:16px!important}
+ .fx-careers-dialog .card-fx{padding:20px}
+ .fx-contact__bot,.fx-contact__card,.fx-contact__cards > :last-child{min-height:137px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fx-contact__bot-icon,.wa-float:hover,.wa-float:focus-visible,.wa-float::before{animation:none!important}
+ .fx-ref-button.btn-fx:hover,.wa-float:hover{transform:none!important}
+ .fx-contact__bot-link svg{transition:none}
+}

@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowLeft, Check, CheckCircle2, Mic, Send } from "lucide-react";
+import { Check, CheckCircle2, Mic, Send } from "lucide-react";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { FxButton } from "@/components/site/FxButton";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import {
   AVAILABILITY, ENGLISH_LEVELS, POSITIONS, RESUME_BUCKET, resumeError, resumePath, validateApplication,
@@ -32,8 +33,7 @@ const EMPTY: Application = {
 
 function CareersPage() {
  const [position,setPosition]=useState("");
- const apply=(title:string)=>{setPosition(title);requestAnimationFrame(()=>document.getElementById("apply")?.scrollIntoView({behavior:"smooth",block:"start"}))};
- const back=()=>{setPosition("");requestAnimationFrame(()=>document.getElementById("positions")?.scrollIntoView({behavior:"smooth",block:"start"}))};
+ const apply=(title:string)=>setPosition(title);
  return <>
   <section className="r-pagehero"><div className="r-wrap"><span className="r-eyebrow">Careers</span><h1 className="r-title" style={{marginTop:18}}>Build your career with Fixly 247.</h1><p className="r-text" style={{marginTop:22}}>Explore remote customer support and calling roles, and apply online in a few minutes.</p></div></section>
   <section className="r-section r-section--white"><div className="r-wrap r-two" style={{alignItems:"start"}}>
@@ -42,10 +42,19 @@ function CareersPage() {
   </div></section>
   <section className="r-section r-section--cream" id="positions"><div className="r-wrap"><span className="r-eyebrow">Available positions</span><h2 className="r-title" style={{margin:"15px 0 18px"}}>Find your role.</h2><p className="r-text" style={{marginBottom:36}}>All three positions are remote opportunities. Competitive compensation is based on experience, skills, and role responsibilities.</p>
    <div className="fx-careers-roles">{POSITIONS.map((p,i)=><article className="card-fx flex h-full flex-col" key={p.title}>
-    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><button type="button" className="r-btn" onClick={()=>apply(p.title)}>Apply Now</button></div>
+    <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><FxButton className="fx-ref-button" onClick={()=>apply(p.title)}>Apply Now</FxButton></div>
    </article>)}</div>
   </div></section>
-  {position&&<section id="apply" className="r-section r-section--white"><div className="r-wrap" style={{maxWidth:900}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap",marginBottom:24}}><div><span className="r-eyebrow">Applying for</span><h2 style={{font:"500 34px var(--serif)",marginTop:10}}>{position}</h2></div><button type="button" onClick={back} className="r-btn r-btn--ghost"><ArrowLeft size={15}/> Back to Positions</button></div><ApplicationForm key={position} position={position}/></div></section>}
+  <Dialog open={Boolean(position)} onOpenChange={(open)=>{if(!open)setPosition("");}}>
+   <DialogContent className="fx-careers-dialog" aria-describedby="fx-careers-dialog-description">
+    <DialogHeader className="fx-careers-dialog__header">
+     <span className="r-eyebrow">Applying for</span>
+     <DialogTitle className="fx-careers-dialog__title">{position}</DialogTitle>
+     <DialogDescription id="fx-careers-dialog-description">Complete your application for this position. Fields marked * are required.</DialogDescription>
+    </DialogHeader>
+    {position && <ApplicationForm key={position} position={position}/>}
+   </DialogContent>
+  </Dialog>
  </>;
 }
 function List({ title, items }: { title: string; items: readonly string[] }) {
@@ -100,7 +109,7 @@ function ApplicationForm({ position }: { position: string }) {
       });
       if (error) throw error;
       setStatus("sent");
-      document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector<HTMLElement>(".fx-careers-dialog")?.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setStatus("error");
     } finally {
@@ -195,7 +204,7 @@ function ApplicationForm({ position }: { position: string }) {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <FxButton type="submit" variant="teal" icon={<Send />} disabled={status === "sending"}>
+        <FxButton type="submit" className="fx-ref-button" icon={<Send />} disabled={status === "sending"}>
           {status === "sending" ? "Submitting…" : "Submit Application"}
         </FxButton>
         <p className="text-xs text-muted-foreground"><span className="text-destructive">*</span> Required fields</p>
