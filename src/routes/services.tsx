@@ -62,11 +62,11 @@ function Services() {
         <div className="r-wrap">
           <span className="r-eyebrow">Our services</span>
           <div className="fx-services-hero__intro">
-            <h1 className="r-title"><span className="fx-services-hero__line">Customer Support and</span><span className="fx-services-hero__line">Outsourcing Services</span></h1>
+            <h1 className="r-title"><span className="fx-services-hero__line">Expertise that connects</span><span className="fx-services-hero__line">strategy with execution</span></h1>
             <p className="r-text">
-              A real team behind your customer conversations, with AI helping on the
-              routine work. Choose the support you need and we will shape it around
-              your processes.
+              Business challenges rarely sit in one department. Fixly 247 brings strategic and
+              operational perspectives together so your decisions reinforce one another
+              and your organization can move forward with confidence.
             </p>
           </div>
           <figure className="fx-services-hero__image">
