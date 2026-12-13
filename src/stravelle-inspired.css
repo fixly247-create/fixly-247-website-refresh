@@ -44,3 +44,22 @@ body{background:var(--sv-soft);color:var(--sv-ink)}.sv-container{width:min(100%,
  .sv-offers__row::before,.sv-offers__row svg,.sv-action svg,.sv-about__photo img,.sv-why__feature{transition:none!important}
  .sv-logo-rail__track{animation:none!important}
 }
+
+
+/* Cross-browser scroll reveals. Applied only after JS starts observing elements. */
+@media (prefers-reduced-motion: no-preference) {
+ .sv-section.sv-scroll-animate:not(.sv-scroll-visible),
+ .sv-finale.sv-scroll-animate:not(.sv-scroll-visible) {
+   opacity: .01;
+   transform: translate3d(0, 36px, 0);
+ }
+ .sv-section.sv-scroll-animate,
+ .sv-finale.sv-scroll-animate {
+   transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+ }
+ .sv-section.sv-scroll-visible,
+ .sv-finale.sv-scroll-visible {
+   opacity:1;
+   transform:translate3d(0,0,0);
+ }
+}
