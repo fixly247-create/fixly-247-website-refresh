@@ -51,7 +51,7 @@ function Home(){
  return <>
    <section className="sv-hero" aria-labelledby="sv-hero-title">
 
-     <div className="sv-scene" role="img" aria-label="Warm remote office at sunset, with a mountain landscape through panoramic windows, a wooden desk, keyboard, mouse, and a computer displaying a sample customer support conversation">
+     <div className="sv-scene" role="img" aria-label="Warm remote office at sunset, with wide open golden plains outside panoramic windows, a wooden desk, keyboard, mouse, and a computer displaying a sample customer support conversation">
        <div className="sv-scene__landscape" aria-hidden="true"/>
        <div className="sv-scene__sunlight" aria-hidden="true"/>
        <div className="sv-scene__window" aria-hidden="true"><span/><span/></div>
