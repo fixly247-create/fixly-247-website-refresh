@@ -70,7 +70,7 @@ function ServicesPage() {
           <h2 className="mt-20 text-3xl font-extrabold leading-tight md:text-4xl">
             More ways we can support your business
           </h2>
-          <RevealGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
+          <RevealGroup className="fx-services-editorial mt-10" stagger={0.06}>
             {more.map((s) => (
               <RevealItem key={s.title} className="h-full">
                 <article className="service-card card-fx">
