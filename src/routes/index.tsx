@@ -10,7 +10,11 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Fixly 247 | Your business deserves better support" },
       { property: "og:description", content: "Human-led remote customer support for growing businesses." }
     ],
-    links: [{ rel:"canonical", href:"https://fixly247.site/" }]
+    links: [
+      { rel:"canonical", href:"https://fixly247.site/" },
+      { rel:"preload", as:"image", media:"(max-width: 767px)", href:"https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=1080&q=77" },
+      { rel:"preload", as:"image", media:"(min-width: 768px)", href:"https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=1920&q=80" }
+    ]
   }),
   component: Home
 });
@@ -89,7 +93,7 @@ function Home(){
      <div className="sv-logo-rail" aria-label="Our clients">
        <div className="sv-logo-rail__track">
          {Array.from({length:6},(_,run)=><div key={run} className="sv-logo-rail__set" aria-hidden={run>0}>
-           {CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="eager" decoding="async"/>)}
+           {CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="lazy" decoding="async"/>)}
          </div>)}
        </div>
      </div>
