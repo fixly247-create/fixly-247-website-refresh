@@ -21,7 +21,7 @@
   background-color:#b78765;
   background-image:
     linear-gradient(180deg,rgba(255,185,124,.16),rgba(253,167,92,.11) 43%,rgba(53,51,31,.11) 95%),
-    url("https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=1920&q=80");
+    url("./assets/photos/hero-desktop.avif");
   background-repeat:no-repeat;
   background-position:center 52%;
   background-size:cover;
@@ -473,6 +473,6 @@
   .sv-scene__landscape {
     background-image:
       linear-gradient(180deg,rgba(255,185,124,.16),rgba(253,167,92,.11) 43%,rgba(53,51,31,.11) 95%),
-      url("https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=1080&q=77");
+      url("./assets/photos/hero-mobile.avif");
   }
 }

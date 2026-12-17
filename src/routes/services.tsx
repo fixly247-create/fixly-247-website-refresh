@@ -1,3 +1,4 @@
+import localPhoto from "@/assets/photos/landscape.avif";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/services")({
@@ -105,7 +106,7 @@ function Services() {
       <section className="fx-services-next" aria-labelledby="services-next-title">
         <img
           className="fx-services-next__landscape"
-          src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=82"
+          src={localPhoto}
           alt=""
           loading="lazy"
           decoding="async"

@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, MessageCircle, CheckCircle2 } from "lucide-react";
 import { CLIENTS } from "@/lib/site";
+import heroMobile from "@/assets/photos/hero-mobile.avif";
+import heroDesktop from "@/assets/photos/hero-desktop.avif";
+import teamPhoto from "@/assets/photos/team.avif";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,8 +15,8 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel:"canonical", href:"https://fixly247.site/" },
-      { rel:"preload", as:"image", media:"(max-width: 767px)", href:"https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=1080&q=77" },
-      { rel:"preload", as:"image", media:"(min-width: 768px)", href:"https://images.unsplash.com/photo-1616632718653-10cde51dbbeb?auto=format&fit=crop&w=1920&q=80" }
+      { rel:"preload", as:"image", media:"(max-width: 767px)", href:heroMobile },
+      { rel:"preload", as:"image", media:"(min-width: 768px)", href:heroDesktop }
     ]
   }),
   component: Home
@@ -99,7 +102,7 @@ function Home(){
      </div>
    </section>
    <section className="sv-section sv-about sv-container">
-     <div data-scroll-reveal className="sv-about__photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
+     <div data-scroll-reveal className="sv-about__photo"><img src={teamPhoto} alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
      <div data-scroll-reveal className="sv-about__text">
        <Heading eyebrow="Meet Fixly 247" title="Your support team, working your way"/>
        <p>We answer customer questions, keep track of follow-ups, and help manage appointments. We learn how your business works so our replies sound like you.</p>

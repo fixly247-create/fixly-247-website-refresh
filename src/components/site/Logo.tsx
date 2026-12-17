@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import logoSrc from "@/assets/fixly247-logo.png";
-import logoLightTextSrc from "@/assets/fixly247-logo-light-text.png";
+import logoSrc from "@/assets/fixly247-logo.webp";
+import logoLightTextSrc from "@/assets/fixly247-logo-light-text.webp";
 import { cn } from "@/lib/utils";
 
 /**

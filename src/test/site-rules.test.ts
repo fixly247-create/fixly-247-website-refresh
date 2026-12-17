@@ -38,7 +38,7 @@ describe("phone numbers", () => {
     expect(CONTACT.phoneHref).toBe("tel:+13153007069");
   });
   it("uses the US WhatsApp number for WhatsApp", () => {
-    expect(CONTACT.whatsappDisplay).toBe("+1 510 585 4190");
+    expect(CONTACT.whatsappDisplay).toBe("+1 (516) 554-0655");
   });
   it("contains no Pakistani numbers", () => {
     const all = JSON.stringify({ CONTACT, SOCIAL_LINKS });
@@ -48,7 +48,7 @@ describe("phone numbers", () => {
 
 describe("social links", () => {
   it("point at the exact Fixly 247 profiles", () => {
-    expect(SOCIAL_LINKS.whatsapp).toBe("https://wa.me/15105854190");
+    expect(SOCIAL_LINKS.whatsapp).toBe("https://wa.me/15165540655");
     expect(SOCIAL_LINKS.facebook).toBe("https://www.facebook.com/share/1EiHZgT7M9/");
     expect(SOCIAL_LINKS.instagram).toBe("https://www.instagram.com/fixly247?xtok=MXFxczNwZjZteWJvZA==");
   });

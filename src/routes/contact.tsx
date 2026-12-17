@@ -1,3 +1,4 @@
+import localPhoto from "@/assets/photos/contact.avif";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Mail, Phone } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
@@ -78,7 +79,7 @@ function ContactPage() {
             </div>
             <figure data-scroll-reveal className="fx-contact__photo">
               <img
-                src="https://images.unsplash.com/photo-1584116573363-8de6d6bcac78?auto=format&fit=crop&w=1000&q=82"
+                src={localPhoto}
                 alt="People walking along a sunlit city street in warm golden-hour light"
                 width={1000}
                 height={640}

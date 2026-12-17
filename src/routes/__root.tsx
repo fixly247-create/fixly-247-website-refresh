@@ -16,6 +16,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
+import fontCss from "../fonts-local.css?url";
 import appCss from "../foundation.css?url";
 import rebuildCss from "../rebuild.css?url";
 import stravelleCss from "../stravelle-inspired.css?url";
@@ -104,12 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap",
-      },
+      { rel: "stylesheet", href: fontCss },
       {
         rel: "stylesheet",
         href: appCss,
