@@ -15,8 +15,8 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel:"canonical", href:"https://fixly247.site/" },
-      { rel:"preload", as:"image", media:"(max-width: 767px)", href:heroMobile },
-      { rel:"preload", as:"image", media:"(min-width: 768px)", href:heroDesktop }
+      { rel:"preload", as:"image", fetchPriority:"high", media:"(max-width: 767px)", href:heroMobile },
+      { rel:"preload", as:"image", fetchPriority:"high", media:"(min-width: 768px)", href:heroDesktop }
     ]
   }),
   component: Home
@@ -96,13 +96,13 @@ function Home(){
      <div className="sv-logo-rail" aria-label="Our clients">
        <div className="sv-logo-rail__track">
          {Array.from({length:6},(_,run)=><div key={run} className="sv-logo-rail__set" aria-hidden={run>0}>
-           {CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="lazy" decoding="async"/>)}
+           {CLIENTS.map(c=><img src={c.src} alt={run===0?c.name:""} key={c.name} loading="lazy" fetchPriority="low" decoding="async"/>)}
          </div>)}
        </div>
      </div>
    </section>
    <section className="sv-section sv-about sv-container">
-     <div data-scroll-reveal className="sv-about__photo"><img src={teamPhoto} alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
+     <div data-scroll-reveal className="sv-about__photo"><img src={teamPhoto} alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" fetchPriority="low" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
      <div data-scroll-reveal className="sv-about__text">
        <Heading eyebrow="Meet Fixly 247" title="Your support team, working your way"/>
        <p>We answer customer questions, keep track of follow-ups, and help manage appointments. We learn how your business works so our replies sound like you.</p>

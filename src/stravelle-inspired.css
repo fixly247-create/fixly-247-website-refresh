@@ -255,7 +255,7 @@ body{background:#f6f5f2;color:#202824;font-family:Manrope,Arial,sans-serif}
 .sv-finale{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;
  background:#2e413a;margin:12px 12px 0;color:#fff;text-align:center}
 .sv-finale::before{content:"";position:absolute;inset:0;z-index:-2;background:
- url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=82") center/cover no-repeat,#2e413a}
+ url("./assets/photos/landscape.avif") center/cover no-repeat,#2e413a}
 .sv-finale::after{content:"";position:absolute;inset:0;z-index:-1;background:#0c1e1cb0}
 .sv-finale__inner{padding-block:clamp(90px,10vw,170px);display:grid;justify-items:center}
 .sv-finale h2{font:400 clamp(45px,4.8vw,83px)/1.09 Manrope,sans-serif;
