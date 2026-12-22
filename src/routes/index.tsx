@@ -28,53 +28,31 @@ function Action({to,children,quiet=false}:{to:"/contact"|"/services"|"/about"|"/
 function Home(){
 
  return <>
-   <section className="sv-hero" aria-labelledby="sv-hero-title">
+   <section className="sv-hero" aria-labelledby="sv-hero-title"><style>{"\n#main .sv-hero {background:radial-gradient(ellipse at 84% 40%,#527e70 0%,#29483e 35%,#171c19 75%);}\n#main .sv-hero__shade {background:linear-gradient(90deg,rgba(10,18,15,.32),transparent);}\n#main .sv-hero__inner {justify-content:center;}\n#main .sv-hero__bottom {display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,32%);align-items:center;gap:clamp(16px,3vw,48px);}\n#main .sv-hero__message {width:100%;min-width:0;container-type:inline-size;}\n#main .sv-hero h1 {font-size:clamp(24px,9.1cqi,76px);text-wrap:initial;letter-spacing:-.055em;}\n#main .sv-hero h1 > span {display:block;white-space:nowrap;}\n#main .fx-chat-phone {width:min(100%,290px);justify-self:center;padding:9px;border-radius:36px;background:#151e1a;border:1px solid #829b90;box-shadow:0 28px 65px #101b1699;box-sizing:border-box;}\n#main .fx-chat-screen {position:relative;min-height:470px;border-radius:28px;background:#f7f6f2;color:#243b32;padding:24px 13px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;font:500 13px/1.4 Manrope,system-ui,sans-serif;}\n#main .fx-chat-notch {position:absolute;top:7px;left:35%;width:30%;height:8px;border-radius:10px;background:#151e1a;}\n#main .fx-chat-header {display:flex;align-items:center;gap:10px;padding:12px 10px;background:#315f52;color:white;border-radius:14px;}\n#main .fx-chat-header strong,#main .fx-chat-header small {display:block;}\n#main .fx-chat-header small {font-size:10px;color:#e0eee8;}\n#main .fx-chat-ticket {font-size:10px;letter-spacing:.06em;color:#52695e;}\n#main .fx-chat-bubble {padding:10px 12px;border-radius:14px;max-width:88%;box-sizing:border-box;}\n#main .fx-chat-customer {align-self:flex-end;background:#dce7df;}\n#main .fx-chat-agent {align-self:flex-start;background:#fff;border:1px solid #e1e7e1;}\n#main .fx-chat-resolved {display:flex;align-items:center;gap:6px;color:#315f52;font-weight:700;}\n#main .fx-chat-footer {margin-top:auto;text-align:center;color:#52695e;font-size:10px;}\n@keyframes fx-chat-reveal {0%,12%{opacity:0;transform:translateY(7px)} 16%,92%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(0)}}\n@media(prefers-reduced-motion:no-preference){\n#main .fx-chat-step2,#main .fx-chat-step3,#main .fx-chat-step4,#main .fx-chat-step5 {animation:fx-chat-reveal 14s infinite both;}\n#main .fx-chat-step3 {animation-delay:1.7s}\n#main .fx-chat-step4 {animation-delay:3.4s}\n#main .fx-chat-step5 {animation-delay:5.1s}\n}\n@media(max-width:760px){#main .sv-hero__bottom{grid-template-columns:minmax(0,1fr);gap:28px;}#main .sv-hero__inner{min-height:0;height:auto;padding-block:36px;}#main .sv-hero{height:auto;min-height:0;}#main .sv-hero h1{font-size:clamp(20px,9.1cqi,62px);}#main .fx-chat-phone{width:min(100%,270px);}}\n"}</style>
 
-     <div className="sv-scene" role="img" aria-label="Warm remote office at sunset, with wide open golden plains outside panoramic windows, a wooden desk, keyboard, mouse, and a computer displaying a sample customer support conversation">
-       <div className="sv-scene__landscape" aria-hidden="true"/>
-       <div className="sv-scene__sunlight" aria-hidden="true"/>
-       <div className="sv-scene__window" aria-hidden="true"><span/><span/></div>
-       <div className="sv-scene__table" aria-hidden="true">
-         <div className="sv-scene__keyboard"/>
-         <div className="sv-scene__mouse"/>
-       </div>
-       <div className="sv-scene__monitor">
-         <div className="sv-scene__bezel">
-           <div className="sv-scene__display" aria-hidden="true">
-             <div className="sv-scene__appbar">
-               <span className="sv-scene__app-icon"><MessageCircle size={13}/></span>
-               <span>Fixly 247 <small>Support Desk</small></span>
-               <span className="sv-scene__online"><i/>Online</span>
-             </div>
-             <div className="sv-scene__appbody">
-               <div className="sv-scene__ticket"><span>ORDER INQUIRY</span><strong>Order #1048</strong></div>
-               <div className="sv-scene__messages">
-                 <div className="sv-scene__message sv-scene__message--customer"><small>Customer</small>Hi! My order hasn't arrived. Could you help me?</div>
-                 <div className="sv-scene__typing"><span>Support is typing</span><i/><i/><i/></div>
-                 <div className="sv-scene__message sv-scene__message--agent"><small>Fixly 247 support</small>Of course! Let me check your order for you.</div>
-                 <div className="sv-scene__status"><CheckCircle2 size={14}/> Order in transit · Expected tomorrow</div>
-                 <div className="sv-scene__message sv-scene__message--happy"><small>Customer</small>That's great! Thanks so much! 😊</div>
-                 <div className="sv-scene__message sv-scene__message--final"><small>Fixly 247 support</small>Happy to help. We're here when you need us!</div>
-               </div>
-             </div>
-             <div className="sv-scene__appfoot"><span>Sample conversation</span><span>Human-led. AI-assisted.</span></div>
-           </div>
-         </div>
-         <div className="sv-scene__stand" aria-hidden="true"/>
-         <div className="sv-scene__base" aria-hidden="true"/>
-       </div>
-     </div>
      <div className="sv-hero__shade"/>
      <div className="sv-hero__inner">
        
        <div className="sv-hero__bottom">
          <div className="sv-hero__message">
            <div className="sv-hero__top"><span className="sv-label sv-label--light"><span className="sv-label__dot"/>Customer Support &amp; Business Outsourcing</span></div>
-           <h1 id="sv-hero-title">Your customers deserve<br/>exceptional support.</h1>
+           <h1 id="sv-hero-title"><span>Your customers</span><span>deserve better support.</span></h1>
            <p>From answering calls and managing customer inquiries to generating new sales opportunities, Fixly 247 helps you deliver better customer experiences while giving you more time to grow your business.</p>
            <div className="sv-hero__buttons"><Action to="/contact">Get a Custom Quote</Action><Action to="/services" quiet>Explore Our Services</Action></div>
          </div>
-         <div className="sv-hero__aside"><span>Fixly</span><span>Your brand. Your standards. Our commitment.</span></div>
+         <div className="fx-chat-phone" role="img" aria-label="Illustrative Fixly 247 order support chat: a customer asks about delivery, support checks the order and confirms delivery tomorrow.">
+           <div className="fx-chat-screen" aria-hidden="true">
+             <div className="fx-chat-notch"/>
+             <div className="fx-chat-header"><MessageCircle size={22}/><div><strong>Fixly 247</strong><small>Customer support · Online</small></div></div>
+             <div className="fx-chat-ticket">ORDER INQUIRY · #1048</div>
+             <div className="fx-chat-bubble fx-chat-customer">Hi! Where is my order?</div>
+             <div className="fx-chat-bubble fx-chat-agent fx-chat-step2">Of course! Let me check that for you.</div>
+             <div className="fx-chat-bubble fx-chat-agent fx-chat-step3">Your order is in transit and expected tomorrow.</div>
+             <div className="fx-chat-bubble fx-chat-customer fx-chat-step4">Perfect, thank you!</div>
+             <div className="fx-chat-resolved fx-chat-step5"><CheckCircle2 size={16}/> Inquiry resolved</div>
+             <div className="fx-chat-footer">Sample conversation</div>
+           </div>
+         </div>
        </div>
      </div>
    </section>
@@ -145,3 +123,4 @@ function Home(){
    <section className="sv-finale"><div data-scroll-reveal className="sv-container sv-finale__inner"><span className="sv-label sv-label--light"><span className="sv-label__dot"/> Let's work together</span><h2>Give your customers more of your attention.</h2><p>Let us handle the everyday conversations so you can focus on building relationships, exploring opportunities, and growing your business.</p><Action to="/contact">Get a Custom Quote</Action></div></section>
  </>;
 }
+/* Hero-only phone demo; no external images or animation dependencies. */
