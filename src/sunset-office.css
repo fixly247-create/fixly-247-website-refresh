@@ -187,7 +187,7 @@
 }
 
 #main .sv-hero__aside span:first-child::before {
-  content:"92%";
+  content:"Fixly";
   display:block;
   font:400 clamp(43px,4.2vw,60px)/1 Manrope,system-ui,sans-serif;
   letter-spacing:-.065em;
@@ -195,7 +195,7 @@
 }
 
 #main .sv-hero__aside span:last-child::before {
-  content:"of surveyed clients would recommend our team";
+  content:"Your brand. Your standards. Our commitment.";
   display:block;
   max-width:180px;
   color:rgba(255,255,255,.82);

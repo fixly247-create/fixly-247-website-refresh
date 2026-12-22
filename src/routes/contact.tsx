@@ -9,17 +9,17 @@ import {
   type Enquiry,
   type EnquiryErrors,
 } from "@/lib/enquiry";
-import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
+import { CONTACT, SERVICES, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     
     links: [{ rel: "canonical", href: "https://fixly247.site/contact" }],
     meta: [
-      { title: "Contact Fixly 247 | Request a Support Quote" },
-      { name: "description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
-      { property: "og:title", content: "Contact Fixly 247 | Request a Support Quote" },
-      { property: "og:description", content: "Contact Fixly 247 by phone, WhatsApp or email at info@fixly247.site, or send a business enquiry to discuss your customer support needs." },
+      { title: "Contact Fixly 247 | Get a Custom Outsourcing Quote" },
+      { name: "description", content: "Contact Fixly 247 to discuss your customer support, call center, virtual receptionist, and sales outsourcing requirements. Request a custom quote." },
+      { property: "og:title", content: "Contact Fixly 247 | Get a Custom Outsourcing Quote" },
+      { property: "og:description", content: "Contact Fixly 247 to discuss your customer support, call center, virtual receptionist, and sales outsourcing requirements. Request a custom quote." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,16 +28,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const EMPTY: Enquiry = { fullName: "", email: "", phone: "", company: "", services: [], message: "" };
-// The enquiry form's options are intentionally kept as they were (approved copy left the form unchanged).
-const SERVICE_OPTIONS = [
-  "Customer Support",
-  "Email Support",
-  "Live Chat Support",
-  "Ticket Management",
-  "Appointment Setting",
-  "Business Outsourcing",
-  "Not sure yet",
-];
+const SERVICE_OPTIONS = [...SERVICES.map(service => service.title), "Multiple Services", "Not Sure Yet"];
 
 
 function ContactPage() {
@@ -45,10 +36,9 @@ function ContactPage() {
     <div className="fx-contact">
       <div className="fx-contact__container">
         <section className="fx-contact__intro" aria-labelledby="fx-contact-heading">
-          <h1 id="fx-contact-heading">Let's Talk About Your Support Needs</h1>
+          <h1 id="fx-contact-heading">Let's talk about your business.</h1>
           <p>
-            Tell us which customer conversations or tasks you need help with. We will discuss
-            the scope, how our team and AI-assisted workflows fit in, and the pricing.
+            Tell us about your goals, your customers, and the challenges you're facing. We'll help you explore the right combination of services for your business.
           </p>
         </section>
 
@@ -57,12 +47,12 @@ function ContactPage() {
             <div className="fx-contact__cards">
               <a data-scroll-reveal className="fx-contact__card" href={CONTACT.emailHref}>
                 <span className="fx-contact__card-icon"><Mail size={18} aria-hidden="true" /></span>
-                <span className="fx-contact__card-label">Email</span>
+                <span className="fx-contact__card-label">Email Us</span>
                 <span className="fx-contact__card-value">{CONTACT.email}</span>
               </a>
               <a data-scroll-reveal className="fx-contact__card" href={CONTACT.phoneHref}>
                 <span className="fx-contact__card-icon"><Phone size={18} aria-hidden="true" /></span>
-                <span className="fx-contact__card-label">Phone</span>
+                <span className="fx-contact__card-label">Call Us</span>
                 <span className="fx-contact__card-value">{CONTACT.phoneDisplay}</span>
               </a>
               <a data-scroll-reveal className="fx-contact__card" href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
@@ -72,8 +62,8 @@ function ContactPage() {
               </a>
               <div data-scroll-reveal className="fx-contact__bot" aria-label="Contact form assistant">
                 <span className="fx-contact__bot-icon" aria-hidden="true"><Bot size={29} strokeWidth={1.7}/></span>
-                <span className="fx-contact__bot-copy">Need a hand? Let's talk.</span>
-                <a className="quote-action quote-action--light" href="#contact-form">Fill out the form</a>
+                <span className="fx-contact__bot-copy">Hi there! 👋 How can we help your business?</span>
+                <a className="quote-action quote-action--light" href="#contact-form">Let's get started!</a>
               </div>
             </div>
             <figure data-scroll-reveal className="fx-contact__photo">
@@ -87,7 +77,7 @@ function ContactPage() {
               />
             </figure>
             <div data-scroll-reveal className="fx-contact__social">
-              <span>Connect with us</span>
+              <span>Get in touch</span>
               <SocialLinks hideWhatsApp />
             </div>
           </aside>
@@ -145,27 +135,26 @@ function EnquiryForm() {
 
   return (
     <form id="contact-form" noValidate onSubmit={onSubmit} action={FORMSPREE_ENDPOINT} method="POST" className="r-contact-form">
-      <h2 className="text-2xl font-extrabold md:text-3xl">Discuss your requirements</h2>
+      <h2 className="text-2xl font-extrabold md:text-3xl">Request a custom quote.</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Tell us which customer conversations or tasks you need help with.
-        “Not sure yet” is a perfectly good answer.
+        Share a few details about your business and the services you're interested in. Our team will review your requirements and prepare a personalized proposal.
       </p>
       <p className="mt-2 text-sm font-semibold text-foreground">
-        We will discuss your requirements and prepare a quotation based on the services you need.
+        No obligation. Just a conversation about what your business needs.
       </p>
 
       <div data-scroll-reveal className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id="fullName" label="Full Name" required error={errors.fullName}>
-          <input id="f-fullName" name="name" className="field" autoComplete="name" value={values.fullName} onChange={set("fullName")} aria-invalid={!!errors.fullName} placeholder="Your full name" />
+          <input id="f-fullName" name="name" className="field" autoComplete="name" value={values.fullName} onChange={set("fullName")} aria-invalid={!!errors.fullName} placeholder="Enter your full name" />
         </Field>
-        <Field id="email" label="Email" required error={errors.email}>
-          <input id="f-email" name="email" type="email" className="field" autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} placeholder="you@company.com" />
+        <Field id="email" label="Business Email" required error={errors.email}>
+          <input id="f-email" name="email" type="email" className="field" autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} placeholder="name@company.com" />
         </Field>
         <Field id="company" label="Company Name">
-          <input id="f-company" name="company" className="field" autoComplete="organization" value={values.company} onChange={set("company")} placeholder="Your company" />
+          <input id="f-company" name="company" className="field" autoComplete="organization" value={values.company} onChange={set("company")} placeholder="Enter your company name" />
         </Field>
         <Field id="phone" label="Phone Number" error={errors.phone}>
-          <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" value={values.phone} onChange={set("phone")} aria-invalid={!!errors.phone} placeholder="Phone number" />
+          <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" value={values.phone} onChange={set("phone")} aria-invalid={!!errors.phone} placeholder="Enter your phone number" />
         </Field>
       </div>
 
@@ -193,7 +182,7 @@ function EnquiryForm() {
 
       <div className="mt-6">
         <Field id="message" label="Message" required error={errors.message}>
-          <textarea id="f-message" name="message" rows={5} className="field resize-y" value={values.message} onChange={set("message")} aria-invalid={!!errors.message} placeholder="Tell us about your business and where you need support." />
+          <textarea id="f-message" name="message" rows={5} className="field resize-y" value={values.message} onChange={set("message")} aria-invalid={!!errors.message} placeholder="Tell us about your business, expected workload, preferred coverage hours, or any specific challenges you'd like us to help solve." />
         </Field>
       </div>
 
@@ -214,12 +203,12 @@ function EnquiryForm() {
         )}
         {(status === "sent" || status === "received") && (
           <p className="rounded-xl border border-primary/30 bg-accent p-4 text-sm text-accent-foreground">
-            {status === "received" ? "Your inquiry was received. We could not send the automatic confirmation email. Our team will follow up." : "Thank you for getting in touch. We will review your enquiry and reply to discuss your requirements."}
+            {status === "received" ? "Your inquiry was received. We could not send the automatic confirmation email. Our team will follow up." : "Thank you for reaching out! We've received your inquiry. Our team will review your requirements and get in touch to discuss the next steps."}
           </p>
         )}
         {status === "error" && (
           <p className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm font-semibold text-destructive">
-            Sorry, your enquiry couldn't be sent. Please try again, or email us at{" "}
+            We couldn't submit your inquiry. Please try again or contact us directly at{" "}
             <a className="underline" href={CONTACT.emailHref}>{CONTACT.email}</a>.
           </p>
         )}

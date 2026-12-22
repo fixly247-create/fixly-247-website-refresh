@@ -13,10 +13,10 @@ export const Route = createFileRoute("/careers")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://fixly247.site/careers" }],
     meta: [
-      { title: "Careers — Remote Support Jobs | Fixly 247" },
-      { name: "description", content: "Join Fixly 247 remotely as a Phone Support Representative, Email Support Representative or Cold Caller. Apply online." },
-      { property: "og:title", content: "Careers at Fixly 247" },
-      { property: "og:description", content: "Remote customer support and cold calling opportunities at Fixly 247." },
+      { title: "Remote Customer Service Jobs & Careers | Fixly 247" },
+      { name: "description", content: "Explore remote career opportunities in phone support, email management, and live chat customer service. Join the Fixly 247 team." },
+      { property: "og:title", content: "Remote Customer Service Jobs & Careers | Fixly 247" },
+      { property: "og:description", content: "Explore remote career opportunities in phone support, email management, and live chat customer service. Join the Fixly 247 team." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -34,12 +34,12 @@ function CareersPage() {
  const [position,setPosition]=useState("");
  const apply=(title:string)=>setPosition(title);
  return <>
-  <section className="r-pagehero"><div className="r-wrap"><span className="r-eyebrow">Careers</span><h1 className="r-title" style={{marginTop:18}}>Build your career with Fixly 247.</h1><p className="r-text" style={{marginTop:22}}>Explore remote customer support and calling roles, and apply online in a few minutes.</p></div></section>
+  <section className="r-pagehero"><div className="r-wrap"><span className="r-eyebrow">Careers</span><h1 className="r-title" style={{marginTop:18}}>Build your career with Fixly 247.</h1><p className="r-text" style={{marginTop:22}}>Bring your communication skills, curiosity, and passion for helping people to a remote team supporting businesses and their customers. <a href="#positions">View Open Positions</a></p></div></section>
   <section className="r-section r-section--white"><div className="r-wrap r-two" style={{alignItems:"start"}}>
-   <div data-scroll-reveal><span className="r-eyebrow">About us</span><h2 style={{font:"500 32px var(--serif)",marginTop:13}}>Remote support. Real conversations.</h2><p className="r-text" style={{marginTop:15}}>Fixly247 provides remote customer support and communication solutions to businesses. We help companies manage customer interactions, respond to inquiries, and handle daily support operations through reliable and professional remote teams.</p></div>
-   <div data-scroll-reveal><span className="r-eyebrow">The opportunities</span><h2 style={{font:"500 32px var(--serif)",marginTop:13}}>Work from wherever you are.</h2><p className="r-text" style={{marginTop:15}}>We offer remote work opportunities for individuals with good communication skills, a professional attitude, and a willingness to learn. Join our team and help businesses deliver better customer experiences.</p></div>
+   <div data-scroll-reveal><span className="r-eyebrow">Life at Fixly 247</span><h2 style={{font:"500 32px var(--serif)",marginTop:13}}>Great service starts with great people.</h2><p className="r-text" style={{marginTop:15}}>At Fixly 247, we believe every team member plays a meaningful role in the customer experience. We're building a collaborative environment where people can develop their skills, take ownership of their work, and contribute to the success of the businesses we support.</p></div>
+   <div data-scroll-reveal><span className="r-eyebrow">The opportunities</span><h2 style={{font:"500 32px var(--serif)",marginTop:13}}>Work remotely. Make an impact.</h2><p className="r-text" style={{marginTop:15}}>We welcome individuals who communicate confidently, enjoy solving problems, and take pride in helping others. Explore opportunities to build practical experience in customer service, communication, and business outsourcing from your own workspace.</p></div>
   </div></section>
-  <section className="r-section r-section--cream" id="positions"><div className="r-wrap"><span className="r-eyebrow">Available positions</span><h2 data-scroll-reveal className="r-title" style={{margin:"15px 0 18px"}}>Find your role.</h2><p className="r-text" style={{marginBottom:36}}>All three positions are remote opportunities. Competitive compensation is based on experience, skills, and role responsibilities.</p>
+  <section className="r-section r-section--cream" id="positions"><div className="r-wrap"><span className="r-eyebrow">Available positions</span><h2 data-scroll-reveal className="r-title" style={{margin:"15px 0 18px"}}>Find your role.</h2><p className="r-text" style={{marginBottom:36}}>Explore our remote career opportunities. Compensation depends on experience, skills, and the responsibilities of each position.</p>
    <div className="fx-careers-roles">{POSITIONS.map((p,i)=><article data-scroll-reveal className="card-fx flex h-full flex-col" key={p.title}>
     <span className="r-eyebrow">Remote · 0{i+1}</span><h3 style={{margin:"18px 0 10px"}}>{p.title}</h3><p>{p.about}</p><List title="Key Responsibilities" items={p.responsibilities}/><List title="Requirements" items={p.requirements}/><div style={{marginTop:"auto",paddingTop:25}}><button type="button" className="quote-action quote-action--light" onClick={()=>apply(p.title)}>Apply Now</button></div>
    </article>)}</div>
@@ -123,7 +123,7 @@ function ApplicationForm({ position }: { position: string }) {
           <CheckCircle2 className="size-11" />
         </motion.span>
         <h2 className="mt-6 text-2xl font-extrabold md:text-3xl">Application Received Successfully!</h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Thank you for your interest in joining Fixly247. Your application has been successfully received. Our team will carefully review your application and get back to you regarding the next steps.</p>
+        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Thank you for applying to Fixly 247. We've received your application and will contact you if your experience matches our hiring requirements.</p>
       </motion.div>
     );
   }
@@ -144,15 +144,15 @@ function ApplicationForm({ position }: { position: string }) {
 
   return (
     <form noValidate onSubmit={onSubmit} className="card-fx p-7 md:p-10">
-      <h2 className="text-2xl font-extrabold md:text-3xl">Application Form</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Fill in your details below to apply.</p>
+      <h2 className="text-2xl font-extrabold md:text-3xl">Join Our Team</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Tell us about yourself, your experience, and why you'd like to work with Fixly 247.</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {input("full_name", "Full Name", { autoComplete: "name" })}
         {input("email", "Email Address", { type: "email", autoComplete: "email" })}
         {input("phone", "Phone / WhatsApp Number", { type: "tel", autoComplete: "tel" })}
         {input("location", "Current City and Country", { placeholder: "e.g. Lahore, Pakistan" })}
-        <Field id="position" label="Position Applying For" required error={errors.position}>
+        <Field id="position" label="Position Applied For" required error={errors.position}>
           <input id="a-position" className="field" value={values.position} readOnly aria-readonly="true" />
         </Field>
         {select("english_speaking_level", "English Speaking Level", ENGLISH_LEVELS)}

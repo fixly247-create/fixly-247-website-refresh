@@ -11,7 +11,7 @@ const filled: Enquiry = {
   email: "jane@acme.com",
   phone: "+1 555 123 4567",
   company: "Acme",
-  services: ["Email Support"],
+  services: ["Email & Ticket Support"],
   message: "Need help with our inbox & chats",
 };
 
@@ -38,7 +38,7 @@ describe("phone numbers", () => {
     expect(CONTACT.phoneHref).toBe("tel:+13153007069");
   });
   it("uses the US WhatsApp number for WhatsApp", () => {
-    expect(CONTACT.whatsappDisplay).toBe("+1 510 585 4190");
+    expect(CONTACT.whatsappDisplay).toBe("+1 (516) 554-0655");
   });
   it("contains no Pakistani numbers", () => {
     const all = JSON.stringify({ CONTACT, SOCIAL_LINKS });
@@ -48,7 +48,7 @@ describe("phone numbers", () => {
 
 describe("social links", () => {
   it("point at the exact Fixly 247 profiles", () => {
-    expect(SOCIAL_LINKS.whatsapp).toBe("https://wa.me/15105854190");
+    expect(SOCIAL_LINKS.whatsapp).toBe("https://wa.me/15165540655");
     expect(SOCIAL_LINKS.facebook).toBe("https://www.facebook.com/share/1EiHZgT7M9/");
     expect(SOCIAL_LINKS.instagram).toBe("https://www.instagram.com/fixly247?xtok=MXFxczNwZjZteWJvZA==");
   });
@@ -61,7 +61,7 @@ describe("enquiry form", () => {
     const params = new URLSearchParams(url.split("?")[1]);
     expect(params.get("subject")).toBe("New Business Enquiry — Fixly 247");
     expect(params.get("body")).toContain("Full Name: Jane Doe");
-    expect(params.get("body")).toContain("Services Required: Email Support");
+    expect(params.get("body")).toContain("Services Required: Email & Ticket Support");
     expect(params.get("body")).toContain("Need help with our inbox & chats");
   });
 
@@ -101,7 +101,7 @@ describe("formspree enquiry", () => {
     expect(FORMSPREE_ENDPOINT).toBe("https://formspree.io/f/meaggjqw");
     const p = buildFormspreePayload(filled);
     expect(p["_replyto"]).toBe("jane@acme.com");
-    expect(p["services"]).toBe("Email Support");
+    expect(p["services"]).toBe("Email & Ticket Support");
   });
   it("uses info@fixly247.site as the business email", () => {
     expect(CONTACT.emailHref).toBe("mailto:info@fixly247.site");

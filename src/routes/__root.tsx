@@ -28,16 +28,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Looks like you've taken a wrong turn.</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          The page you're looking for may have moved or no longer exists. Let's get you back on track.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="quote-action"
           >
-            Go home
+            Back to Home
           </Link>
         </div>
       </div>
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Fixly 247 provides professional email, live chat, call handling and business outsourcing support for businesses worldwide.",
+          "Fixly 247 provides outsourced customer support, virtual receptionist services, and sales solutions that help businesses manage customer relationships and everyday operations.",
       },
       { name: "author", content: "Fixly 247" },
       { name: "theme-color", content: "#0b1f3f" },

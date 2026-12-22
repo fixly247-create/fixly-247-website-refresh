@@ -1,30 +1,63 @@
-export const REQUIREMENTS = [
-  "Minimum 1 year of relevant experience in sales.",
-  "High school diploma or equivalent qualification.",
-  "Good, confident, and fluent English-speaking skills.",
-  "Strong verbal communication and professional customer interaction skills.",
-  "Experience with Customer Relationship Management (CRM) software for streamlined customer interactions.",
-  "Strong problem-solving skills with the ability to think on your feet.",
-];
-
 export const POSITIONS = [
   {
     title: "Phone Support Representative",
-    about: "Handle customer calls, answer inquiries, resolve concerns, and provide helpful support through professional phone communication.",
-    responsibilities: ["Handle inbound and outbound customer calls.", "Respond to customer questions and concerns.", "Provide appropriate solutions and follow up when needed.", "Maintain clear records of customer interactions."],
-    requirements: REQUIREMENTS,
+    about: "Represent businesses through professional phone conversations, helping customers find answers, resolve concerns, and receive the assistance they need.",
+    responsibilities: [
+      "Handle inbound and outbound customer calls.",
+      "Respond to customer inquiries professionally.",
+      "Provide accurate product and service information.",
+      "Manage complaints and service requests.",
+      "Document conversations in CRM systems.",
+      "Follow up on outstanding customer issues."
+    ],
+    requirements: [
+      "Minimum one year of relevant customer service experience.",
+      "Strong spoken English and active listening skills.",
+      "Excellent communication and interpersonal skills.",
+      "Familiarity with CRM software.",
+      "Strong problem-solving abilities.",
+      "Reliable internet connection and a quiet workspace."
+    ],
   },
   {
     title: "Email Support Representative",
-    about: "Manage customer inquiries through email and provide clear, helpful, and professional responses while ensuring customer issues are handled properly.",
-    responsibilities: ["Respond to customer emails professionally.", "Handle inquiries, complaints, and support requests.", "Follow up on unresolved issues.", "Maintain accurate records of customer communication."],
-    requirements: REQUIREMENTS,
+    about: "Manage customer correspondence, investigate inquiries, and provide accurate written responses that reflect each client's brand and service standards.",
+    responsibilities: [
+      "Respond to customer emails and support tickets.",
+      "Investigate inquiries and provide appropriate solutions.",
+      "Manage pending requests and follow-ups.",
+      "Document customer interactions accurately.",
+      "Follow communication guidelines and policies.",
+      "Escalate complex cases when necessary."
+    ],
+    requirements: [
+      "Minimum one year of relevant support experience.",
+      "Excellent written English and grammar.",
+      "Strong attention to detail.",
+      "Effective organization and time management.",
+      "Familiarity with email and ticketing systems.",
+      "Reliable internet connection and remote workspace."
+    ],
   },
   {
-    title: "Cold Caller",
-    about: "Contact potential customers, introduce business services, generate interest, and identify opportunities for further discussions or appointments.",
-    responsibilities: ["Make outbound calls to potential customers.", "Introduce services and explain their benefits.", "Follow calling scripts and handle objections.", "Identify interested prospects and arrange follow ups."],
-    requirements: REQUIREMENTS,
+    title: "Live Chat Support Representative",
+    about: "Assist website visitors and customers through real-time conversations, providing helpful answers and guiding them through their next steps.",
+    responsibilities: [
+      "Manage incoming live chat conversations.",
+      "Answer product and service inquiries.",
+      "Assist customers during the purchasing process.",
+      "Handle multiple conversations efficiently.",
+      "Record customer requests and feedback.",
+      "Escalate unresolved issues appropriately."
+    ],
+    requirements: [
+      "Minimum one year of relevant customer support experience.",
+      "Excellent written communication skills.",
+      "Strong typing speed and accuracy.",
+      "Effective multitasking abilities.",
+      "Familiarity with live chat platforms.",
+      "Reliable internet connection and remote workspace."
+    ],
   },
 ] as const;
 

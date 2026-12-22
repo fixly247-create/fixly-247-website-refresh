@@ -13,7 +13,7 @@ export function SiteFooter() {
           <div>
             <div className="r-brand"><Logo /></div>
             <p style={{ marginTop: 22 }}>
-              Fixly 247 provides remote customer support and business outsourcing for companies, startups and growing businesses.
+              Fixly 247 provides outsourced customer support, virtual receptionist services, and sales solutions that help businesses manage customer relationships and everyday operations.
             </p>
           </div>
           <nav aria-label="Footer links">

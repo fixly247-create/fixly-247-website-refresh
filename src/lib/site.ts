@@ -1,9 +1,7 @@
 import {
   BadgeCheck,
   CalendarCheck,
-  Clock,
   Headset,
-  House,
   ListChecks,
   Mail,
   MessageSquareText,
@@ -24,13 +22,13 @@ import communicaLogo from "@/assets/clients/client-communica-clear.webp";
 export const CONTACT = {
   phoneDisplay: "+1 315 300 7069",
   phoneHref: "tel:+13153007069",
-  whatsappDisplay: "+1 510 585 4190",
+  whatsappDisplay: "+1 (516) 554-0655",
   email: "info@fixly247.site",
   emailHref: "mailto:info@fixly247.site",
 } as const;
 
 export const SOCIAL_LINKS = {
-  whatsapp: "https://wa.me/15105854190",
+  whatsapp: "https://wa.me/15165540655",
   facebook: "https://www.facebook.com/share/1EiHZgT7M9/",
   instagram: "https://www.instagram.com/fixly247?xtok=MXFxczNwZjZteWJvZA==",
 } as const;
@@ -56,6 +54,7 @@ export const NAV_ITEMS = [
 export type NavPath = (typeof NAV_ITEMS)[number]["to"];
 
 export type Service = {
+  label: string;
   title: string;
   /** One-line summary used on the home page. */
   summary: string;
@@ -68,175 +67,122 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    title: "Customer Support Outsourcing",
-    summary: "your day-to-day customer enquiries, handled remotely on your behalf.",
-    description:
-      "Our core service. We act as your customer support team, handling day-to-day enquiries so you do not have to.",
-    icon: Headset,
-    points: [
-      "Answering customer questions by email, chat and phone, depending on what you choose",
-      "Following your tone of voice and agreed responses",
-      "Passing complex or sensitive issues back to you with the details",
-      "Follow-ups so enquiries are not left open",
-    ],
-    benefit: "Your customers get consistent answers and you get your time back.",
-    cta: "Request a Quote",
-  },
-  {
-    title: "Call Center & Phone Support",
-    summary: "inbound and outbound calls answered and followed up.",
-    description:
-      "Inbound and outbound call handling for businesses that would rather not manage the phones themselves.",
+    title: "Call Center Services",
+    label: "VOICE SUPPORT",
     icon: PhoneCall,
+    description: "Give every caller a professional, personalized experience with inbound and outbound call handling tailored to your business.",
     points: [
-      "Answering inbound calls and taking messages",
-      "Returning calls and following up on enquiries",
-      "Outbound calls to customers on your behalf",
+      "Inbound Call Handling",
+      "Outbound Calling",
+      "Customer Service & Inquiries",
+      "Complaint Handling & Resolution",
+      "Order & Booking Assistance",
+      "Customer Retention Support",
+      "Callback Management",
+      "Customer Satisfaction Surveys"
     ],
-    benefit: "Calls get handled even when your team is busy with other work.",
-    cta: "Discuss Phone Support",
+    cta: "Request a Proposal",
   },
   {
     title: "Live Chat Support",
-    summary: "replies to website visitors while they are still on your site.",
-    description: "Real-time replies to visitors on your website.",
+    label: "REAL-TIME ENGAGEMENT",
     icon: MessagesSquare,
+    description: "Connect with website visitors in real time, answer their questions, and turn everyday conversations into opportunities for sales and customer loyalty.",
     points: [
-      "Answering product, service and general questions",
-      "Guiding visitors to the right page or next step",
-      "Handing conversations to you when needed",
+      "Website Live Chat Management",
+      "Product & Service Inquiries",
+      "Pre-Sales Assistance",
+      "Lead Capture & Qualification",
+      "Shopping Cart Assistance",
+      "Real-Time Issue Resolution",
+      "Post-Purchase Support",
+      "Chat Escalation & Follow-Ups"
     ],
-    benefit: "Visitors get their questions answered while they are still deciding.",
-    cta: "Ask About Live Chat",
+    cta: "Request a Proposal",
   },
   {
-    title: "Email Support",
-    summary: "customer emails answered clearly and followed up.",
-    description: "Professional management of your customer inbox.",
+    title: "Email & Ticket Support",
+    label: "INBOX MANAGEMENT",
     icon: Mail,
+    description: "Keep your inbox organized and your customers informed with accurate, thoughtful responses that reflect your brand's voice.",
     points: [
-      "Reading, sorting and replying to customer emails",
-      "Clear written replies in your tone",
-      "Follow-up on unresolved messages, including tracking open requests",
+      "Customer Email Management",
+      "Support Ticket Management",
+      "Ticket Prioritization & Routing",
+      "Billing & Payment Inquiries",
+      "Complaint Handling",
+      "Refund & Cancellation Requests",
+      "Issue Escalation",
+      "Resolution Tracking & Follow-Ups"
     ],
-    benefit: "Fewer unanswered emails and a more organised inbox.",
-    cta: "Request Email Support",
+    cta: "Request a Proposal",
   },
   {
-    title: "Appointment Scheduling",
-    summary: "bookings, confirmations and rescheduling handled for you.",
-    description: "Booking and managing appointments for your business.",
-    icon: CalendarCheck,
-    points: [
-      "Contacting customers or prospects to arrange appointments",
-      "Confirmations and reminders",
-      "Rescheduling and cancellations",
-    ],
-    benefit: "A fuller calendar with less back-and-forth for your team.",
-    cta: "Get Scheduling Support",
-  },
-  {
-    title: "Lead Generation & Cold Calling",
-    summary: "outbound calls to find and follow up prospects.",
-    description: "Outbound calling to reach potential customers for your business.",
-    icon: Target,
-    points: [
-      "Calling prospects from your list or target criteria",
-      "Introducing your business using an agreed script",
-      "Following up and passing interested leads to you",
-    ],
-    benefit: "Your sales team spends its time on conversations with interested prospects.",
-    cta: "Talk About Lead Generation",
-  },
-  {
-    title: "E-commerce & Shopify Support",
-    summary: "order, delivery and returns questions from your store\u2019s customers.",
-    description: "Customer support for online stores, including Shopify stores.",
+    title: "E-commerce Customer Support",
+    label: "ONLINE RETAIL SUPPORT",
     icon: ShoppingBag,
+    description: "Create a smoother shopping experience at every stage, from the first product inquiry to delivery, returns, and repeat purchases.",
     points: [
-      "Order status and delivery questions",
-      "Returns, exchanges and product enquiries",
-      "Replies by email or live chat",
+      "Product Information & Recommendations",
+      "Order Processing & Management",
+      "Order Tracking & Delivery Updates",
+      "Returns & Exchanges",
+      "Refund & Cancellation Assistance",
+      "Shipping & Delivery Issue Resolution",
+      "Subscription Management",
+      "Post-Purchase Customer Care"
     ],
-    benefit: "Shoppers get answers quickly and you spend less time in the inbox.",
-    cta: "Get Store Support",
+    cta: "Request a Proposal",
   },
   {
-    title: "Real Estate Support",
-    summary: "enquiries, viewings and lead follow-up for agents and brokers.",
-    description: "Remote support for agents and brokers.",
-    icon: House,
+    title: "Virtual Receptionist Services",
+    label: "FRONT DESK SUPPORT",
+    icon: CalendarCheck,
+    description: "Give your business a professional first impression with a remote receptionist who answers calls, manages appointments, and keeps your day organized.",
     points: [
-      "Responding to buyer and seller enquiries",
-      "Scheduling viewings and appointments",
-      "Following up with leads and cold calling",
+      "Business Call Answering",
+      "Personalized Caller Greetings",
+      "Call Screening & Forwarding",
+      "Appointment Scheduling",
+      "Calendar Management",
+      "Message Taking & Delivery",
+      "Appointment Confirmations & Reminders",
+      "New Client Intake"
     ],
-    benefit: "Enquiries do not go cold while you are out with clients.",
-    cta: "Discuss Real Estate Support",
+    cta: "Request a Proposal",
   },
-];
+  {
+    title: "Sales & Lead Generation",
+    label: "BUSINESS DEVELOPMENT",
+    icon: Target,
+    description: "Build a stronger sales pipeline with targeted outreach, qualified leads, and consistent follow-ups that help your sales team focus on closing deals.",
+    points: [
+      "B2B & B2C Lead Generation",
+      "Cold Calling & Prospecting",
+      "Lead Qualification",
+      "Appointment Setting",
+      "Sales Follow-Ups",
+      "Lead Nurturing",
+      "CRM Data Management",
+      "Customer Reactivation Campaigns"
+    ],
+    cta: "Request a Proposal",
+  },
+].map(service => ({ ...service, summary: service.description, benefit: service.description }));
 
-export const REASONS: { title: string; description: string; icon: LucideIcon }[] = [
-  {
-    title: "Flexible arrangements",
-    description:
-      "Start with one service, such as email support, and add others later. You are not forced into a package that includes things you do not need.",
-    icon: SlidersHorizontal,
-  },
-  {
-    title: "Support for growing businesses",
-    description:
-      "As your enquiries increase, we can take on more of the work. You do not need to recruit and train new staff each time demand rises.",
-    icon: TrendingUp,
-  },
-  {
-    title: "Professional customer communication",
-    description:
-      "Every email, chat and call is handled in a polite, clear tone that reflects your brand.",
-    icon: MessageSquareText,
-  },
-  {
-    title: "More time for your business",
-    description:
-      "Replying to customers, returning calls and chasing follow-ups no longer sit on your to-do list.",
-    icon: Clock,
-  },
-  {
-    title: "Enquiries handled more efficiently",
-    description:
-      "Customer questions are dealt with in an organised way, so fewer fall through the gaps.",
-    icon: ListChecks,
-  },
-  {
-    title: "Built around your requirements",
-    description:
-      "We start by learning how your business works, and we shape the service from there.",
-    icon: BadgeCheck,
-  },
+export const REASONS = [
+  { title: "Your Brand Comes First", description: "We adopt your communication style, follow your policies, and represent your business according to your standards.", icon: MessageSquareText },
+  { title: "Flexible Support", description: "Choose the services and coverage that fit your current needs, with room to expand as your business grows.", icon: SlidersHorizontal },
+  { title: "Human-Centered Service", description: "Real people bring empathy, understanding, and sound judgment to the conversations that matter.", icon: Headset },
+  { title: "Transparent Communication", description: "We establish clear responsibilities, reporting expectations, and escalation procedures from the beginning.", icon: ListChecks },
+  { title: "Technology That Helps", description: "AI-assisted tools and automation help simplify repetitive tasks and keep customer information organized where appropriate.", icon: BadgeCheck },
+  { title: "Cost-Conscious Solutions", description: "Build a support structure around your workload and budget while managing the overhead associated with internal staffing.", icon: TrendingUp },
 ];
 
 export const STEPS = [
-  {
-    title: "Contact Fixly 247",
-    description: "Send an enquiry through the contact form, or call, message or email us.",
-  },
-  {
-    title: "Discuss your business requirements",
-    description:
-      "We ask how your customers contact you, what you want handled and what you would rather keep in-house.",
-  },
-  {
-    title: "Identify the right support services",
-    description:
-      "Based on the conversation, we recommend the services that fit, from a single channel to a combination.",
-  },
-  {
-    title: "Receive a customised quotation",
-    description: "You receive a quotation based on the services and scope you need.",
-  },
-  {
-    title: "Discuss onboarding and get started",
-    description:
-      "If the quotation suits you, we agree how onboarding will work and begin working together.",
-  },
+  { title: "Start a Conversation", description: "Tell us about your business, your customers, and the challenges you're looking to solve." },
+  { title: "Define Your Requirements", description: "We identify your preferred communication channels, workload, coverage hours, and service expectations." },
+  { title: "Build Your Support Plan", description: "We recommend a combination of services and resources tailored to your business objectives." },
+  { title: "Review Your Proposal", description: "Receive a customized quotation outlining responsibilities, deliverables, and pricing." },
+  { title: "Onboard & Launch", description: "We learn your systems, prepare your representatives, and start supporting your business." },
 ];

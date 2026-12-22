@@ -1,27 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus, MessageCircle, CheckCircle2 } from "lucide-react";
-import { CLIENTS } from "@/lib/site";
+import { CLIENTS, SERVICES, STEPS } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Customer Support Outsourcing | Fixly 247" },
-      { name: "description", content: "Human-led support, powered by AI. Fixly 247 helps growing businesses with calls, live chat, email, appointment scheduling and outsourcing." },
-      { property: "og:title", content: "Fixly 247 | Your business deserves better support" },
-      { property: "og:description", content: "Human-led remote customer support for growing businesses." }
+      { title: "Customer Support Outsourcing Services | Fixly 247" },
+      { name: "description", content: "Outsource customer support, call handling, live chat, email management, and sales operations with Fixly 247. Request a customized quote today." },
+      { property: "og:title", content: "Customer Support Outsourcing Services | Fixly 247" },
+      { property: "og:description", content: "Outsource customer support, call handling, live chat, email management, and sales operations with Fixly 247. Request a customized quote today." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel:"canonical", href:"https://fixly247.site/" }]
   }),
   component: Home
 });
 
-const steps = [
-  ["Contact Fixly 247", "Tell us where you need support, by phone, message, email, or the contact form."],
-  ["Discuss your business requirements", "We ask how your customers contact you, what you want handled and what you would rather keep in-house."],
-  ["Identify the right support services", "Based on the conversation, we recommend the services that fit, from a single channel to a combination."],
-  ["Agree the scope and pricing", "We set out the services, responsibilities, and pricing so you know what is included."],
-  ["Discuss onboarding and get started", "We learn your processes, agree how to handle questions and exceptions, and get started."]
-];
+const steps = STEPS.map(({ title, description }) => [title, description]);
 function Heading({tag,eyebrow,title,desc}:{tag?:"h1"|"h2";eyebrow:string;title:string;desc?:string}) {
  const Head = tag || "h2";
  return <div className="sv-heading"><div className="sv-label"><span className="sv-label__dot"/> {eyebrow}</div><Head className="sv-heading__title">{title}</Head>{desc&&<p className="sv-heading__desc">{desc}</p>}</div>;
@@ -73,18 +69,19 @@ function Home(){
        
        <div className="sv-hero__bottom">
          <div className="sv-hero__message">
-           <div className="sv-hero__top"><span className="sv-label sv-label--light"><span className="sv-label__dot"/>Human-led support, powered by AI.</span></div>
-           <h1 id="sv-hero-title">Your business deserves<br/>better support.</h1>
-           <p>Your customers want an answer, an update, or someone who will see things through. Our team handles your calls, chats, and emails, with AI helping behind the scenes.</p>
-           <div className="sv-hero__buttons"><Action to="/contact">Discuss Your Requirements</Action><Action to="/services" quiet>Explore Our Services</Action></div>
+           <div className="sv-hero__top"><span className="sv-label sv-label--light"><span className="sv-label__dot"/>Customer Support &amp; Business Outsourcing</span></div>
+           <h1 id="sv-hero-title">Your customers deserve<br/>exceptional support.</h1>
+           <p>From answering calls and managing customer inquiries to generating new sales opportunities, Fixly 247 helps you deliver better customer experiences while giving you more time to grow your business.</p>
+           <div className="sv-hero__buttons"><Action to="/contact">Get a Custom Quote</Action><Action to="/services" quiet>Explore Our Services</Action></div>
          </div>
-         <div className="sv-hero__aside"><span>People lead the conversation.</span><span>Technology helps with the routine work.</span></div>
+         <div className="sv-hero__aside"><span>Fixly</span><span>Your brand. Your standards. Our commitment.</span></div>
        </div>
      </div>
    </section>
    <section data-scroll-reveal className="sv-clients sv-section" aria-labelledby="sv-clients-title">
      <div className="sv-container sv-clients__heading">
        <h2 className="sv-clients__title" id="sv-clients-title">Our Clients</h2>
+       <p>Partnering with businesses across industries to strengthen customer relationships and support everyday operations.</p>
      </div>
      <div className="sv-logo-rail" aria-label="Our clients">
        <div className="sv-logo-rail__track">
@@ -95,19 +92,19 @@ function Home(){
      </div>
    </section>
    <section className="sv-section sv-about sv-container">
-     <div data-scroll-reveal className="sv-about__photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">An extension of your business, not a separate voice.</span></div>
+     <div data-scroll-reveal className="sv-about__photo"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="Team members collaborating at a table with laptops and a headset" width={1504} height={1003} loading="lazy" decoding="async"/><span className="sv-photo-caption">Real people. Meaningful connections.</span></div>
      <div data-scroll-reveal className="sv-about__text">
-       <Heading eyebrow="Meet Fixly 247" title="Your support team, working your way"/>
-       <p>We answer customer questions, keep track of follow-ups, and help manage appointments. We learn how your business works so our replies sound like you.</p>
-       <p>AI and automation help with repetitive work. Our people stay responsible for the response, the details, and knowing when to bring an issue back to you.</p>
+       <Heading eyebrow="Meet Fixly 247" title="An extension of your team."/>
+       <p>At Fixly 247, we help businesses manage customer communication, sales outreach, and day-to-day operations through professional remote teams.</p>
+       <p>We take the time to understand your business, learn your processes, and represent your brand with the same care and attention you expect from your own team.</p>
        <div className="sv-space"><Action to="/about">More About Us</Action></div>
      </div>
    </section>
    <section className="sv-section sv-offers" id="services">
      <div className="sv-container">
        <div data-scroll-reveal className="sv-offers__simple">
-         <Heading eyebrow="What We Offer" title="The everyday support your business needs" desc="A customer needs an update. An appointment needs moving. A return needs a clear next step. We take care of those conversations on your behalf, following your processes and your tone."/>
-         <p className="sv-offers__additional">Choose the help you need, from one support channel to a broader part of your day-to-day workload. Real people lead the work, with AI and automation helping where they fit.</p>
+         <Heading eyebrow="What We Offer" title="The support behind your growth." desc="Every customer inquiry, incoming call, and sales opportunity deserves attention. Our outsourcing services help you manage these interactions consistently as your business grows."/>
+         <p className="sv-offers__additional">Choose a single service or combine multiple solutions to create a support structure that fits your operations.<br/>{SERVICES.map(service => service.title).join(" • ")}</p>
          <div className="sv-space"><Action to="/services">Explore Our Services</Action></div>
        </div>
      </div>
@@ -115,7 +112,7 @@ function Home(){
    <section className="sv-section sv-why sv-how-dark" id="how-it-works">
      <div className="sv-container">
        <div data-scroll-reveal className="sv-why__intro">
-         <Heading eyebrow="How It Works" title="A few conversations. A clear plan." desc="Together we decide which routine tasks can be automated and which conversations need a person. Then we agree on the handoff and prepare your support team."/>
+         <Heading eyebrow="How It Works" title="Getting started is simple." desc="From understanding your requirements to preparing your support team, we make outsourcing a straightforward experience."/>
        </div>
        <div className="sv-why__features">
          {steps.map((step,i)=><article data-scroll-reveal className="sv-why__feature sv-how-dark__step" key={step[0]}>
@@ -128,19 +125,23 @@ function Home(){
    </section>
    <section className="sv-section sv-faq">
      <div className="sv-container sv-faq__grid">
-       <div data-scroll-reveal className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Questions about working together." desc="Tell us what your business needs, and we can discuss the right way to support your customers."/></div>
+       <div data-scroll-reveal className="sv-faq__intro"><Heading eyebrow="Frequently Asked Questions" title="Your questions, answered." desc="Everything you need to know about working with Fixly 247."/></div>
        <div className="sv-faq__list">
          {[
-           ["Which customer support channels do you cover?","We can help with phone calls, live chat and email support, depending on the channels and tasks you choose."],
-           ["Can you work with our existing processes?","Yes. We learn your products, tone of voice, processes and preferred handoffs before the team starts handling customer conversations."],
-           ["How is the support scope agreed?","We discuss your requirements, identify the right services, and agree the responsibilities and pricing before onboarding."],
-           ["How do we get started?","Get in touch through the contact page, phone, or WhatsApp. We will discuss the support you need and the next steps."]
+           ["What does Fixly 247 do?","Fixly 247 provides outsourced customer support, call center services, live chat, email management, e-commerce support, virtual receptionist services, and sales assistance."],
+           ["What types of businesses do you work with?","We work with startups, small businesses, e-commerce stores, service providers, and growing companies looking to expand their customer support capabilities."],
+           ["Can your representatives work under our brand?","Yes. Our representatives learn your products, policies, communication style, and business processes to deliver an experience consistent with your brand."],
+           ["Can I outsource just one service?","Absolutely. You can start with a single service and expand your support coverage as your business requirements evolve."],
+           ["Do you provide 24/7 customer support?","Support schedules are arranged according to your business requirements. Contact us to discuss round-the-clock availability, weekends, and specific time zones."],
+           ["Can you work with our existing software?","We can adapt to your existing customer support platforms, CRM systems, and communication tools, depending on compatibility and access requirements."],
+           ["How much do your services cost?","Pricing depends on the services you select, expected workload, coverage hours, and staffing requirements. We provide a personalized quotation after reviewing your needs."],
+           ["How quickly can we get started?","The onboarding timeline depends on your service requirements, training needs, and system setup. We agree on a launch schedule before beginning operations."]
          ].map((item,i)=><details data-scroll-reveal key={item[0]} className="sv-faq__item">
            <summary><span>{item[0]}</span><span className="sv-faq__plus" aria-hidden="true"><Plus size={19}/></span></summary><p>{item[1]}</p>
          </details>)}
        </div>
      </div>
    </section>
-   <section className="sv-finale"><div data-scroll-reveal className="sv-container sv-finale__inner"><span className="sv-label sv-label--light"><span className="sv-label__dot"/> Let's work together</span><h2>Tell us where you need a hand.</h2><p>Tell us what your team is handling and where you could use some help. We can work out the right support together.</p><Action to="/contact">Contact Us</Action></div></section>
+   <section className="sv-finale"><div data-scroll-reveal className="sv-container sv-finale__inner"><span className="sv-label sv-label--light"><span className="sv-label__dot"/> Let's work together</span><h2>Give your customers more of your attention.</h2><p>Let us handle the everyday conversations so you can focus on building relationships, exploring opportunities, and growing your business.</p><Action to="/contact">Get a Custom Quote</Action></div></section>
  </>;
 }

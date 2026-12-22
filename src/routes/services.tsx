@@ -1,58 +1,20 @@
+import { SERVICES as services } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://fixly247.site/services" }],
     meta: [
-      { title: "Flexible Customer Support & Outsourcing Services | Fixly 247" },
-      {
-        name: "description",
-        content: "Customer support shaped around your business: phone, chat, email, appointments, e-commerce orders, follow-ups and routine operations.",
-      },
+      { title: "Call Center & Customer Support Services | Fixly 247" },
+      { name: "description", content: "Explore call center outsourcing, live chat, email support, e-commerce customer service, virtual receptionists, and lead generation solutions." },
+      { property: "og:title", content: "Call Center & Customer Support Services | Fixly 247" },
+      { property: "og:description", content: "Explore call center outsourcing, live chat, email support, e-commerce customer service, virtual receptionists, and lead generation solutions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Services,
 });
-
-/* Clear, scope-led offerings selected by the Fixly 247 team. */
-const services = [
-  {
-    title: "Call Center Outsourcing",
-    description: "Reliable phone support for incoming questions, callbacks and customer requests.",
-    details: "Our agents follow your scripts and processes, record inquiries, route urgent cases, and arrange follow-ups as agreed.",
-    label: "VOICE SUPPORT",
-  },
-  {
-    title: "Live Chat Support",
-    description: "Friendly, real-time website chat that turns questions into clear next steps.",
-    details: "We answer product, service, order and booking questions using your knowledge base, tone and escalation rules.",
-    label: "REAL-TIME CHAT",
-  },
-  {
-    title: "Email Support",
-    description: "Organized inbox management and helpful replies in your brand's voice.",
-    details: "We sort incoming messages, respond to routine requests, coordinate follow-ups and flag issues requiring approval.",
-    label: "INBOX MANAGEMENT",
-  },
-  {
-    title: "Technical Support",
-    description: "First-line assistance when customers need help with products or services.",
-    details: "We guide customers through approved troubleshooting steps, document issues and escalate complex technical problems to specialists.",
-    label: "CUSTOMER TROUBLESHOOTING",
-  },
-  {
-    title: "IT Help Desk Support",
-    description: "A dependable first point of contact for everyday workplace IT requests.",
-    details: "We help log, categorize and triage access, device and software support tickets, then coordinate with your IT team where needed.",
-    label: "IT REQUESTS & TICKETS",
-  },
-  {
-    title: "AI Customer Service",
-    description: "Transform your customer support with secure AI integrations, guided by real people.",
-    details: "We can plan AI-assisted responses and routine workflow automation within your approved systems, with appropriate safeguards, handoffs and human oversight.",
-    label: "AI-ASSISTED SERVICE",
-  },
-] as const;
 
 function Services() {
   return (
@@ -61,11 +23,9 @@ function Services() {
         <div className="r-wrap">
           <span className="r-eyebrow">Our services</span>
           <div className="fx-services-hero__intro">
-            <h1 className="r-title"><span className="fx-services-hero__line">Expertise that connects</span><span className="fx-services-hero__line">strategy with execution</span></h1>
+            <h1 className="r-title"><span className="fx-services-hero__line">Customer Support &amp; Business </span><span className="fx-services-hero__line">Outsourcing Services</span></h1>
             <p className="r-text">
-              Business challenges rarely sit in one department. Fixly 247 brings strategic and
-              operational perspectives together so your decisions reinforce one another
-              and your organization can move forward with confidence.
+              From answering customer inquiries to generating new business opportunities, we help you manage the conversations and everyday operations that keep your business growing.
             </p>
           </div>
           <figure data-scroll-reveal className="fx-services-hero__image">
@@ -94,7 +54,7 @@ function Services() {
                 <p className="fx-services__summary">{service.description}</p>
                 <details className="fx-services__details">
                   <summary>What's included <span aria-hidden="true">+</span></summary>
-                  <p>{service.details}</p>
+                  <p>{service.points.map((point) => <span key={point}>• {point}<br /></span>)}</p>
                 </details>
               </article>
             ))}
@@ -112,9 +72,9 @@ function Services() {
         />
         <div data-scroll-reveal className="fx-services-next__content">
           <span className="fx-services-next__label">Next step</span>
-          <h2 id="services-next-title">Ready to move from questions to a clear plan?</h2>
-          <p>Tell us where your customers need a hand. Together, we’ll plan which channels to cover and how to handle each request.</p>
-          <Link className="quote-action quote-action--light" to="/contact">Discuss Your Needs</Link>
+          <h2 id="services-next-title">What can we take off your plate?</h2>
+          <p>Whether you need help with one service or several, we'll work with you to build a plan around your business, customers, and budget.</p>
+          <Link className="quote-action quote-action--light" to="/contact">Request a Proposal</Link>
         </div>
       </section>
     </>
