@@ -479,3 +479,26 @@ html{scroll-behavior:auto}
 .services-next .wrap>div{max-width:800px}
 .services-next h2+p{margin-top:15px}
 @media(max-width:640px){.about-opening h1{font-size:clamp(2.05rem,8vw,3rem)}.founder-photo{max-height:440px;aspect-ratio:4/5}}
+
+/* More compact typography across the testing preview; preserve controls and artwork. */
+h1{font-size:clamp(3rem,4.85vw,4.85rem)}
+h2,blockquote{font-size:clamp(2.1rem,3.25vw,3.25rem)}
+h3{font-size:1.25rem}
+p{font-size:clamp(1rem,1.12vw,1.08rem);line-height:1.6}
+.hero h1{font-size:clamp(3.25rem,5.4vw,5.05rem)}
+.hero p{font-size:clamp(1rem,1.23vw,1.2rem);line-height:1.55}
+.sub .wrap>p{font-size:clamp(1rem,1.18vw,1.18rem)}
+.illustrated h1{font-size:clamp(2.4rem,4.5vw,4.65rem)}
+.about-opening h1{font-size:clamp(2.3rem,3.8vw,3.9rem)}
+.contact-area h1{font-size:clamp(2.75rem,4.25vw,4.45rem)}
+@media(max-width:1120px) and (min-width:761px){
+  .hero h1{font-size:5.55vw}
+}
+@media(max-width:760px){
+  h1,.illustrated h1,.contact-area h1{font-size:clamp(2.1rem,8.5vw,3rem)}
+  h2,blockquote,.services-home h2{font-size:clamp(1.8rem,6.7vw,2.4rem)}
+  h3{font-size:1.2rem}
+  .hero h1{font-size:clamp(2.4rem,10.6vw,3.65rem)}
+  .hero p,.sub .wrap>p{font-size:1rem;line-height:1.55}
+  .about-opening h1{font-size:clamp(1.95rem,7.4vw,2.8rem)}
+}
