@@ -463,3 +463,19 @@ html{scroll-behavior:auto}
 }
 
 .form .preview-notice{font-size:.94rem;color:#164966;background:#ebf8fa;border-radius:12px;padding:.8rem 1rem;margin:0}
+
+/* Homepage-only photo caption and closing CTA */
+.home .about-teaser .photo{position:relative;min-height:280px;display:flex;align-items:stretch}
+.home .about-teaser .photo img{display:block;min-height:100%;object-fit:cover}
+.home .about-teaser .photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;color:white;background:linear-gradient(transparent,#082a46c9);font-size:.92rem}
+.home .final .wrap>div{max-width:760px}
+.home .final h2+p{margin-top:16px}
+
+.about-opening h1{font-size:clamp(2.5rem,4.3vw,4.4rem)}
+.founder-signature{margin-top:24px;color:var(--ink)}
+.founder-photo{max-height:580px;aspect-ratio:4/5}
+.founder-photo img{object-position:center 30%}
+.services-next{background:linear-gradient(90deg,#edf8f9f5,#edf8f9c9),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=82') center/cover}
+.services-next .wrap>div{max-width:800px}
+.services-next h2+p{margin-top:15px}
+@media(max-width:640px){.about-opening h1{font-size:clamp(2.05rem,8vw,3rem)}.founder-photo{max-height:440px;aspect-ratio:4/5}}
