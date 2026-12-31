@@ -502,3 +502,8 @@ p{font-size:clamp(1rem,1.12vw,1.08rem);line-height:1.6}
   .hero p,.sub .wrap>p{font-size:1rem;line-height:1.55}
   .about-opening h1{font-size:clamp(1.95rem,7.4vw,2.8rem)}
 }
+
+/* Show the uploaded founder photo in its native aspect ratio, without cropping or zoom. */
+.about-opening .founder-photo{aspect-ratio:auto;max-height:none;width:100%;align-self:center}
+.about-opening .founder-photo img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;transform:none}
+.about-opening .founder-photo:hover img{transform:none}
